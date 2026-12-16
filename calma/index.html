@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Calma Premium Shots | raspberry &amp; lychee</title>
+<meta name="description" content="Eén shot, twee vruchten. Fris, zoet en lekker fruitig.">
+<meta name="theme-color" content="#DB1F6D">
+<link rel="icon" href="f0.webp" type="image/webp">
+<style>[hidden]{display:none!important}img{max-width:100%}</style>
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600&amp;family=Jost:wght@500;700;800&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="v4.css">
+<link rel="stylesheet" href="leven.css">
+<script>document.documentElement.classList.add('wacht');addEventListener('DOMContentLoaded',()=>poortOpen.then(()=>setTimeout(()=>document.documentElement.classList.remove('wacht'),4000)))</script>
+</head>
+<body>
+<div class="s ps"><div class="poort" id="poort" role="dialog" aria-modal="true" aria-labelledby="poort-kop"><img class="pblad" src="v2-palm.svg" alt=""><img class="ppalm" src="v12-palm.svg" alt=""><img class="pf pf1" src="v5-b5.webp" alt=""><img class="pf pf2" src="v5-b10.webp" alt=""><img class="pf pf3" src="v5-b2.webp" alt="">
+<form id="poort-form" novalidate><img src="logo-licht.svg" alt="Calma" width="230"><h2 id="poort-kop">Ben jij <em>al 18?</em></h2>
+<div id="poort-jaar"><label for="jaar">Vul je geboortejaar in</label><input id="jaar" type="text" inputmode="numeric" autocomplete="bday-year" maxlength="4" placeholder="jjjj" aria-describedby="poort-fout"><button type="submit" class="knop">Naar binnen</button></div>
+<div id="poort-jarig" hidden><p>Ben je dit jaar al 18 geworden?</p><div><button type="button" class="knop" id="jarig-ja">Ja</button><button type="button" class="knop wit" id="jarig-nee">Nee</button></div></div>
+<p id="poort-fout" role="alert"></p><p class="pnix"><b>NIX18</b> Geen 18, geen alcohol.</p></form></div></div>
+<script>{const g=document.getElementById('poort'),r=document.documentElement,$=i=>document.getElementById(i);let ok=false;try{ok=localStorage.getItem('calma18')==='ja'}catch{}
+window.poortOpen=new Promise(klaar=>{if(ok){g.remove();klaar(false);return}
+r.classList.add('dicht');const site=()=>document.querySelector('main.s');addEventListener('DOMContentLoaded',()=>{if(g.isConnected&&!g.classList.contains('weg'))site().inert=true});
+const open=()=>{try{localStorage.setItem('calma18','ja')}catch{}site().inert=false;r.classList.remove('dicht');g.classList.add('weg');setTimeout(()=>klaar(true),250);setTimeout(()=>g.remove(),1100)};
+const dicht=()=>{$('poort-jaar').hidden=$('poort-jarig').hidden=true;$('poort-kop').textContent='Nog even wachten';$('poort-fout').textContent='Calma is alleen voor 18 jaar en ouder. Kom terug als je 18 bent.'};
+$('poort-form').addEventListener('submit',e=>{e.preventDefault();if($('poort-jaar').hidden)return;const v=$('jaar').value.trim(),nu=new Date().getFullYear(),j=+v;
+if(!/^\d{4}$/.test(v)||j<1900||j>nu){$('poort-fout').textContent='Vul een geldig jaar in, bijvoorbeeld 1998.';$('jaar').focus();return}
+$('poort-fout').textContent='';if(nu-j>18)open();else if(nu-j<18)dicht();else{$('poort-jaar').hidden=true;$('poort-jarig').hidden=false;$('jarig-ja').focus()}});
+$('jarig-ja').onclick=open;$('jarig-nee').onclick=dicht;if(matchMedia('(hover:hover)').matches)$('jaar').focus()})}</script>
+<main class="s">
+<section class="top" id="top"><div class="bg">
+<img class="d kb1" src="v14-blad.svg" alt="">
+<img class="d kb2" src="v14-blad.svg" alt="">
+<img class="d pr1" src="v12-palm.svg" alt="">
+<img class="d pr4" src="v12-palm.svg" alt="">
+<img class="d palm p1" src="v2-palm.svg" alt="" style="width: 720px; left: -480px; top: 410px; transform: rotate(30deg); opacity: .55">
+<img class="d palm p2" src="v2-palm.svg" alt="" style="width: 560px; right: -215px; top: -110px; transform: scaleX(-1) rotate(8deg)">
+</div>
+<img class="d vg" src="v7-ras.webp" alt="" style="width: 360px; left: -170px; bottom: -220px; transform: rotate(-20deg)">
+<img class="d vg" src="v7-lyc.webp" alt="" style="width: 350px; right: -225px; bottom: -215px; transform: rotate(14deg)">
+<header class="kop0"><a class="logo" href="#top"><img src="logo-licht.svg" alt="Calma"></a></header>
+<div class="kop"><h1><span>Raspberry</span> <span class="k2">&amp;</span> <span class="k3">lychee</span></h1><p>Eén shot, twee vruchten. Fris, zoet en lekker fruitig.</p>
+<div class="rij"><a class="knop" href="#feest">Vraag Calma aan <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.800" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"></path></svg></a><a class="knop wit" href="#agenda"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E0246F" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.500s7.500-6.300 7.500-11.700a7.500 7.500 0 0 0-15 0c0 5.400 7.500 11.700 7.500 11.700z"></path><circle cx="12" cy="9.800" r="2.600"></circle></svg> Waar te proeven?</a></div></div>
+<div class="toneel">
+<div class="d combo" style="width: 1160px; left: -130px; top: 10px; transform: rotate(8deg)"><img class="cs" src="splash.webp" alt=""><img class="fr" src="f0.webp" alt="" style="left:30.08%;top:24.41%;width:8.5%"><img class="fr" src="f1.webp" alt="" style="left:29.69%;top:34.28%;width:8.89%"><img class="fr" src="f2.webp" alt="" style="left:17.38%;top:50.2%;width:8.3%"><img class="fr" src="f2.webp" alt="" style="left:23.05%;top:71.68%;width:7.03%"><img class="fr" src="f5.webp" alt="" style="left:70.21%;top:16.41%;width:8.5%"><img class="fr" src="f5.webp" alt="" style="left:70.02%;top:43.26%;width:8.69%"><img class="fr" src="f6.webp" alt="" style="left:63.67%;top:61.33%;width:8.4%"><img class="fr" src="f7.webp" alt="" style="left:65.04%;top:78.03%;width:8.5%"><img class="fr" src="f8.webp" alt="" style="left:24.71%;top:46.48%;width:10.16%"><img class="fr" src="f9.webp" alt="" style="left:28.12%;top:69.82%;width:9.77%"><img class="fr" src="f10.webp" alt="" style="left:60.74%;top:20.12%;width:9.96%"><img class="fr" src="f11.webp" alt="" style="left:70.31%;top:71.48%;width:10.55%"><img class="cf" src="v5-fles.webp" alt="Fles Calma Raspberry &amp; Lychee"></div>
+</div>
+</section>
+
+<section class="smaak"><img class="d ap a1" src="v14-blad.svg" alt=""><div class="in"><h2>Eerst fris,<br><em>dan lekker zoet</em></h2>
+<div class="duo">
+<div class="kaart ras"><i class="v"><img class="d blad" src="v2-palm.svg" alt=""></i><img class="d sch u1" src="v5-a6.webp" alt=""><img class="d sch u2" src="v5-b5.webp" alt=""><h3>Raspberry</h3><p>Komt als eerste binnen. Sappig, fris en een tikje brutaal.</p></div>
+<div class="kaart lyc"><i class="v"><img class="d blad" src="v2-palm.svg" alt=""></i><img class="d sch u3" src="v5-b3.webp" alt=""><img class="d sch u4" src="v5-a1.webp" alt=""><h3>Lychee</h3><p>Maakt het af. Zacht, bloemig en heerlijk zoet.</p></div>
+</div></div></section>
+
+<div class="band" aria-hidden="true"><div><span>raspberry</span><img src="v5-b5.webp" alt="" width="64"><span>lychee</span><img src="v5-b10.webp" alt="" width="66"><span>raspberry</span><img src="v5-b5.webp" alt="" width="64"><span>lychee</span><img src="v5-b10.webp" alt="" width="66"><span>raspberry</span><img src="v5-b5.webp" alt="" width="64"><span>lychee</span><img src="v5-b10.webp" alt="" width="66"><span>raspberry</span><img src="v5-b5.webp" alt="" width="64"><span>lychee</span><img src="v5-b10.webp" alt="" width="66"><span>raspberry</span><img src="v5-b5.webp" alt="" width="64"><span>lychee</span><img src="v5-b10.webp" alt="" width="66"></div></div>
+
+<section class="flesje"><div class="vloer"><img class="d ap a2" src="v2-palm.svg" alt=""><img class="d ap a3" src="v2-palm.svg" alt=""></div>
+<div class="in">
+<div class="lijstje"><img class="foto" src="v6-foto.webp" alt="Fles Calma tussen frambozen en lychees in de zon"><img class="d sch l1" src="v5-b10.webp" alt=""><img class="d sch l2" src="v5-b5.webp" alt=""></div>
+<div><h2>Wat zit <em>erin?</em></h2>
+<ul class="bento">
+<li class="kaart b1"><i class="v"><img class="d sap" src="v15-l.webp" alt=""></i><b>14,9%</b><span>alcohol</span></li>
+<li class="kaart b2"><i class="v"><img class="d blad" src="v2-palm.svg" alt=""></i><img class="d bf" src="v5-fles.webp" alt=""><b>700</b><span>milliliter</span></li>
+<li class="kaart b3"><i class="v"><img class="d blad" src="v2-palm.svg" alt=""></i><b>EU</b><span>gemaakt in Europa</span></li>
+<li class="kaart b4"><i class="v"><img class="d blad" src="v2-palm.svg" alt=""></i><img class="d bm" src="v8-mini4.webp" alt=""><b>IJskoud</b><span>het lekkerst</span></li>
+</ul></div>
+</div></section>
+
+<section class="klein"><div class="in"><h2>Ook als <em>shotje</em></h2><p>Dezelfde raspberry en lychee, in een flesje van 20 ml.</p>
+<div class="paneel"><i class="v"><img class="d pb1" src="v2-palm.svg" alt=""><img class="d pb2" src="v2-palm.svg" alt=""></i>
+<img class="d pl" src="v15-l.webp" alt=""><img class="d pr" src="v15-r.webp" alt="">
+<img class="d mini n1" src="v8-mini10.webp" alt="">
+<img class="d mini n5" src="v8-mini9.webp" alt="">
+<img class="d mini n2" src="v8-mini3.webp" alt="">
+<img class="d mini n4" src="v8-mini4.webp" alt="">
+<img class="d mini n3" src="v8-mini0.webp" alt="Klein flesje Calma van 20 ml">
+<img class="d sch kf1" src="v5-b5.webp" alt="">
+<img class="d sch kf2" src="v5-b10.webp" alt="">
+</div><div class="rij mid"><a class="knop" href="#feest">Vraag Calma aan <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.800" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"></path></svg></a></div></div></section>
+
+<section class="agenda" id="agenda"><img class="d ap a4" src="v2-palm.svg" alt=""><div class="in"><div class="lijstje"><img class="strand" src="v6-strand.webp" alt="Fles Calma in het zand op een zonnig strand"><img class="d sch l3" src="v5-b2.webp" alt=""><img class="d sch l4" src="v5-a8.webp" alt=""></div><div><h2>Waar <em>vind je ons?</em></h2><ul class="lijst">
+<li class="kaart t1"><i class="v"><img class="d blad" src="v2-palm.svg" alt=""></i><span class="dat"><b>3</b> juli ’27</span><div><h3>KARMA Outdoor</h3><span>Landsard Beach, Eindhoven</span></div><a class="pijl" href="https://www.google.com/maps/search/?api=1&amp;query=Landsard+Beach+Eindhoven" target="_blank" rel="noopener" aria-label="Route naar KARMA Outdoor"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.800" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"></path></svg></a></li>
+<li class="kaart t2"><i class="v"><img class="d blad" src="v2-palm.svg" alt=""></i><span class="dat"><b>14</b> aug ’27</span><div><h3>Limitzz Festival</h3><span>Landsard Beach, Eindhoven</span></div><a class="pijl" href="https://www.google.com/maps/search/?api=1&amp;query=Landsard+Beach+Eindhoven" target="_blank" rel="noopener" aria-label="Route naar Limitzz Festival"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.800" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"></path></svg></a></li>
+<li class="kaart t3"><i class="v"><img class="d blad" src="v2-palm.svg" alt=""></i><span class="dat"><b>4</b> sept ’27</span><div><h3>Zino Classixs Outdoor</h3><span>Landsard Beach, Eindhoven</span></div><a class="pijl" href="https://www.google.com/maps/search/?api=1&amp;query=Landsard+Beach+Eindhoven" target="_blank" rel="noopener" aria-label="Route naar Zino Classixs Outdoor"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.800" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"></path></svg></a></li>
+</ul></div></div></section>
+
+<section class="vraag" id="feest"><div class="bg"><img class="d vb" src="v2-palm.svg" alt=""></div>
+<img class="d vg" src="v7-lyc.webp" alt="" style="width: 330px; right: -130px; top: -110px; transform: rotate(40deg)">
+<div class="d fb" style="left: 0; top: 0; width: 700px; height: 960px">
+<div class="d combo" style="width: 1010px; left: -155px; top: -120px; transform: rotate(-11deg)"><img class="cs" src="splash.webp" alt=""><img class="fr" src="f0.webp" alt="" style="left:30.08%;top:24.41%;width:8.5%"><img class="fr" src="f1.webp" alt="" style="left:29.69%;top:34.28%;width:8.89%"><img class="fr" src="f2.webp" alt="" style="left:17.38%;top:50.2%;width:8.3%"><img class="fr" src="f2.webp" alt="" style="left:23.05%;top:71.68%;width:7.03%"><img class="fr" src="f5.webp" alt="" style="left:70.21%;top:16.41%;width:8.5%"><img class="fr" src="f5.webp" alt="" style="left:70.02%;top:43.26%;width:8.69%"><img class="fr" src="f6.webp" alt="" style="left:63.67%;top:61.33%;width:8.4%"><img class="fr" src="f7.webp" alt="" style="left:65.04%;top:78.03%;width:8.5%"><img class="fr" src="f8.webp" alt="" style="left:24.71%;top:46.48%;width:10.16%"><img class="fr" src="f9.webp" alt="" style="left:28.12%;top:69.82%;width:9.77%"><img class="fr" src="f10.webp" alt="" style="left:60.74%;top:20.12%;width:9.96%"><img class="fr" src="f11.webp" alt="" style="left:70.31%;top:71.48%;width:10.55%"><img class="cf" src="v5-fles.webp" alt=""></div>
+</div>
+<div class="r"><h2>Calma op <em>jouw feest?</em></h2>
+<form class="form" id="formulier" novalidate><img class="d sch ff" src="v5-b5.webp" alt=""><p>Hoi Calma, ik ben <input type="text" id="naam" autocomplete="name" required aria-label="Je naam" placeholder="je naam"> en ik wil jullie op mijn</p>
+<div class="keuze" role="group" aria-label="Waar wil je Calma?"><button type="button" aria-pressed="true">festival</button><button type="button" aria-pressed="false">bar</button><button type="button" aria-pressed="false">feestje</button></div>
+<p>Mail me op <input type="email" id="mail" autocomplete="email" required aria-label="Je e-mailadres" placeholder="je e-mailadres"></p>
+<button type="submit" class="knop">Verstuur <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.800" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"></path></svg></button><p class="klaar" role="status" hidden></p></form></div>
+</section>
+
+<section class="makers">
+<img class="d vg" src="v7-ras.webp" alt="" style="width: 400px; left: -230px; top: 480px; transform: rotate(50deg)"><div class="in"><h2>Wij zijn <em>Calma</em></h2>
+<div class="mk">
+<article><div class="f f1" style="width: 100%; aspect-ratio: 1 / 1">Foto Farry</div><h3>Farry</h3><p>[Rol bij Calma]</p></article>
+<article><div class="f f2" style="width: 100%; aspect-ratio: 1 / 1">Foto Danielle</div><h3>Danielle</h3><p>[Rol bij Calma]</p></article>
+<article><div class="f f3" style="width: 100%; aspect-ratio: 1 / 1">Foto derde maker</div><h3>[Naam]</h3><p>[Rol bij Calma]</p></article>
+</div></div></section>
+
+<footer><div class="in"><img src="logo-licht.svg" alt="Calma" width="260"><div><span>@calmadrink</span><a href="https://calmadrink.nl" target="_blank" rel="noopener">calmadrink.nl</a></div><div><p class="nix">NIX18</p><p>Geen 18, geen alcohol.</p></div></div></footer>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="leven.js"></script>
+</body>
+</html>
