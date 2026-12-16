@@ -52,3 +52,4 @@
 @media(max-width:760px){.s .pf3{display:none}.s .pf1{bottom:3%}.s .pf2{bottom:2%}}
 @media(prefers-reduced-motion:reduce){.s .poort.weg{display:none}}
 .s #poort-jarig .knop{min-width:120px}
+.s .poort{overflow-x:hidden}
