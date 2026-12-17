@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<title>AMORE – Resultaten & reviews</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<script src="runtime.js" defer></script>
+<link rel="stylesheet" href="assets/22541db8a4.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&amp;family=Jost:wght@400;500&amp;display=swap">
+<style>
+body{margin:0;background:#F8F1E9}
+a{color:#7A5A40}a:hover{color:#5C4330}
+.xmas{background:linear-gradient(rgba(43,30,22,.7),rgba(43,30,22,.82))}
+.phimg{display:grid;place-items:center;border-radius:22px;background:repeating-linear-gradient(135deg,#EFE3D6 0 12px,#E9DCCB 12px 24px);color:#6B5646;font-size:13px;text-align:center;padding:16px;width:100%}
+.final .muted{color:#D9C7B4}
+html,body{overflow-x:clip}
+body{background:radial-gradient(1100px 700px at 8% 0%,rgba(226,196,165,.55),transparent 60%),radial-gradient(900px 640px at 100% 38%,rgba(236,206,190,.5),transparent 62%),radial-gradient(800px 600px at 20% 100%,rgba(226,203,177,.45),transparent 60%),#F8F1E9;background-attachment:fixed}
+.cg .split{display:grid;gap:32px}
+@media (min-width:900px){.cg .split{gap:48px}.cg .ba{max-width:620px}}
+</style>
+</helmet>
+<div class="cg" style="font-family: 'Jost', system-ui, sans-serif; color: #2B1E16">
+<div class="prog" aria-hidden="true"></div>
+<header class="hd"><div class="wrap">
+<a class="logo" href="Web-Home.dc.html" aria-label="AMORE Beautystudio, naar home"><b>AMORE</b><span>BEAUTYSTUDIO</span></a>
+<nav class="nav" aria-label="Hoofdmenu"><a href="Web-Home.dc.html" class="">Home</a><a href="Web-Behandelingen.dc.html" class="">Behandelingen</a><a href="Web-Resultaten.dc.html" class="on">Resultaten &amp; reviews</a><a href="Web-Over.dc.html" class="">Over Sophie</a><a href="Web-Cadeaubon.dc.html" class="">Cadeaubon</a><a href="Web-Contact.dc.html" class="">Contact</a></nav>
+<div class="hd-r"><a class="btn btn-p" href="Web-Boeken.dc.html">Boek nu</a>
+<details class="menu"><summary aria-label="Menu openen"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></summary><ul><li><a href="Web-Home.dc.html" class="">Home</a></li><li><a href="Web-Behandelingen.dc.html" class="">Behandelingen</a></li><li class="sub"><a href="Web-Tandenbleken.dc.html">Tanden bleken</a></li><li class="sub"><a href="Web-Pedicure.dc.html">(Spa) pedicure</a></li><li class="sub"><a href="Web-Wimpers.dc.html">Wimpers &amp; wenkbrauwen</a></li><li><a href="Web-Resultaten.dc.html" class="on">Resultaten &amp; reviews</a></li><li><a href="Web-Over.dc.html" class="">Over Sophie</a></li><li><a href="Web-Cadeaubon.dc.html" class="">Cadeaubon</a></li><li><a href="Web-Contact.dc.html" class="">Contact</a></li><li class="cta"><a href="Web-Boeken.dc.html">Boek je afspraak</a></li></ul></details></div>
+</div></header>
+<main id="top">
+<section class="ph-hero"><div class="wrap rv">
+<p class="crumb"><a href="Web-Home.dc.html">Home</a> / Resultaten &amp; reviews</p>
+<p class="eyebrow">Echt werk, echte klanten</p><h1>Resultaten &amp; <em>reviews</em></h1>
+<p class="lead">Echte resultaten, eerlijk in beeld.</p>
+</div></section>
+<section class="wrap">
+<div class="tabs" role="group" aria-label="Filter op behandeling"><sc-for list="{{cats}}" as="c" hint-placeholder-count="4"><button type="button" class="{{c.cls}}" aria-pressed="{{c.on}}" onClick="{{c.pick}}">{{c.label}}</button></sc-for></div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<sc-for list="{{shots}}" as="s" hint-placeholder-count="6"><figure class="rv" style="margin: 0">
+<sc-if value="{{s.img}}" hint-placeholder-val="{{false}}"><div class="round" style="aspect-ratio: 1/1"><img src="{{s.img}}" alt="{{s.alt}}"></div></sc-if>
+<sc-if value="{{s.ph}}" hint-placeholder-val="{{true}}"><div class="phimg" style="aspect-ratio: 1/1">{{s.alt}}</div></sc-if>
+<figcaption style="font-size: 13px; color: #6B5646; margin-top: 6px">{{s.cap}}</figcaption></figure></sc-for>
+</div></section>
+<section class="sec"><div class="wrap rv"><p class="eyebrow">Voor &amp; na</p><h2>Sleep en <em>vergelijk</em></h2><div class="ba">
+<img class="ba-img" src="assets/24489b409f.jpg" alt="Tanden voor de behandeling">
+<div class="ba-after" style="clip-path: inset(0 0 0 {{pos}}%)"><img class="ba-img" src="assets/6e67345dbf.jpg" alt="Tanden na de behandeling"></div>
+<div class="ba-line" style="left: {{pos}}%"><i>↔</i></div>
+<span class="ba-tag" style="left: 12px">Voor</span><span class="ba-tag" style="right: 12px">Na</span>
+<input class="ba-range" type="range" min="0" max="100" value="{{pos}}" onChange="{{onPos}}" aria-label="Schuif tussen voor en na">
+</div>
+<p class="note"> Resultaten verschillen per persoon.</p></div></section>
+<section class="sec tint"><div class="wrap">
+<div class="rv"><p class="eyebrow">Reviews</p><h2>Wat klanten <em>zeggen</em></h2>
+<div class="score"><b>4,9</b><div><span class="stars">★★★★★</span><br><small class="muted">60+ reviews via Google &amp; Salonized</small></div></div></div>
+<div class="revs"><div class="rev"><span class="stars" aria-label="5 sterren">★★★★★</span><p>“Sophie neemt echt de tijd voor je. Ik voelde me meteen op mijn gemak en mijn tanden zijn zichtbaar witter!”</p><small>Lisa · Tanden bleken</small></div><div class="rev"><span class="stars" aria-label="5 sterren">★★★★★</span><p>“Heerlijke spa pedicure, mijn voeten voelden als nieuw. Sophie werkt super netjes en is zo lief.”</p><small>Sanne · Spa pedicure + gellak</small></div><div class="rev"><span class="stars" aria-label="5 sterren">★★★★★</span><p>“Mijn lash lift is precies zoals ik wilde. Mooie studio en Sophie geeft echt eerlijk advies.”</p><small>Noor · Lash lift</small></div><div class="rev"><span class="stars" aria-label="5 sterren">★★★★★</span><p>“Samen met mijn zus duo gebleekt, wat een leuke ervaring. Sophie legt alles rustig uit.”</p><small>Demi · Duo bleken</small></div></div>
+<div class="card rv" style="margin-top: 16px; text-align: center"><h3>Ben je al bij me geweest?</h3><p>Je helpt me enorm met een eerlijke review.</p><div class="ctas" style="justify-content: center; margin-top: 14px"><a class="btn btn-p" href="https://www.google.com/maps/search/?api=1&amp;query=AMORE+Beautystudio+Eindhoven">Schrijf een Google-review</a></div></div>
+</div></section>
+<section class="sec" style="padding-top: 24px"><div class="wrap"><div class="rv"><p class="eyebrow">@amorebeautystudio</p><h2>Meer op <em>Instagram</em></h2></div><div class="rail"><a href="https://www.instagram.com/amorebeautystudio/" aria-label="Reel: waarom bleken mensen hun tanden op Instagram"><video poster="assets/4744380d54.jpg" autoplay="" muted="" loop="" playsinline="" aria-hidden="true"></video></a><a href="https://www.instagram.com/amorebeautystudio/" aria-label="Reel: hoe ziet een bleekbehandeling eruit op Instagram"><video poster="assets/095575079f.jpg" autoplay="" muted="" loop="" playsinline="" aria-hidden="true"></video></a><a href="https://www.instagram.com/amorebeautystudio/" aria-label="Reel: de grootste fout bij tanden bleken op Instagram"><video poster="assets/214462a62a.jpg" autoplay="" muted="" loop="" playsinline="" aria-hidden="true"></video></a><a href="https://www.instagram.com/amorebeautystudio/" aria-label="Reel: white smile, happy me op Instagram"><video poster="assets/6e67345dbf.jpg" autoplay="" muted="" loop="" playsinline="" aria-hidden="true"></video></a></div></div></section>
+</main>
+<footer class="ft"><div class="wrap">
+<div><a class="logo" href="Web-Home.dc.html" aria-label="AMORE Beautystudio"><b>AMORE</b><span>BEAUTYSTUDIO</span></a>
+<p class="muted" style="margin-top: 14px; max-width: 22em">Beauty · Teeth · Care. Self-care, schoonheid en zelfvertrouwen in één stijlvolle studio in Eindhoven.</p>
+<div class="soc" style="margin-top: 14px"><a href="https://www.instagram.com/amorebeautystudio/" aria-label="Instagram"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r=".8"></circle></svg></a><a href="https://www.tiktok.com/@amorebeautystudio" aria-label="TikTok"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3v11a4 4 0 1 1-4-4"></path><path d="M14 3c.5 3 2.5 5 5 5"></path></svg></a><a href="https://wa.me/31612345678?text=Hoi%20Sophie%2C%20ik%20heb%20een%20vraag." aria-label="WhatsApp"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.5-4A8 8 0 1 1 9 19.5z"></path></svg></a></div></div>
+<div><h4>Behandelingen</h4><ul><li><a href="Web-Tandenbleken.dc.html">Tanden bleken</a></li><li><a href="Web-Pedicure.dc.html">(Spa) pedicure + gellak</a></li><li><a href="Web-Wimpers.dc.html">Wimpers &amp; wenkbrauwen</a></li><li><a href="Web-Behandelingen.dc.html">Alle prijzen</a></li><li><a href="Web-Cadeaubon.dc.html">Cadeaubonnen</a></li></ul></div>
+<div><h4>Studio</h4><ul><li>Dorpsstraat 12<br>Eindhoven</li><li><a href="tel:+31612345678">06 12 34 56 78</a></li><li><a href="mailto:info@amorebeautystudio.nl">info@amorebeautystudio.nl</a></li></ul></div>
+<div><h4>Openingstijden</h4><ul><li>Di–vr · 09:00–18:00</li><li>Za · 09:00–16:00</li><li><a href="Web-Boeken.dc.html">Bekijk vrije plekken</a></li></ul></div>
+<div class="legal"><span>© 2026 AMORE Beautystudio</span><span>Demo-website door Sempra Solutions · prijzen, tijden en reviews zijn voorbeeldcontent</span><a href="Web-Contact.dc.html#annuleren">Annuleringsbeleid</a><a href="#top">Privacyverklaring</a><a href="#top">Algemene voorwaarden</a></div>
+</div></footer>
+<div class="bar"><span>Vanaf <b>€84,99</b></span><a class="btn" href="Web-Boeken.dc.html">Boek nu</a></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":5400}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { pos: 50, cat: '' }; }
+renderVals() {
+const S = [
+{ c: 't', img: 'assets/4744380d54.jpg', alt: 'Witte glimlach naast kleurenwaaier', cap: 'Tanden bleken' },
+{ c: 't', img: 'assets/6e67345dbf.jpg', alt: 'Kleurmeting tijdens de intake', cap: 'Tanden bleken · intake' },
+{ c: 'p', img: 'assets/095575079f.jpg', alt: 'Spa pedicure', cap: 'Spa pedicure + gellak' },
+{ c: 'w', img: 'assets/214462a62a.jpg', alt: 'Voor en na een lash lift', cap: 'Lash lift' }
+];
+const C = [{ id: '', label: 'Alles' }, { id: 't', label: 'Tanden' }, { id: 'p', label: 'Pedicure' }, { id: 'w', label: 'Wimpers' }];
+const cat = this.state.cat;
+return { soloOn: !this.state.duo, pos: this.state.pos, onPos: (e) => this.setState({ pos: Number(e.target.value) }),
+cats: C.map((c) => ({ ...c, on: c.id === cat, cls: c.id === cat ? 'on' : '', pick: () => this.setState({ cat: c.id }) })),
+shots: S.filter((s) => !cat || s.c === cat).map((s) => ({ ...s, ph: !s.img })), };
+}
+}
+</script>
+</body>
+</html>

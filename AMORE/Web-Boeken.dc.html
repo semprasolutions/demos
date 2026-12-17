@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<title>AMORE – Online boeken</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<script src="runtime.js" defer></script>
+<link rel="stylesheet" href="assets/22541db8a4.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&amp;family=Jost:wght@400;500&amp;display=swap">
+<style>
+body{margin:0;background:#F8F1E9}
+a{color:#7A5A40}a:hover{color:#5C4330}
+.xmas{background:linear-gradient(rgba(43,30,22,.7),rgba(43,30,22,.82))}
+.phimg{display:grid;place-items:center;border-radius:22px;background:repeating-linear-gradient(135deg,#EFE3D6 0 12px,#E9DCCB 12px 24px);color:#6B5646;font-size:13px;text-align:center;padding:16px;width:100%}
+.final .muted{color:#D9C7B4}
+html,body{overflow-x:clip}
+body{background:radial-gradient(1100px 700px at 8% 0%,rgba(226,196,165,.55),transparent 60%),radial-gradient(900px 640px at 100% 38%,rgba(236,206,190,.5),transparent 62%),radial-gradient(800px 600px at 20% 100%,rgba(226,203,177,.45),transparent 60%),#F8F1E9;background-attachment:fixed}
+.cg .split{display:grid;gap:32px}
+@media (min-width:900px){.cg .split{gap:48px}.cg .ba{max-width:620px}}
+</style>
+</helmet>
+<div class="cg" style="font-family: 'Jost', system-ui, sans-serif; color: #2B1E16">
+<div class="prog" aria-hidden="true"></div>
+<header class="hd"><div class="wrap">
+<a class="logo" href="Web-Home.dc.html" aria-label="AMORE Beautystudio, naar home"><b>AMORE</b><span>BEAUTYSTUDIO</span></a>
+<nav class="nav" aria-label="Hoofdmenu"><a href="Web-Home.dc.html" class="">Home</a><a href="Web-Behandelingen.dc.html" class="">Behandelingen</a><a href="Web-Resultaten.dc.html" class="">Resultaten &amp; reviews</a><a href="Web-Over.dc.html" class="">Over Sophie</a><a href="Web-Cadeaubon.dc.html" class="">Cadeaubon</a><a href="Web-Contact.dc.html" class="">Contact</a></nav>
+<div class="hd-r"><a class="btn btn-p" href="Web-Boeken.dc.html">Boek nu</a>
+<details class="menu"><summary aria-label="Menu openen"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></summary><ul><li><a href="Web-Home.dc.html" class="">Home</a></li><li><a href="Web-Behandelingen.dc.html" class="">Behandelingen</a></li><li class="sub"><a href="Web-Tandenbleken.dc.html">Tanden bleken</a></li><li class="sub"><a href="Web-Pedicure.dc.html">(Spa) pedicure</a></li><li class="sub"><a href="Web-Wimpers.dc.html">Wimpers &amp; wenkbrauwen</a></li><li><a href="Web-Resultaten.dc.html" class="">Resultaten &amp; reviews</a></li><li><a href="Web-Over.dc.html" class="">Over Sophie</a></li><li><a href="Web-Cadeaubon.dc.html" class="">Cadeaubon</a></li><li><a href="Web-Contact.dc.html" class="">Contact</a></li><li class="cta"><a href="Web-Boeken.dc.html">Boek je afspraak</a></li></ul></details></div>
+</div></header>
+<main id="top">
+<section class="wrap" style="max-width: 720px; padding-top: 24px">
+<p class="eyebrow">Online boeken</p><h1 style="font-size: 44px; margin: 8px 0 16px">Plan je <em style="color: #7A5A40">moment</em></h1>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin-bottom: 8px" aria-hidden="true"><sc-for list="{{bars}}" as="b" hint-placeholder-count="4"><span style="height: 4px; border-radius: 4px; background: {{b.c}}"></span></sc-for></div>
+<p class="muted" style="font-size: 14px; margin-bottom: 18px">Stap {{stepNo}} van 4 · {{stepName}}</p>
+
+<sc-if value="{{s0}}" hint-placeholder-val="{{true}}">
+<div class="tabs" role="group" aria-label="Categorie"><button type="button" class="{{ct.t.cls}}" aria-pressed="{{ct.t.on}}" onClick="{{ct.t.pick}}" style="gap: 8px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3c-2 0-3.5 1.6-3.5 4 0 2.5 1 4 1.5 6.5.5 3 1 7.5 2.5 7.5S9 18 10 16c.5-1 1-1.5 2-1.5s1.5.5 2 1.5c1 2 1.5 5 3 5s2-4.5 2.5-7.5c.5-2.5 1.5-4 1.5-6.5 0-2.4-1.5-4-3.5-4-2 0-3 1-5 1S9 3 7 3z"></path></svg>Tanden bleken</button><button type="button" class="{{ct.p.cls}}" aria-pressed="{{ct.p.on}}" onClick="{{ct.p.pick}}" style="gap: 8px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21c-2.5 0-3.5-2-3-5 .4-2.6 1-4.5 1-6.5 0-2 1.4-3 2.8-3s2.9 1.2 2.9 3.5c0 2-1 3.5-1 6 0 2.5.5 5-2.7 5z"></path><circle cx="14.6" cy="5.2" r="1.2"></circle><circle cx="17.2" cy="7" r="1"></circle><circle cx="18.8" cy="9.6" r=".9"></circle><circle cx="12.6" cy="3.2" r="1"></circle></svg>Pedicure</button><button type="button" class="{{ct.w.cls}}" aria-pressed="{{ct.w.on}}" onClick="{{ct.w.pick}}" style="gap: 8px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11c2.5 3.5 5.5 5 9 5s6.5-1.5 9-5"></path><path d="M5.2 13.6L3.6 16M8.6 15.3L7.9 18M12 16v2.8M15.4 15.3l.7 2.7M18.8 13.6l1.6 2.4"></path></svg>Wimpers</button></div>
+<div style="display: grid; gap: 10px"><sc-for list="{{svcs}}" as="v" hint-placeholder-count="4">
+<button type="button" onClick="{{v.pick}}" aria-pressed="{{v.on}}" style="display: flex; justify-content: space-between; align-items: center; gap: 12px; width: 100%; text-align: left; font: inherit; color: #2B1E16; cursor: pointer; border-radius: 20px; padding: 16px 18px; background: #FFFDF9; border: 2px solid {{v.bc}}">
+<span><b style="font-weight: 500; font-size: 17px; display: block">{{v.n}}</b><small style="color: #6B5646">{{v.d}}</small><sc-if value="{{v.s}}" hint-placeholder-val="{{false}}"><span style="display: inline-block; margin-top: 6px; background: #EFE3D6; color: #5C4330; border-radius: 999px; padding: 3px 10px; font-size: 12px; font-weight: 500">{{v.s}}</span></sc-if></span>
+<span style="font-family: 'Cormorant Garamond', serif; font-size: 24px; font-weight: 600; white-space: nowrap">{{v.price}}</span></button>
+</sc-for></div>
+</sc-if>
+
+<sc-if value="{{inW}}" hint-placeholder-val="{{false}}">
+<div style="background: #FFFFFF; border: 1px solid #E5E5E5; border-radius: 14px; overflow: hidden; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; color: #222222; box-shadow: 0 10px 30px rgba(0,0,0,.08)">
+<div style="padding: 16px">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-bottom: 12px; border-bottom: 1px solid #EEEEEE; font-size: 14px"><span><b style="font-weight: 600">{{sel.n}}</b><br><span style="color: #666666">{{sel.d}}</span></span><b style="font-weight: 600">{{total}}</b></div>
+<sc-if value="{{s1}}" hint-placeholder-val="{{false}}">
+<p style="margin: 14px 0 8px; font-weight: 600; font-size: 15px">Kies een datum</p>
+<div style="display: flex; gap: 6px; overflow-x: auto"><sc-for list="{{days}}" as="d" hint-placeholder-count="7"><button type="button" onClick="{{d.pick}}" aria-pressed="{{d.on}}" style="flex: 0 0 52px; min-height: 60px; border-radius: 8px; cursor: pointer; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; border: 1px solid {{d.bc}}; background: {{d.bg}}; color: {{d.fg}}; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px"><small style="font-size: 11px; text-transform: uppercase">{{d.w}}</small><b style="font-size: 17px">{{d.n}}</b></button></sc-for></div>
+<p style="margin: 14px 0 8px; font-weight: 600; font-size: 15px">Kies een tijd</p>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px"><sc-for list="{{slots}}" as="t" hint-placeholder-count="6"><button type="button" onClick="{{t.pick}}" aria-pressed="{{t.on}}" style="min-height: 44px; border-radius: 8px; cursor: pointer; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; font-size: 15px; border: 1px solid {{t.bc}}; background: {{t.bg}}; color: {{t.fg}}">{{t.t}}</button></sc-for></div>
+</sc-if>
+<sc-if value="{{s2}}" hint-placeholder-val="{{false}}">
+<p style="margin: 14px 0 4px; font-size: 14px; color: #666666">{{dayLabel}} om {{time}}</p>
+<label style="display: block; margin-top: 10px; font-size: 13px; color: #444444">Naam<input type="text" autocomplete="name" style="display: block; width: 100%; box-sizing: border-box; margin-top: 4px; min-height: 44px; border: 1px solid #CCCCCC; border-radius: 8px; padding: 10px; font: inherit; font-size: 16px"></label>
+<label style="display: block; margin-top: 10px; font-size: 13px; color: #444444">Telefoonnummer<input type="tel" autocomplete="tel" style="display: block; width: 100%; box-sizing: border-box; margin-top: 4px; min-height: 44px; border: 1px solid #CCCCCC; border-radius: 8px; padding: 10px; font: inherit; font-size: 16px"></label>
+<label style="display: block; margin-top: 10px; font-size: 13px; color: #444444">E-mailadres<input type="email" autocomplete="email" style="display: block; width: 100%; box-sizing: border-box; margin-top: 4px; min-height: 44px; border: 1px solid #CCCCCC; border-radius: 8px; padding: 10px; font: inherit; font-size: 16px"></label>
+<label style="display: block; margin-top: 10px; font-size: 13px; color: #444444">Opmerking (optioneel)<textarea style="display: block; width: 100%; box-sizing: border-box; margin-top: 4px; min-height: 44px; border: 1px solid #CCCCCC; border-radius: 8px; padding: 10px; font: inherit; font-size: 16px; min-height: 70px"></textarea></label>
+</sc-if>
+<sc-if value="{{s3}}" hint-placeholder-val="{{false}}">
+<p style="margin: 14px 0 8px; font-weight: 600; font-size: 15px">Overzicht</p>
+<div style="font-size: 14px; display: grid; gap: 4px; color: #444444"><span>{{dayLabel}} om {{time}}</span><span>AMORE Beautystudio, Dorpsstraat 12, Eindhoven</span></div>
+<p style="margin: 14px 0 8px; font-weight: 600; font-size: 15px">Hoe wil je betalen?</p>
+<div style="display: grid; gap: 6px"><sc-for list="{{pays}}" as="p" hint-placeholder-count="2"><button type="button" onClick="{{p.pick}}" aria-pressed="{{p.on}}" style="display: flex; justify-content: space-between; align-items: center; gap: 10px; text-align: left; cursor: pointer; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; color: #222222; border-radius: 8px; padding: 12px; background: #FFFFFF; border: 2px solid {{p.bc}}"><span><b style="font-weight: 600; display: block; font-size: 15px">{{p.n}}</b><small style="color: #666666">{{p.d}}</small></span><span style="font-size: 14px">{{p.a}}</span></button></sc-for></div>
+<label style="display: flex; gap: 8px; align-items: flex-start; margin-top: 12px; font-size: 13px; color: #444444; line-height: 1.4"><input type="checkbox" style="width: 18px; height: 18px; margin-top: 1px"> Ik ga akkoord met de annuleringsvoorwaarden</label>
+</sc-if>
+<sc-if value="{{s4}}" hint-placeholder-val="{{false}}">
+<div style="text-align: center; padding: 20px 0 6px"><span style="display: inline-grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: #7A5A40; color: #FFFFFF; font-size: 26px">✓</span>
+<p style="margin: 12px 0 4px; font-weight: 600; font-size: 18px">Je afspraak is bevestigd</p>
+<p style="margin: 0; font-size: 14px; color: #666666; line-height: 1.5">{{dayLabel}} om {{time}}<br>Je ontvangt een bevestiging per e-mail en een herinnering 24 uur van tevoren.</p></div>
+</sc-if>
+<sc-if value="{{wNav}}" hint-placeholder-val="{{true}}">
+<div style="display: flex; gap: 8px; margin-top: 16px"><button type="button" onClick="{{back}}" style="flex: 0 0 auto; min-height: 46px; padding: 0 16px; border-radius: 8px; border: 1px solid #CCCCCC; background: #FFFFFF; color: #222222; cursor: pointer; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; font-size: 15px">Terug</button><button type="button" onClick="{{next}}" disabled="{{blocked}}" style="flex: 1; min-height: 46px; border-radius: 8px; border: 0; background: {{nextBg}}; color: #FFFFFF; cursor: pointer; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; font-size: 15px; font-weight: 600">{{nextLabel}}</button></div>
+</sc-if>
+</div>
+<p style="margin: 0; padding: 10px; border-top: 1px solid #EEEEEE; text-align: center; font-size: 11px; color: #888888">Online boeken via Salonized</p>
+</div>
+<sc-if value="{{s4}}" hint-placeholder-val="{{false}}"><div class="ctas" style="justify-content: center; margin-top: 18px"><a class="btn btn-g" href="Web-Home.dc.html">Terug naar home</a></div></sc-if>
+<p class="note"></p>
+</sc-if>
+
+<sc-if value="{{showNav}}" hint-placeholder-val="{{true}}">
+<div style="position: sticky; bottom: 12px; display: flex; gap: 10px; margin-top: 22px; background: #2B1E16; color: #F8F1E9; border-radius: 24px; padding: 10px 10px 10px 18px; align-items: center; box-shadow: 0 16px 40px rgba(43,30,22,.3)">
+<span style="flex: 1; font-size: 13px; color: #D9C7B4; line-height: 1.3">{{sel.n}}<b style="display: block; color: #F8F1E9; font-family: 'Cormorant Garamond', serif; font-size: 22px">{{total}}</b></span>
+<sc-if value="{{canBack}}" hint-placeholder-val="{{false}}"><button type="button" class="btn" onClick="{{back}}" style="background: transparent; color: #F8F1E9; border-color: #6B5646; min-height: 48px; padding: 0 16px">Terug</button></sc-if>
+<button type="button" class="btn btn-l" onClick="{{next}}" disabled="{{blocked}}" style="min-height: 48px; padding: 0 20px">{{nextLabel}}</button>
+</div>
+</sc-if>
+<p class="note" style="text-align: center; margin-bottom: 24px">Je afspraak wordt veilig vastgelegd via Salonized</p>
+</section>
+</main>
+<footer class="ft"><div class="wrap">
+<div><a class="logo" href="Web-Home.dc.html" aria-label="AMORE Beautystudio"><b>AMORE</b><span>BEAUTYSTUDIO</span></a>
+<p class="muted" style="margin-top: 14px; max-width: 22em">Beauty · Teeth · Care. Self-care, schoonheid en zelfvertrouwen in één stijlvolle studio in Eindhoven.</p>
+<div class="soc" style="margin-top: 14px"><a href="https://www.instagram.com/amorebeautystudio/" aria-label="Instagram"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r=".8"></circle></svg></a><a href="https://www.tiktok.com/@amorebeautystudio" aria-label="TikTok"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3v11a4 4 0 1 1-4-4"></path><path d="M14 3c.5 3 2.5 5 5 5"></path></svg></a><a href="https://wa.me/31612345678?text=Hoi%20Sophie%2C%20ik%20heb%20een%20vraag." aria-label="WhatsApp"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.5-4A8 8 0 1 1 9 19.5z"></path></svg></a></div></div>
+<div><h4>Behandelingen</h4><ul><li><a href="Web-Tandenbleken.dc.html">Tanden bleken</a></li><li><a href="Web-Pedicure.dc.html">(Spa) pedicure + gellak</a></li><li><a href="Web-Wimpers.dc.html">Wimpers &amp; wenkbrauwen</a></li><li><a href="Web-Behandelingen.dc.html">Alle prijzen</a></li><li><a href="Web-Cadeaubon.dc.html">Cadeaubonnen</a></li></ul></div>
+<div><h4>Studio</h4><ul><li>Dorpsstraat 12<br>Eindhoven</li><li><a href="tel:+31612345678">06 12 34 56 78</a></li><li><a href="mailto:info@amorebeautystudio.nl">info@amorebeautystudio.nl</a></li></ul></div>
+<div><h4>Openingstijden</h4><ul><li>Di–vr · 09:00–18:00</li><li>Za · 09:00–16:00</li><li><a href="Web-Boeken.dc.html">Bekijk vrije plekken</a></li></ul></div>
+<div class="legal"><span>© 2026 AMORE Beautystudio</span><span>Demo-website door Sempra Solutions · prijzen, tijden en reviews zijn voorbeeldcontent</span><a href="Web-Contact.dc.html#annuleren">Annuleringsbeleid</a><a href="#top">Privacyverklaring</a><a href="#top">Algemene voorwaarden</a></div>
+</div></footer>
+<div class="bar"><span>Vanaf <b>€84,99</b></span><a class="btn" href="Web-Boeken.dc.html">Boek nu</a></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1500}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { step: 0, cat: 't', svc: 1, day: 0, time: '', pay: 0 }; }
+renderVals() {
+const SV = [
+{ c: 't', n: 'Tanden bleken · 3 sessies', d: '€28,33 per sessie · 30 min', p: 84.99 },
+{ c: 't', n: 'Tanden bleken · 5 sessies', d: '€25,00 per sessie', p: 124.99, s: 'Bespaar €16,66' },
+{ c: 't', n: 'Tanden bleken · 10 sessies', d: '€19,00 per sessie', p: 189.99, s: 'Bespaar €93,31' },
+{ c: 't', n: 'Duo bleken · 3 sessies', d: 'Voor 2 personen', p: 154.99, s: 'Samen bespaar je €15' },
+{ c: 't', n: 'Touch-up white', d: '30 min', p: 29.99 },
+{ c: 'p', n: 'Spa pedicure', d: '[duur]', p: 0 },
+{ c: 'p', n: 'Spa pedicure + gellak', d: '[duur]', p: 0 },
+{ c: 'p', n: 'De complete spa', d: 'Pedicure + gellak + massage', p: 0 },
+{ c: 'w', n: 'Lash lift', d: 'Houdt 6–8 weken · [duur]', p: 0 },
+{ c: 'w', n: 'Brow lamination', d: '[duur]', p: 0 },
+{ c: 'w', n: 'Wimpers + wenkbrauwen verven', d: '[duur]', p: 0 }
+];
+const eur = (x) => x ? '€' + x.toFixed(2).replace('.', ',') : '[€]';
+const CT = [{ id: 't', label: 'Tanden bleken' }, { id: 'p', label: 'Pedicure' }, { id: 'w', label: 'Wimpers' }];
+const DY = [['di', 1], ['wo', 2], ['do', 3], ['vr', 4], ['za', 5], ['ma', 7], ['di', 8]];
+const TM = ['09:00', '09:30', '10:00', '11:00', '11:30', '13:00', '14:30', '16:00', '19:00'];
+const st = this.state, step = st.step;
+const sel0 = SV[st.svc]; const sel = { ...sel0, price: eur(sel0.p) };
+const discAmt = 0;
+const tot = sel0.p - discAmt;
+const busy = (d, i) => (d * 3 + i) % 4 === 0;
+const names = ['Kies je behandeling', 'Datum & tijd', 'Je gegevens', 'Bevestigen', 'Bevestigd'];
+const day = DY[st.day];
+return { soloOn: !this.state.duo, s0: step === 0, s1: step === 1, s2: step === 2, s3: step === 3, s4: step === 4,
+stepNo: Math.min(step + 1, 4), stepName: names[step], inW: step > 0, wNav: step > 0 && step < 4,
+bars: [0, 1, 2, 3].map((i) => ({ c: i <= step ? '#7A5A40' : '#E6D6C4' })), catLabel: CT.find((c) => c.id === st.cat).label,
+ct: Object.fromEntries(CT.map((c) => [c.id, { on: c.id === st.cat, cls: c.id === st.cat ? 'on' : '', pick: () => this.setState({ cat: c.id }) }])),
+svcs: SV.map((v, i) => ({ ...v, i, s: v.s ? (v.s + '') : '', price: eur(v.p), on: i === st.svc, bc: i === st.svc ? '#7A5A40' : '#E6D6C4', pick: () => this.setState({ svc: i }) })).filter((v) => v.c === st.cat),
+days: DY.map((d, i) => ({ w: d[0], n: d[1], on: i === st.day, bc: i === st.day ? '#7A5A40' : '#DDDDDD', bg: i === st.day ? '#7A5A40' : '#FFFFFF', fg: i === st.day ? '#FFFFFF' : '#222222', pick: () => this.setState({ day: i, time: '' }) })),
+slots: TM.map((t, i) => ({ t, i })).filter((x) => !busy(st.day, x.i)).map(({ t }) => { const on = t === st.time; return { t, on, bc: on ? '#7A5A40' : '#DDDDDD', bg: on ? '#7A5A40' : '#FFFFFF', fg: on ? '#FFFFFF' : '#222222', pick: () => this.setState({ time: t }) }; }),
+sel, dayLabel: day[0] + ' ' + day[1] + ' december', time: st.time || '–',
+hasDisc: discAmt > 0, disc: '−' + eur(discAmt), total: sel0.p ? eur(tot) : '[€]',
+pays: [{ id: 0, n: 'Betaal in de salon', d: 'Pin of contant na je behandeling', a: sel0.p ? eur(tot) : '[€]' }, { id: 1, n: 'Nu betalen met iDEAL', d: 'Klaar, je hoeft niets meer te doen', a: sel0.p ? eur(tot) : '[€]' }].map((p) => ({ ...p, on: p.id === st.pay, bc: p.id === st.pay ? '#7A5A40' : '#E6D6C4', pick: () => this.setState({ pay: p.id }) })).map((p) => ({ ...p, bc: p.on ? '#7A5A40' : '#DDDDDD' })),
+showNav: step === 0, canBack: false, blocked: step === 1 && !st.time, nextBg: step === 1 && !st.time ? '#C9B8AA' : '#7A5A40',
+nextLabel: step === 0 ? 'Kies datum & tijd' : step === 3 ? (st.pay === 1 ? 'Betalen met iDEAL' : 'Afspraak bevestigen') : 'Volgende',
+next: () => this.setState({ step: Math.min(step + 1, 4) }), back: () => this.setState({ step: Math.max(step - 1, 0) }), };
+}
+}
+</script>
+</body>
+</html>
