@@ -84,3 +84,18 @@ document.addEventListener('DOMContentLoaded',()=>{
 });
 /* lock page scroll while the full-screen menu is open */
 new MutationObserver(()=>{const n=document.getElementById('nav');if(n)document.documentElement.style.overflow=n.classList.contains('open')?'hidden':''}).observe(document.getElementById('nav')||document.body,{attributes:true,attributeFilter:['class']});
+
+/* preview only: full-width bar with a drop-up list of pages that are not in the menu */
+{const PG=[['demo.html','Gratis demo'],['bedankt.html','Bedankt'],['404.html','404'],['privacy.html','Privacy'],['contact.html','Contact'],['voorwaarden.html','Voorwaarden']];
+ const addPg=()=>{const pv=document.querySelector('.pv');if(pv)pv.remove();
+  const here=location.pathname.split('/').pop(),cur=PG.find(x=>x[0]===here);
+  const bar=document.createElement('div');bar.className='pvbar';
+  bar.innerHTML='<div class="pvbar-m" id="pvbarM" hidden>'+PG.map(([h,t])=>'<a href="'+h+'"'+(h===here?' class="on" aria-current="page"':'')+'>'+t+'</a>').join('')+'</div>'
+   +'<button type="button" class="pvbar-b" aria-expanded="false" aria-controls="pvbarM"><span>Pagina\'s die niet in het menu staan'+(cur?' · <b>'+cur[1]+'</b>':'')+'</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button>';
+  document.body.append(bar);document.body.classList.add('has-pvbar');
+  const bt=bar.querySelector('.pvbar-b'),m=bar.querySelector('.pvbar-m');
+  const set=o=>{m.hidden=!o;bt.setAttribute('aria-expanded',o);bar.classList.toggle('open',o)};
+  bt.onclick=e=>{e.stopPropagation();set(m.hidden)};
+  document.addEventListener('click',e=>{if(!bar.contains(e.target))set(false)});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')set(false)})};
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',addPg);else addPg()}
