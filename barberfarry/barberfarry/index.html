@@ -1,0 +1,1090 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Barber Farry · Barbershop Eindhoven · demo door Sempra Solutions</title>
+<meta name="description" content="Demo-ontwerp van Sempra Solutions voor Barber Farry, barbershop aan de Bredalaan 115 in Eindhoven.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0B0D10">
+<link rel="icon" href="assets/18d0c55c50c35dfd10ad0ba3a322d2f7.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&amp;family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;700&amp;display=swap">
+<style>html,body{margin:0;background:#0B0D10}</style>
+<style id="variant-css"></style>
+<script src="react.js"></script>
+<script src="react-dom.js"></script>
+<script src="dc-runtime.js"></script>
+</head>
+<body>
+<div id="app"></div>
+<template id="tpl-m">
+
+<div style="width: 100%; background: #0B0D10; color: #F2F4F7; font-family: Inter, sans-serif; position: relative; overflow-x: clip">
+<sc-if value="{{showBar}}" hint-placeholder-val="{{ true }}"><div class="sp-bar" role="note"><img src="assets/6fc4c2ab4c30ce09ef1a9abd673ec78d.svg" alt="Sempra Solutions" width="139" height="20"><span>Dit is een <b>demo-ontwerp</b> van Sempra Solutions voor Barber Farry</span><button type="button" class="sp-x" onClick="{{closeBar}}" aria-label="Demo-balk sluiten"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div></sc-if>
+<sc-if value="{{showDemo}}" hint-placeholder-val="{{ false }}"><div class="demo-ov" onClick="{{closeDemo}}"><div class="demo-card" role="dialog" aria-modal="true" aria-labelledby="demoT" onClick="{{stop}}"><img src="assets/6fc4c2ab4c30ce09ef1a9abd673ec78d.svg" alt="Sempra Solutions" width="153" height="22"><h3 id="demoT">Dit is een demo</h3><p>Nog niet alle knoppen en pagina&#39;s werken. Vind je de demo gaaf? Dan maken we de hele website werkend, met alle pagina&#39;s.</p><button type="button" onClick="{{closeDemo}}">Verder kijken</button></div></div></sc-if>
+<header style="height: 68px; padding: 0 20px; display: flex; align-items: center; justify-content: space-between; position: {{hdrPos}}; top: {{hdrTop}}; left: 0; right: 0; width: 100%; max-width: 100%; box-sizing: border-box; z-index: {{hdrZ}}; background: {{hdrBg}}">
+<a href="#" onClick="{{goHome}}" aria-label="Barber Farry, naar de homepage" style="display: flex; align-items: center; gap: 10px"><img src="assets/18d0c55c50c35dfd10ad0ba3a322d2f7.png" alt="" style="height: 40px; width: auto; display: block"><span style="font-family: 'Space Grotesk'; font-weight: 700; letter-spacing: 3px; font-size: 15px">BARBER FARRY</span></a>
+<button type="button" class="hb {{hbCls}}" onClick="{{toggleMenu}}" aria-label="{{hbLabel}}" aria-expanded="{{menuOpen}}" style="width: 48px; height: 48px; margin-right: -10px; background: none; border: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; padding: 0"><span class="b1"></span><span class="b2"></span><span class="b3"></span></button>
+</header>
+<sc-if value="{{menuOpen}}" hint-placeholder-val="{{ false }}">
+<div style="position: fixed; inset: 0; width: 100%; max-width: 100%; height: 100dvh; z-index: 75; background: #0B0D10; display: flex; flex-direction: column; padding: 0 20px 24px; box-sizing: border-box; overflow-y: auto; overscroll-behavior: contain">
+<div aria-hidden="true" style="height: 68px; flex-shrink: 0"></div>
+<nav style="display: flex; flex-direction: column; margin-top: 8px; flex-shrink: 0">
+<a href="#boeken" onClick="{{demo}}" style="display: flex; align-items: center; justify-content: space-between; padding: 14px 0; border-bottom: 1px solid #1E242C; font-family: 'Space Grotesk'; font-size: 20px; font-weight: 700"><span style="display: flex; align-items: center; gap: 14px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FF4D57" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4L8.1 15.9M14.5 14.5L20 20M8.1 8.1L12 12"/></svg>Behandelingen</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FF4D57" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a href="#farry" onClick="{{demo}}" style="display: flex; align-items: center; justify-content: space-between; padding: 14px 0; border-bottom: 1px solid #1E242C; font-family: 'Space Grotesk'; font-size: 20px; font-weight: 700"><span style="display: flex; align-items: center; gap: 14px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FF4D57" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z"/></svg>Over ons</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FF4D57" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a href="#werk" onClick="{{demo}}" style="display: flex; align-items: center; justify-content: space-between; padding: 14px 0; border-bottom: 1px solid #1E242C; font-family: 'Space Grotesk'; font-size: 20px; font-weight: 700"><span style="display: flex; align-items: center; gap: 14px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FF4D57" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg>Ons werk</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FF4D57" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a href="#reviews" onClick="{{demo}}" style="display: flex; align-items: center; justify-content: space-between; padding: 14px 0; border-bottom: 1px solid #1E242C; font-family: 'Space Grotesk'; font-size: 20px; font-weight: 700"><span style="display: flex; align-items: center; gap: 14px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FF4D57" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>Reviews</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FF4D57" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a href="#team" onClick="{{demo}}" style="display: flex; align-items: center; justify-content: space-between; padding: 14px 0; border-bottom: 1px solid #1E242C; font-family: 'Space Grotesk'; font-size: 20px; font-weight: 700"><span style="display: flex; align-items: center; gap: 14px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FF4D57" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14c2.2.6 3.5 2.8 3.5 6"/></svg>Team</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FF4D57" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a href="#academy" onClick="{{demo}}" style="display: flex; align-items: center; justify-content: space-between; padding: 14px 0; border-bottom: 1px solid #1E242C; font-family: 'Space Grotesk'; font-size: 20px; font-weight: 700"><span style="display: flex; align-items: center; gap: 14px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FF4D57" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/><path d="M22 9v6"/></svg><span>Academy<span style="display: block; font-family: Inter; font-size: 12px; font-weight: 500; color: #9AA4B2; margin-top: 2px">Barber Academy Strijp · leer het vak</span></span></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FF4D57" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+</nav>
+<div style="margin: 24px 0 20px; flex-shrink: 0; background: #141920; border: 1px solid #222A34; border-radius: 18px; padding: 18px; display: flex; flex-direction: column; gap: 12px">
+<div style="font-size: 12px; letter-spacing: 2px; color: #FF4D57; font-weight: 600">CONTACT</div>
+<a href="https://maps.google.com/?q=Bredalaan+115+Eindhoven" style="display: flex; align-items: center; gap: 12px; min-height: 44px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FF4D57" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span style="flex-grow: 1; line-height: 1.35"><span style="display: block; font-weight: 600">Bredalaan 115</span><span style="font-size: 13px; color: #9AA4B2">5652 JC Eindhoven · route</span></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a href="tel:+31642268820" style="display: flex; align-items: center; gap: 12px; min-height: 44px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FF4D57" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><span style="flex-grow: 1; font-weight: 600">06 42 26 88 20</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a href="#contact" onClick="{{demo}}" style="display: flex; align-items: center; gap: 12px; min-height: 44px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FF4D57" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span style="flex-grow: 1; font-weight: 600">Openingstijden</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+</div>
+<a class="btn" href="#boeken" onClick="{{openBook}}" style="margin-top: auto; flex-shrink: 0; background: #E30B18; color: #FFFFFF; font-weight: 600; font-size: 17px; min-height: 60px; border-radius: 14px; display: flex; align-items: center; justify-content: center; gap: 10px; box-shadow: 0 8px 28px rgba(227,11,24,.35)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Boek je afspraak</a>
+</div>
+</sc-if>
+<section ref="{{setHero}}" style="position: relative; height: 660px; overflow: hidden; background: #0B0D10">
+<video src="assets/cd7496e8675d9246d27c069ffb5f8f70.mp4" poster="assets/8baa63e85638608ef997233eb155e11c.jpg" autoplay="" muted="" loop="" playsinline="" style="position: absolute; top: 0; left: 0; width: 100%; height: calc(100% - 2px); object-fit: cover"></video>
+<div style="position: absolute; inset: -2px; background: linear-gradient(180deg, rgba(11,13,16,.6) 0%, rgba(11,13,16,.1) 35%, rgba(11,13,16,.96) 100%)"></div>
+<div class="rv" style="position: absolute; left: 20px; right: 20px; bottom: 32px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; align-items: center; gap: 8px; font-size: 14px"><span style="font-family: 'Space Grotesk'; font-weight: 700; font-size: 18px">4,8</span><span style="color: #FF4D57; letter-spacing: 1px">★★★★★</span><span style="color: #C9D1DB">1.841 reviews</span></div>
+<h1 style="margin: 0; font-family: 'Space Grotesk'; font-size: 46px; line-height: 1; letter-spacing: -1px">Strak geknipt.<br>Elke keer.</h1>
+<p style="margin: 0; font-size: 16px; line-height: 1.5; color: #C9D1DB">Barbershop aan de Bredalaan in Eindhoven. Knippen, contouren en baard, sinds 2014.</p>
+<a class="btn" href="#boeken" onClick="{{openBook}}" style="margin-top: 8px; background: #E30B18; color: #FFFFFF; font-weight: 600; font-size: 16px; height: 56px; border-radius: 14px; display: flex; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 0 32px rgba(227,11,24,.35)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Boek je afspraak</a>
+</div>
+</section>
+
+<div ref="{{setWrap}}" style="{{bookWrap}}">
+<sc-if value="{{bookPage}}" hint-placeholder-val="{{ false }}"><div aria-hidden="true" style="height: 68px"></div></sc-if>
+<div aria-hidden="true" style="position: relative; height: 0"><svg class="hexc" aria-hidden="true" width="112" height="124" viewBox="-2 -2 112 124" style="right: -26px; top: -24px"><defs><filter id="hg4" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><g class="glw" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linejoin="round" opacity=".5" filter="url(#hg4)" style="transition: opacity .3s linear"><polygon points="63.9,12.0 63.9,36.0 43.1,48.0 22.3,36.0 22.3,12.0 43.1,0.0" stroke-opacity="0.67"/><polygon points="43.2,48.0 43.2,72.0 22.4,84.0 1.6,72.0 1.6,48.0 22.4,36.0" stroke-opacity="0.81"/><polygon points="84.7,48.0 84.7,72.0 63.9,84.0 43.1,72.0 43.1,48.0 63.9,36.0" stroke-opacity="0.81"/><polygon points="63.9,84.0 63.9,108.0 43.1,120.0 22.3,108.0 22.3,84.0 43.1,72.0" stroke-opacity="0.67"/><polygon points="105.5,84.0 105.5,108.0 84.7,120.0 63.9,108.0 63.9,84.0 84.7,72.0" stroke-opacity="0.49"/></g><g fill="none" stroke="#FFFFFF" stroke-width="1.4" stroke-linejoin="round"><polygon points="63.9,12.0 63.9,36.0 43.1,48.0 22.3,36.0 22.3,12.0 43.1,0.0" stroke-opacity="0.31"/><polygon points="43.2,48.0 43.2,72.0 22.4,84.0 1.6,72.0 1.6,48.0 22.4,36.0" stroke-opacity="0.35"/><polygon points="84.7,48.0 84.7,72.0 63.9,84.0 43.1,72.0 43.1,48.0 63.9,36.0" stroke-opacity="0.35"/><polygon points="63.9,84.0 63.9,108.0 43.1,120.0 22.3,108.0 22.3,84.0 43.1,72.0" stroke-opacity="0.31"/><polygon points="105.5,84.0 105.5,108.0 84.7,120.0 63.9,108.0 63.9,84.0 84.7,72.0" stroke-opacity="0.26"/></g></svg></div>
+<section id="boeken" ref="{{setBook}}" style="{{bookSec}}">
+
+<div style="padding: 0 4px 18px; display: flex; align-items: flex-end; justify-content: space-between; gap: 12px">
+<h2 style="margin: 0; font-family: 'Space Grotesk'; font-size: 30px; line-height: 1">{{title}}</h2>
+<sc-if value="{{showBack}}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{back}}" style="background: none; border: 0; color: {{backCol}}; font-size: 14px; display: flex; align-items: center; gap: 4px; min-height: 44px; padding: 0"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Terug</button></sc-if>
+</div>
+<div style="background: #FFFFFF; color: #16181D; overflow: hidden; {{cardSt}}">
+<sc-if value="{{showProgress}}" hint-placeholder-val="{{ true }}">
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; padding: 16px 18px 0">
+<sc-for list="{{progress}}" as="p" hint-placeholder-count="4"><div><div style="{{p.bar}}"></div><div style="{{p.lab}}">{{p.label}}</div></div></sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{step1}}" hint-placeholder-val="{{ true }}">
+<div style="padding: 6px 18px 8px">
+<sc-for list="{{services}}" as="s" hint-placeholder-count="5">
+<div style="display: flex; align-items: center; gap: 14px; padding: 16px 0; border-bottom: 1px solid #ECEEF1">
+<span style="width: 46px; height: 46px; border-radius: 14px; background: #FDECEE; color: #E30B18; display: flex; align-items: center; justify-content: center; flex-shrink: 0">
+<sc-if value="{{s.icKnip}}" hint-placeholder-val="{{ true }}"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4L8.1 15.9M14.5 14.5L20 20M8.1 8.1L12 12"/></svg></sc-if>
+<sc-if value="{{s.icCombi}}" hint-placeholder-val="{{ false }}"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 11.5V9a6.5 6.5 0 0 1 13 0v2.5"/><path d="M5.5 9.5c2.5.3 4.6-.6 6.5-2.6 1.6 2 3.8 2.9 6.5 2.6" fill="currentColor" fill-opacity=".25"/><path d="M5.5 11.5c0 5.2 2.9 9 6.5 9s6.5-3.8 6.5-9"/><path d="M7.5 14.5c1.2 1.6 2.8 2.4 4.5 2.4s3.3-.8 4.5-2.4"/><path d="M10 15.5c.8-.5 1.4-.5 2 0 .6-.5 1.2-.5 2 0"/></svg></sc-if>
+<sc-if value="{{s.icContour}}" hint-placeholder-val="{{ false }}"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 21v-3.2C6.3 16.5 5 14.2 5 11.3 5 7 8.2 4 12.4 4c3.9 0 6.6 2.6 6.6 6.2 0 .9.4 1.5 1.2 2.5.3.4.1.9-.4 1l-1 .2V16c0 1-.7 1.6-1.6 1.6H15.6V21"/><path d="M5.4 9.3C6.2 6 9 4 12.4 4c3 0 5.3 1.4 6.2 3.8l-5.3.1-1 2.6H9l-1.4 2.2" fill="currentColor" fill-opacity=".3"/><path d="M13.3 7.9l-1 2.6H9" stroke-width="2"/></svg></sc-if>
+<sc-if value="{{s.icTrim}}" hint-placeholder-val="{{ false }}"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 6v4c0 5.5 3.1 10 7 10s7-4.5 7-10V6" /><path d="M5 9.5c1.4 1.3 3 1.8 4.5 1.3M19 9.5c-1.4 1.3-3 1.8-4.5 1.3"/><path d="M9 14c1-.8 2.2-.8 3 0 .8-.8 2-.8 3 0"/><path d="M9.5 17.2h5"/><path d="M8 3.5v2M10.7 3v2.5M13.3 3v2.5M16 3.5v2" stroke-width="1.4"/></svg></sc-if>
+<sc-if value="{{s.icShave}}" hint-placeholder-val="{{ false }}"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8v2.5c0 5 2.7 9 6.2 9.4"/><path d="M4 10c1.3 1.1 2.8 1.5 4.2 1.1"/><path d="M7.5 14c.9-.6 1.8-.6 2.5 0"/><path d="M10.2 19.9c1.2.1 2.4-.3 3.5-1.1" stroke-dasharray="1.5 2"/><path d="M14 3.5l6.5 6.5-1.8 1.8-6.5-6.5z" fill="currentColor" fill-opacity=".25"/><path d="M15.2 9.3l-3.6 3.6"/></svg></sc-if>
+</span>
+<span style="flex-grow: 1; min-width: 0"><span style="display: block; font-weight: 600; font-size: 16px">{{s.name}}</span><span style="font-size: 13px; color: #5B6270">{{s.dur}} min</span></span>
+<span style="text-align: right"><sc-if value="{{s.hasOld}}" hint-placeholder-val="{{ false }}"><s style="display: block; font-size: 12px; color: #7A818E">{{s.old}}</s></sc-if><span style="font-weight: 700; font-size: 17px">{{s.priceText}}</span></span>
+<button type="button" class="kies" onClick="{{s.pick}}" aria-label="Kies {{s.name}}" style="border: 1.5px solid #E30B18; background: #FFFFFF; color: #E30B18; font-weight: 600; font-size: 14px; height: 40px; min-width: 64px; border-radius: 10px; transition: background .2s, color .2s">Kies</button>
+</div>
+</sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{step2}}" hint-placeholder-val="{{ false }}">
+<div style="padding: 8px 18px 18px; display: flex; flex-direction: column; gap: 10px">
+<sc-for list="{{barbers}}" as="b" hint-placeholder-count="5">
+<button type="button" onClick="{{b.pick}}" style="{{b.row}}">
+<sc-if value="{{b.hasImg}}" hint-placeholder-val="{{ true }}"><img src="{{b.img}}" alt="" style="width: 52px; height: 52px; border-radius: 999px; object-fit: cover; display: block; flex-shrink: 0"></sc-if>
+<sc-if value="{{b.noImg}}" hint-placeholder-val="{{ false }}"><span style="width: 52px; height: 52px; border-radius: 999px; background: #F1F2F4; color: #16181D; font-weight: 700; font-size: 18px; display: flex; align-items: center; justify-content: center; flex-shrink: 0">{{b.ini}}</span></sc-if>
+<span style="flex-grow: 1; text-align: left"><span style="display: block; font-weight: 600; font-size: 16px">{{b.name}}</span><span style="font-size: 13px; color: #5B6270">{{b.sub}}</span></span>
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#E30B18" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+</button>
+</sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{step3}}" hint-placeholder-val="{{ false }}">
+<div style="padding: 14px 0 8px">
+<div style="padding: 0 10px 8px 18px; display: flex; align-items: center; justify-content: space-between">
+<span style="font-weight: 700; font-size: 16px">{{monthLabel}}</span>
+<span style="display: flex; gap: 4px">
+<button type="button" onClick="{{prevMonth}}" disabled="{{noPrev}}" aria-label="Vorige maand" style="{{prevStyle}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+<button type="button" onClick="{{nextMonth}}" disabled="{{noNextM}}" aria-label="Volgende maand" style="{{nextMStyle}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+</span>
+</div>
+<div class="scroller" style="display: flex; gap: 8px; overflow-x: auto; padding: 0 18px 4px; scrollbar-width: none">
+<sc-for list="{{days}}" as="d" hint-placeholder-count="7"><button type="button" onClick="{{d.pick}}" style="{{d.style}}"><span style="display: block; font-size: 12px; text-transform: uppercase; letter-spacing: 1px">{{d.wd}}</span><span style="display: block; font-size: 20px; font-weight: 700; margin-top: 2px; text-decoration: {{d.deco}}">{{d.num}}</span><sc-if value="{{d.hasTag}}" hint-placeholder-val="{{ false }}"><span style="display: block; font-size: 10px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; margin-top: 1px">{{d.tag}}</span></sc-if></button></sc-for>
+</div>
+<div style="padding: 16px 18px 6px; font-size: 13px; font-weight: 600; color: #B00812">{{freeLabel}}</div>
+<div style="margin: 0 18px; position: relative; overflow: hidden">
+<div class="scroller" style="max-height: 300px; overflow-y: auto; display: flex; flex-direction: column; scrollbar-width: none">
+<sc-for list="{{times}}" as="t" hint-placeholder-count="8"><button type="button" onClick="{{t.pick}}" style="{{t.row}}"><span style="font-weight: 600; font-size: 16px">{{t.t}}</span><span style="{{t.kies}}">{{t.cta}}</span></button></sc-for>
+</div>
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 0; height: 28px; background: linear-gradient(180deg, rgba(255,255,255,0), #FFFFFF); pointer-events: none"></div>
+</div>
+<div style="padding: 8px 18px 0; font-size: 12px; color: #8A909C; display: flex; align-items: center; gap: 6px"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>Scroll voor meer tijden</div>
+</div>
+</sc-if>
+
+<sc-if value="{{step4}}" hint-placeholder-val="{{ false }}">
+<div style="padding: 18px; display: flex; flex-direction: column; gap: 14px">
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; color: #3A404B">Naam<input type="text" autocomplete="name" value="{{name}}" onChange="{{onName}}" placeholder="Je voor- en achternaam" style="height: 48px; border: 1.5px solid #D9DCE1; border-radius: 12px; padding: 0 14px; font-size: 16px; color: #16181D; font-family: Inter"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; color: #3A404B">Telefoonnummer<input type="tel" autocomplete="tel" value="{{phone}}" onChange="{{onPhone}}" placeholder="06 12345678" style="height: 48px; border: 1.5px solid #D9DCE1; border-radius: 12px; padding: 0 14px; font-size: 16px; color: #16181D; font-family: Inter"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; color: #3A404B">E-mail<input type="email" autocomplete="email" value="{{email}}" onChange="{{onEmail}}" placeholder="Voor je bevestiging" style="height: 48px; border: 1.5px solid #D9DCE1; border-radius: 12px; padding: 0 14px; font-size: 16px; color: #16181D; font-family: Inter"></label>
+<div style="display: flex; align-items: center; gap: 8px; margin-top: 8px; color: #1E7B34; font-size: 14px; font-weight: 600"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>Alle betalingen zijn veilig verwerkt</div>
+<button type="button" onClick="{{paySalon.pick}}" style="{{paySalon.row}}"><span style="{{paySalon.radio}}"></span><span style="flex-grow: 1; text-align: left; display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 16px">Betaal in de salon<span style="font-size: 11px; font-weight: 700; color: #FFFFFF; background: #1E8E3E; padding: 3px 8px; border-radius: 999px">Aanbevolen</span></span></button>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<sc-for list="{{payOnline}}" as="py" hint-placeholder-count="4"><button type="button" onClick="{{py.pick}}" style="{{py.row}}"><span style="{{py.radio}}"></span><span style="flex-grow: 1; text-align: left"><span style="display: block; font-weight: 600; font-size: 16px">{{py.label}}</span><span style="font-size: 13px; color: #6B7280">Betaal vooruit</span></span><sc-if value="{{py.isG}}" hint-placeholder-val="{{ false }}"><svg width="54" height="28" viewBox="0 0 54 28" aria-hidden="true"><rect x=".75" y=".75" width="52.5" height="26.5" rx="13.25" fill="#FFFFFF" stroke="#3C4043" stroke-width="1.5"/><g transform="translate(9 7.5) scale(.27)"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.5l6.7-6.7C35.6 2.4 30.2 0 24 0 14.6 0 6.6 5.4 2.6 13.2l7.8 6.1C12.3 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.6c0-1.6-.1-3.1-.4-4.6H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.8c4.3-4 6.9-9.9 6.9-17.1z"/><path fill="#FBBC05" d="M10.4 28.7c-.5-1.4-.8-3-.8-4.7s.3-3.2.8-4.7l-7.8-6.1C.9 16.6 0 20.2 0 24s.9 7.4 2.6 10.8l7.8-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.8c-2.1 1.4-4.8 2.3-8.5 2.3-6.3 0-11.7-4.1-13.6-9.8l-7.8 6.1C6.6 42.6 14.6 48 24 48z"/></g><text x="24" y="18.6" font-family="Arial, sans-serif" font-size="11.5" fill="#3C4043">Pay</text></svg></sc-if><sc-if value="{{py.isI}}" hint-placeholder-val="{{ false }}"><svg width="56" height="22" viewBox="0 0 56 22" aria-hidden="true"><rect width="56" height="22" rx="2" fill="#FFF36B"/><rect x="3" y="3.5" width="17" height="15" rx="3" fill="#FFFFFF" stroke="#CC0066" stroke-width="1"/><rect x="5.6" y="9" width="1.6" height="6" fill="#000"/><circle cx="6.4" cy="7" r="1" fill="#000"/><path d="M9 7.5h3.2a3.5 3.5 0 0 1 0 7H9z" fill="#CC0066"/><text x="13.5" y="13.2" font-family="Arial, sans-serif" font-size="3.6" font-weight="700" fill="#FFFFFF">DEAL</text><rect x="23" y="5" width=".8" height="12" fill="#000"/><text x="26" y="14.3" font-family="Arial Black, Arial, sans-serif" font-size="7.5" font-weight="900" fill="#1D1D1B" letter-spacing="-.2">wero</text></svg></sc-if><sc-if value="{{py.isC}}" hint-placeholder-val="{{ false }}"><span style="display: flex; gap: 4px"><svg width="34" height="22" viewBox="0 0 34 22" aria-hidden="true"><rect x=".5" y=".5" width="33" height="21" rx="2.5" fill="#FFFFFF" stroke="#D9DCE1"/><text x="17" y="14.8" font-family="Arial Black, Arial, sans-serif" font-size="9" font-style="italic" font-weight="900" fill="#1A1F71" text-anchor="middle">VISA</text></svg><svg width="34" height="22" viewBox="0 0 34 22" aria-hidden="true"><rect x=".5" y=".5" width="33" height="21" rx="2.5" fill="#FFFFFF" stroke="#D9DCE1"/><circle cx="14" cy="10" r="5.5" fill="#EB001B"/><circle cx="20" cy="10" r="5.5" fill="#F79E1B"/><path d="M17 5.4a5.5 5.5 0 0 1 0 9.2 5.5 5.5 0 0 1 0-9.2z" fill="#FF5F00"/><text x="17" y="19.4" font-family="Arial, sans-serif" font-size="2.6" fill="#231F20" text-anchor="middle">mastercard</text></svg><svg width="34" height="22" viewBox="0 0 34 22" aria-hidden="true"><rect x=".5" y=".5" width="33" height="21" rx="2.5" fill="#FFFFFF" stroke="#D9DCE1"/><text x="17" y="10.3" font-family="Arial Black, Arial, sans-serif" font-size="4.6" font-weight="900" fill="#2E77BC" text-anchor="middle">AMERICAN</text><text x="17" y="15.6" font-family="Arial Black, Arial, sans-serif" font-size="4.6" font-weight="900" fill="#2E77BC" text-anchor="middle">EXPRESS</text></svg></span></sc-if><sc-if value="{{py.isP}}" hint-placeholder-val="{{ false }}"><svg width="40" height="24" viewBox="0 0 40 24" aria-hidden="true"><rect x=".5" y=".5" width="39" height="23" rx="2.5" fill="#FFFFFF" stroke="#D9DCE1"/><text x="20" y="15.5" font-family="Verdana, Arial, sans-serif" font-size="8.5" font-style="italic" font-weight="700" text-anchor="middle"><tspan fill="#003087">Pay</tspan><tspan fill="#009CDE">Pal</tspan></text></svg></sc-if></button></sc-for>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{step5}}" hint-placeholder-val="{{ false }}">
+<div style="padding: 32px 22px 24px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 12px">
+<span style="width: 64px; height: 64px; border-radius: 999px; background: #E30B18; color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></span>
+<div style="font-family: 'Space Grotesk'; font-weight: 700; font-size: 24px">Tot snel, {{firstName}}!</div>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #5B6270">Je afspraak staat vast. De bevestiging komt in je mail.</p>
+<div style="align-self: stretch; background: #F6F7F9; border-radius: 14px; padding: 14px 16px; text-align: left; font-size: 14px; line-height: 1.7"><div style="font-weight: 700">{{svName}}</div><div>{{whenLong}}</div><div>bij {{bbName}} · {{svPrice}}</div><div style="color: #5B6270">{{payLine}}</div><div style="color: #5B6270">Bredalaan 115, Eindhoven</div></div>
+<div style="align-self: stretch; font-weight: 700; font-size: 14px; text-align: left; margin-top: 6px">Zet hem in je agenda</div>
+<div style="align-self: stretch; display: flex; flex-direction: column; gap: 8px">
+<a href="{{gcalHref}}" target="_blank" rel="noopener" style="height: 52px; border-radius: 12px; border: 1.5px solid #D9DCE1; display: flex; align-items: center; gap: 12px; padding: 0 14px; font-weight: 600; font-size: 15px; color: #16181D"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect x="1" y="1" width="24" height="24" rx="5" fill="#FFFFFF" stroke="#DADCE0"/><path d="M1 6a5 5 0 0 1 5-5h14a5 5 0 0 1 5 5v2H1z" fill="#4285F4"/><rect x="1" y="21" width="6" height="4" fill="#34A853"/><rect x="19" y="8" width="6" height="13" fill="#FBBC04"/><path d="M19 21h6v-1a5 5 0 0 1-5 5h-1z" fill="#EA4335"/><text x="12" y="19.5" font-family="Arial, sans-serif" font-size="10" font-weight="700" fill="#4285F4" text-anchor="middle">31</text></svg><span style="flex-grow: 1">Google Agenda</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#E30B18" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a href="{{icsHref}}" download="afspraak-barber-farry.ics" style="height: 52px; border-radius: 12px; border: 1.5px solid #D9DCE1; display: flex; align-items: center; gap: 12px; padding: 0 14px; font-weight: 600; font-size: 15px; color: #16181D"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect x="1" y="1" width="24" height="24" rx="6" fill="#FFFFFF" stroke="#DADCE0"/><text x="13" y="9" font-family="-apple-system, Helvetica, Arial, sans-serif" font-size="5.5" font-weight="700" fill="#FF3B30" text-anchor="middle">{{wdShort}}</text><text x="13" y="20.5" font-family="-apple-system, Helvetica, Arial, sans-serif" font-size="11" font-weight="500" fill="#1C1C1E" text-anchor="middle">{{dayNum}}</text></svg><span style="flex-grow: 1">Apple Agenda (iPhone)</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#E30B18" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a href="{{outlookHref}}" target="_blank" rel="noopener" style="height: 52px; border-radius: 12px; border: 1.5px solid #D9DCE1; display: flex; align-items: center; gap: 12px; padding: 0 14px; font-weight: 600; font-size: 15px; color: #16181D"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect x="9" y="4" width="16" height="18" rx="2" fill="#28A8EA"/><path d="M9 12l8 5 8-5v8a2 2 0 0 1-2 2H11a2 2 0 0 1-2-2z" fill="#0078D4"/><rect x="1" y="6" width="14" height="14" rx="2" fill="#0F6CBD"/><text x="8" y="16.8" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="700" fill="#FFFFFF" text-anchor="middle">O</text></svg><span style="flex-grow: 1">Outlook</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#E30B18" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+</div>
+<button type="button" onClick="{{reset}}" style="margin-top: 4px; background: none; border: 0; color: #E30B18; font-weight: 600; font-size: 14px; min-height: 44px">Nog een afspraak maken</button>
+<sc-if value="{{bookPage}}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{closeBook}}" style="align-self: stretch; height: 52px; border-radius: 12px; border: 0; background: #16181D; color: #FFFFFF; font-weight: 600; font-size: 15px">Terug naar de site</button></sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{showSummary}}" hint-placeholder-val="{{ false }}">
+<div style="border-top: 1px solid #ECEEF1; padding: 14px 18px 18px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; justify-content: space-between; gap: 12px; font-size: 14px"><span style="min-width: 0"><span style="display: block; font-weight: 600">{{svName}}</span><span style="color: #5B6270">{{summaryLine}}</span></span><span style="font-weight: 700; font-size: 16px">{{svPrice}}</span></div>
+<sc-if value="{{showNext}}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{next}}" disabled="{{nextDisabled}}" style="{{nextStyle}}">{{nextLabel}}</button></sc-if>
+</div>
+</sc-if>
+</div>
+</section>
+</div>
+
+<section id="farry" style="position: relative; margin-top: -24px"><svg class="hexc" data-in="1" aria-hidden="true" width="173" height="186" viewBox="-2 -2 173 186" style="left: -24px; top: 70px; z-index: 2"><defs><filter id="hg9" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><filter id="hs9" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="b"/></feMerge></filter></defs><g class="glw" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linejoin="round" opacity=".5" filter="url(#hg9)" style="transition: opacity .3s linear"><polygon points="72.7,56.0 72.7,84.0 48.5,98.0 24.2,84.0 24.2,56.0 48.5,42.0" stroke-opacity="0.33"/><polygon points="97.0,98.0 97.0,126.0 72.7,140.0 48.5,126.0 48.5,98.0 72.7,84.0" stroke-opacity="0.62"/><polygon points="72.7,140.0 72.7,168.0 48.5,182.0 24.2,168.0 24.2,140.0 48.5,126.0" stroke-opacity="1.00"/><polygon points="48.5,98.0 48.5,126.0 24.2,140.0 -0.0,126.0 0.0,98.0 24.2,84.0" stroke-opacity="0.62"/></g><g fill="none" stroke="#FFFFFF" stroke-width="1.4" stroke-linejoin="round"><polygon points="72.7,56.0 72.7,84.0 48.5,98.0 24.2,84.0 24.2,56.0 48.5,42.0" stroke-opacity="0.21"/><polygon points="97.0,98.0 97.0,126.0 72.7,140.0 48.5,126.0 48.5,98.0 72.7,84.0" stroke-opacity="0.29"/><polygon points="48.5,14.0 48.5,42.0 24.2,56.0 -0.0,42.0 0.0,14.0 24.2,0.0" stroke-opacity="0.11"/><polygon points="72.7,140.0 72.7,168.0 48.5,182.0 24.2,168.0 24.2,140.0 48.5,126.0" stroke-opacity="0.41"/><polygon points="48.5,98.0 48.5,126.0 24.2,140.0 -0.0,126.0 0.0,98.0 24.2,84.0" stroke-opacity="0.29"/></g></svg>
+<img src="assets/2df0e333fe674d45f93d6c38d623438a.jpg" alt="Farry aan het werk" style="width: 100%; height: 440px; object-fit: cover; object-position: center 22%; display: block">
+<div style="position: absolute; inset: 0; background: linear-gradient(180deg, #0B0D10 0%, rgba(11,13,16,.6) 16%, rgba(11,13,16,0) 34%, rgba(11,13,16,0) 54%, rgba(11,13,16,.75) 76%, #0B0D10 94%)"></div>
+</section>
+<section style="padding: 0 20px 56px; margin-top: -90px; position: relative; z-index: 1">
+<div style="font-size: 13px; letter-spacing: 2px; color: #FF4D57; font-weight: 600; margin-bottom: 8px">KNIPPEN BIJ FARRY</div>
+<h2 style="margin: 0 0 16px; font-family: 'Space Grotesk'; font-size: 30px; line-height: 1.1">Je komt voor een strakke coupe. Je blijft voor de sfeer.</h2>
+<p style="margin: 0 0 14px; font-size: 16px; line-height: 1.65; color: #C9D1DB">Bij Barber Farry stap je niet even in en uit. Je krijgt een hand, er staat muziek aan en voor je het weet zit je bij te kletsen over je week. Farry onthoudt wat je de vorige keer vertelde en vraagt hoe het ermee is.</p>
+<p style="margin: 0 0 24px; font-size: 16px; line-height: 1.65; color: #C9D1DB">Farry knipt al sinds hij jong was. Hij begon in de schuur achter het huis van zijn ouders en opende in 2014 zijn eigen zaak. Die vakkennis en die gezelligheid vind je bij het hele team terug.</p>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; align-items: center; gap: 12px; font-size: 15px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FF4D57" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1.1-4.6A8 8 0 1 1 21 12z"/></svg>Tijd voor een praatje, altijd</div>
+<div style="display: flex; align-items: center; gap: 12px; font-size: 15px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FF4D57" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z"/></svg>Ze onthouden wie je bent en wat je wilt</div>
+<div style="display: flex; align-items: center; gap: 12px; font-size: 15px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FF4D57" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Pas klaar als jij tevreden bent</div>
+</div>
+</section>
+
+<section id="werk" style="padding: 0 0 56px">
+<div style="padding: 0 20px"><div style="font-size: 13px; letter-spacing: 2px; color: #FF4D57; font-weight: 600">VERS UIT DE STOEL</div>
+<h2 style="margin: 8px 0 6px; font-family: \'Space Grotesk\'; font-size: 30px; line-height: 1.1">Het werk spreekt voor zich</h2><div style="display: flex; align-items: center; gap: 6px; font-size: 13px; color: #9AA4B2; margin-bottom: 16px">Swipe voor meer <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div></div>
+<div class="scroller" style="display: flex; gap: 12px; overflow-x: auto; padding: 0 20px 4px; scroll-padding-inline: 20px; scroll-snap-type: x mandatory; scrollbar-width: none">
+<img src="assets/74e6c1bb21982ee85e75d583d50c706e.jpg" alt="Knipbeurt bij Barber Farry 1" style="width: 230px; height: 300px; object-fit: cover; border-radius: 18px; flex-shrink: 0; scroll-snap-align: start; display: block">
+<img src="assets/bf599412542c168352bcddfa5cd58b64.jpg" alt="Knipbeurt bij Barber Farry 2" style="width: 230px; height: 300px; object-fit: cover; border-radius: 18px; flex-shrink: 0; scroll-snap-align: start; display: block">
+<img src="assets/01a21b11dbf5d1b7cd3b260fde5afb26.jpg" alt="Knipbeurt bij Barber Farry 3" style="width: 230px; height: 300px; object-fit: cover; border-radius: 18px; flex-shrink: 0; scroll-snap-align: start; display: block">
+<img src="assets/914336b106ceb52625cd2a455cbecb15.jpg" alt="Knipbeurt bij Barber Farry 4" style="width: 230px; height: 300px; object-fit: cover; border-radius: 18px; flex-shrink: 0; scroll-snap-align: start; display: block">
+<img src="assets/85eb820ef93f26e298ab4f83663ecaa7.jpg" alt="Knipbeurt bij Barber Farry 5" style="width: 230px; height: 300px; object-fit: cover; border-radius: 18px; flex-shrink: 0; scroll-snap-align: start; display: block">
+<img src="assets/d780e91fd4841ecd4be4faf908622bf0.jpg" alt="Knipbeurt bij Barber Farry 6" style="width: 230px; height: 300px; object-fit: cover; border-radius: 18px; flex-shrink: 0; scroll-snap-align: start; display: block">
+<img src="assets/58d99f8f3c96acbb72e49091e91a1a1a.jpg" alt="Knipbeurt bij Barber Farry 7" style="width: 230px; height: 300px; object-fit: cover; border-radius: 18px; flex-shrink: 0; scroll-snap-align: start; display: block">
+<img src="assets/1e623a9c41ac1e8e26476a29ea060502.jpg" alt="Knipbeurt bij Barber Farry 8" style="width: 230px; height: 300px; object-fit: cover; border-radius: 18px; flex-shrink: 0; scroll-snap-align: start; display: block">
+<img src="assets/41c7fe11108a9fba2f873a9f2eaf4c0c.jpg" alt="Knipbeurt bij Barber Farry 9" style="width: 230px; height: 300px; object-fit: cover; border-radius: 18px; flex-shrink: 0; scroll-snap-align: start; display: block">
+<img src="assets/96d2528d50b3617d590e74e01e63396a.jpg" alt="Knipbeurt bij Barber Farry 10" style="width: 230px; height: 300px; object-fit: cover; border-radius: 18px; flex-shrink: 0; scroll-snap-align: start; display: block">
+<img src="assets/575b6ff9429ce55919eb2b5c67022b93.jpg" alt="Knipbeurt bij Barber Farry 11" style="width: 230px; height: 300px; object-fit: cover; border-radius: 18px; flex-shrink: 0; scroll-snap-align: start; display: block">
+<img src="assets/2c25f0909632b23f216556c2e31878a9.jpg" alt="Knipbeurt bij Barber Farry 12" style="width: 230px; height: 300px; object-fit: cover; border-radius: 18px; flex-shrink: 0; scroll-snap-align: start; display: block">
+<img src="assets/d0c6276bdb46294c0012ac3a068e91c2.jpg" alt="Knipbeurt bij Barber Farry 13" style="width: 230px; height: 300px; object-fit: cover; border-radius: 18px; flex-shrink: 0; scroll-snap-align: start; display: block">
+<span aria-hidden="true" style="flex: 0 0 8px"></span>
+</div>
+<div style="padding: 20px 20px 0"><a class="btn" href="#werk" onClick="{{demo}}" style="height: 50px; border-radius: 14px; border: 1px solid #2A333F; display: flex; align-items: center; justify-content: center; gap: 8px; font-weight: 600; font-size: 15px">Bekijk al ons werk <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FF4D57" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+</section>
+
+<div aria-hidden="true" style="position: relative; height: 0"><svg class="hexc" aria-hidden="true" width="149" height="124" viewBox="-2 -2 149 124" style="right: -30px; top: -26px"><defs><filter id="hg5" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><g class="glw" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linejoin="round" opacity=".5" filter="url(#hg5)" style="transition: opacity .3s linear"><polygon points="103.9,12.0 103.9,36.0 83.1,48.0 62.3,36.0 62.3,12.0 83.1,0.0" stroke-opacity="0.12"/><polygon points="145.5,12.0 145.5,36.0 124.7,48.0 103.9,36.0 103.9,12.0 124.7,0.0" stroke-opacity="0.12"/><polygon points="124.7,48.0 124.7,72.0 103.9,84.0 83.1,72.0 83.1,48.0 103.9,36.0" stroke-opacity="1.00"/><polygon points="103.9,84.0 103.9,108.0 83.1,120.0 62.3,108.0 62.3,84.0 83.1,72.0" stroke-opacity="0.60"/><polygon points="145.5,84.0 145.5,108.0 124.7,120.0 103.9,108.0 103.9,84.0 124.7,72.0" stroke-opacity="0.60"/></g><g fill="none" stroke="#FFFFFF" stroke-width="1.4" stroke-linejoin="round"><polygon points="103.9,12.0 103.9,36.0 83.1,48.0 62.3,36.0 62.3,12.0 83.1,0.0" stroke-opacity="0.15"/><polygon points="145.5,12.0 145.5,36.0 124.7,48.0 103.9,36.0 103.9,12.0 124.7,0.0" stroke-opacity="0.15"/><polygon points="124.7,48.0 124.7,72.0 103.9,84.0 83.1,72.0 83.1,48.0 103.9,36.0" stroke-opacity="0.41"/><polygon points="103.9,84.0 103.9,108.0 83.1,120.0 62.3,108.0 62.3,84.0 83.1,72.0" stroke-opacity="0.29"/><polygon points="145.5,84.0 145.5,108.0 124.7,120.0 103.9,108.0 103.9,84.0 124.7,72.0" stroke-opacity="0.29"/></g></svg></div>
+<section id="reviews" style="padding: 0 20px 56px">
+<div style="font-size: 13px; letter-spacing: 2px; color: #FF4D57; font-weight: 600">REVIEWS</div>
+<div style="display: flex; align-items: baseline; gap: 12px; margin: 8px 0 20px"><span style="font-family: 'Space Grotesk'; font-weight: 700; font-size: 52px; line-height: 1">4,8</span><span><span style="display: block; color: #FF4D57; font-size: 18px; letter-spacing: 2px">★★★★★</span><span style="font-size: 13px; color: #9AA4B2">1.841 geverifieerde reviews</span></span></div>
+<div style="display: flex; flex-direction: column; gap: 12px">
+<figure style="margin: 0; background: #141920; border: 1px solid #222A34; border-radius: 16px; padding: 18px; box-shadow: 0 6px 18px rgba(0,0,0,.3)"><blockquote style="margin: 0 0 14px; font-family: 'Space Grotesk'; font-size: 20px; line-height: 1.3">“Al meer dan 10 jaar klant, dat zegt genoeg.”</blockquote><figcaption style="display: flex; align-items: center; gap: 10px; font-size: 13px; color: #9AA4B2"><span style="width: 32px; height: 32px; border-radius: 999px; background: #E30B18; color: #FFFFFF; font-weight: 700; display: flex; align-items: center; justify-content: center">S</span><span><span style="display: block; color: #F2F4F7; font-weight: 600">Samara</span>bij Danielle</span><span style="margin-left: auto; color: #FF4D57; letter-spacing: 1px">★★★★★</span></figcaption></figure>
+<figure style="margin: 0; background: #141920; border: 1px solid #222A34; border-radius: 16px; padding: 18px; box-shadow: 0 6px 18px rgba(0,0,0,.3)"><blockquote style="margin: 0 0 14px; font-size: 15px; line-height: 1.55">“Topservice bij Barber Farry! Er wordt echt de tijd voor je genomen en het resultaat is weer helemaal strak. Aanrader!”</blockquote><figcaption style="display: flex; align-items: center; gap: 10px; font-size: 13px; color: #9AA4B2"><span style="width: 32px; height: 32px; border-radius: 999px; background: #222A34; color: #F2F4F7; font-weight: 700; display: flex; align-items: center; justify-content: center">M</span><span><span style="display: block; color: #F2F4F7; font-weight: 600">Michel</span>bij Danielle</span><span style="margin-left: auto; color: #FF4D57; letter-spacing: 1px">★★★★★</span></figcaption></figure>
+<figure style="margin: 0; background: #141920; border: 1px solid #222A34; border-radius: 16px; padding: 18px; box-shadow: 0 6px 18px rgba(0,0,0,.3)"><blockquote style="margin: 0 0 14px; font-size: 15px; line-height: 1.55">“Fijne salon. Ruim van opzet. Farry ook gezellige kapper. Op afspraak werkt altijd perfect.”</blockquote><figcaption style="display: flex; align-items: center; gap: 10px; font-size: 13px; color: #9AA4B2"><span style="width: 32px; height: 32px; border-radius: 999px; background: #222A34; color: #F2F4F7; font-weight: 700; display: flex; align-items: center; justify-content: center">N</span><span><span style="display: block; color: #F2F4F7; font-weight: 600">Niels</span>bij Farry</span><span style="margin-left: auto; color: #FF4D57; letter-spacing: 1px">★★★★★</span></figcaption></figure>
+<sc-if value="{{moreRev}}" hint-placeholder-val="{{ false }}">
+<sc-for list="{{extraRevs}}" as="r" hint-placeholder-count="4"><figure class="rv" style="margin: 0; background: #141920; border: 1px solid #222A34; border-radius: 16px; padding: 18px; box-shadow: 0 6px 18px rgba(0,0,0,.3)"><blockquote style="margin: 0 0 14px; font-size: 15px; line-height: 1.55">“{{r.text}}”</blockquote><figcaption style="display: flex; align-items: center; gap: 10px; font-size: 13px; color: #9AA4B2"><span style="width: 32px; height: 32px; border-radius: 999px; background: #222A34; color: #F2F4F7; font-weight: 700; display: flex; align-items: center; justify-content: center">{{r.ini}}</span><span><span style="display: block; color: #F2F4F7; font-weight: 600">{{r.name}}</span>bij {{r.by}}</span><span style="margin-left: auto; color: #FF4D57; letter-spacing: 1px">★★★★★</span></figcaption></figure></sc-for>
+</sc-if>
+</div>
+<sc-if value="{{showMoreBtn}}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{showMoreRev}}" style="margin-top: 16px; width: 100%; height: 52px; border-radius: 14px; border: 1px solid #2A333F; background: none; color: #F2F4F7; font-weight: 600; font-size: 15px; display: flex; align-items: center; justify-content: center; gap: 8px">Bekijk meer reviews <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></sc-if>
+<a class="btn" href="https://www.treatwell.nl/salon/barber-farry/" target="_blank" rel="noopener" style="margin-top: 10px; height: 48px; display: flex; align-items: center; justify-content: center; gap: 8px; color: #FF4D57; font-weight: 600; font-size: 15px">Bekijk alle 1.841 reviews <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
+</section>
+
+<section id="team" style="padding: 0 0 56px">
+<div style="padding: 0 20px"><div style="font-size: 13px; letter-spacing: 2px; color: #FF4D57; font-weight: 600">HET TEAM</div>
+<h2 style="margin: 8px 0 20px; font-family: 'Space Grotesk'; font-size: 30px; line-height: 1.1">Meet the barbers</h2><p style="margin: 0 0 6px; font-size: 15px; line-height: 1.6; color: #C9D1DB">Farry heeft een team om zich heen verzameld waar je blind op kunt vertrouwen. Gedreven barbers, mannen én vrouwen, die het vak in hun vingers hebben en voor elk type haar de juiste stijl vinden. Bij veel van hen zitten klanten al jaren vast in de stoel. Iedereen heeft z&#39;n eigen specialiteit, van skin fades en strakke contouren tot een verzorgde baard. Wie je ook kiest: je loopt fris de deur uit.</p></div>
+<div style="position: relative; margin-top: -8px"><img src="assets/c0d1335b46b7880bf39907e9da9f3ffe.jpg" alt="Het team van Barber Farry" style="width: 100%; height: 380px; object-fit: cover; object-position: center 30%; display: block; filter: brightness(.8) contrast(1.05)"><div style="position: absolute; inset: 0; background: linear-gradient(180deg, #0B0D10 0%, rgba(11,13,16,0) 25%, rgba(11,13,16,0) 60%, #0B0D10 100%)"></div></div>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px 6px; margin-top: 8px; padding: 0 14px">
+<div style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px"><span style="display: block"><img src="assets/14996b4a899a6504173bb0f8306dd5a5.jpg" alt="" style="width: 68px; height: 68px; border-radius: 999px; object-fit: cover; display: block"></span><span style="font-weight: 600; font-size: 15px">Farry</span><span style="font-size: 12px; color: #9AA4B2; margin-top: -4px"><span style="color: #FF4D57">★</span> 4,9 · 712</span></div>
+<div style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px"><span style="display: block"><img src="assets/74bbba7e2ad7543b00a1cb3c81c2d16e.jpg" alt="" style="width: 68px; height: 68px; border-radius: 999px; object-fit: cover; display: block"></span><span style="font-weight: 600; font-size: 15px">Danielle</span><span style="font-size: 12px; color: #9AA4B2; margin-top: -4px"><span style="color: #FF4D57">★</span> 4,9 · 392</span></div>
+<div style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px"><span style="display: block"><img src="assets/aa078b318372b31fb06acda570a8c31f.jpg" alt="" style="width: 68px; height: 68px; border-radius: 999px; object-fit: cover; display: block"></span><span style="font-weight: 600; font-size: 15px">Isa</span><span style="font-size: 12px; color: #9AA4B2; margin-top: -4px"><span style="color: #FF4D57">★</span> 4,7 · 16</span></div>
+<div style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px"><span style="display: block"><img src="assets/54884a24461021fe1b750238d1cf54c9.jpg" alt="" style="width: 68px; height: 68px; border-radius: 999px; object-fit: cover; display: block"></span><span style="font-weight: 600; font-size: 15px">Nikhil</span><span style="font-size: 12px; color: #9AA4B2; margin-top: -4px"><span style="color: #FF4D57">★</span> 4,9 · 16</span></div>
+<div style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px"><span style="display: block"><img src="assets/665c73ae18259b01b33e3e1cf618fe76.jpg" alt="" style="width: 68px; height: 68px; border-radius: 999px; object-fit: cover; display: block"></span><span style="font-weight: 600; font-size: 15px">Sara</span><span style="font-size: 12px; color: #9AA4B2; margin-top: -4px"><span style="color: #FF4D57">★</span> 4,8 · 24</span></div>
+<div style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px"><span style="display: block"><img src="assets/decdbe3bf16e3770df1147c415caa238.jpg" alt="" style="width: 68px; height: 68px; border-radius: 999px; object-fit: cover; display: block"></span><span style="font-weight: 600; font-size: 15px">Yassin</span><span style="font-size: 12px; color: #9AA4B2; margin-top: -4px"><span style="color: #FF4D57">★</span> 4,8 · 31</span></div>
+<div style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px"><span style="display: block"><img src="assets/fe8b3a2078f1699b1aefc0f807bb2951.jpg" alt="" style="width: 68px; height: 68px; border-radius: 999px; object-fit: cover; display: block"></span><span style="font-weight: 600; font-size: 15px">Rayan</span><span style="font-size: 12px; color: #9AA4B2; margin-top: -4px"><span style="color: #FF4D57">★</span> 4,9 · 27</span></div>
+</div>
+</section>
+
+<div aria-hidden="true" style="position: relative; height: 0"><svg class="hexc" aria-hidden="true" width="116" height="95" viewBox="-2 -2 116 95" style="right: -18px; top: -90px"><defs><filter id="hg0" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><filter id="hs0" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="b"/></feMerge></filter></defs><g class="glw" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linejoin="round" opacity=".5" filter="url(#hg0)" style="transition: opacity .3s linear"><polygon points="90.1,13.0 90.1,39.0 67.5,52.0 45.0,39.0 45.0,13.0 67.5,0.0" stroke-opacity="1.00"/><polygon points="67.5,52.0 67.5,78.0 45.0,91.0 22.5,78.0 22.5,52.0 45.0,39.0" stroke-opacity="0.62"/><polygon points="112.6,52.0 112.6,78.0 90.1,91.0 67.5,78.0 67.5,52.0 90.1,39.0" stroke-opacity="0.62"/><polygon points="45.0,13.0 45.0,39.0 22.5,52.0 -0.0,39.0 0.0,13.0 22.5,0.0" stroke-opacity="1.00"/></g><g fill="none" stroke="#FFFFFF" stroke-width="1.4" stroke-linejoin="round"><polygon points="90.1,13.0 90.1,39.0 67.5,52.0 45.0,39.0 45.0,13.0 67.5,0.0" stroke-opacity="0.41"/><polygon points="67.5,52.0 67.5,78.0 45.0,91.0 22.5,78.0 22.5,52.0 45.0,39.0" stroke-opacity="0.29"/><polygon points="112.6,52.0 112.6,78.0 90.1,91.0 67.5,78.0 67.5,52.0 90.1,39.0" stroke-opacity="0.29"/><polygon points="45.0,13.0 45.0,39.0 22.5,52.0 -0.0,39.0 0.0,13.0 22.5,0.0" stroke-opacity="0.41"/></g></svg></div>
+<section id="faq" style="padding: 0 20px 56px; position: relative; isolation: isolate">
+<div style="font-size: 13px; letter-spacing: 2px; color: #FF4D57; font-weight: 600">VEELGESTELDE VRAGEN</div>
+<h2 style="margin: 8px 0 16px; font-family: 'Space Grotesk'; font-size: 30px; line-height: 1.1">Goed om te weten</h2>
+<div style="border-top: 1px solid #1E242C">
+<sc-for list="{{faqs}}" as="f" hint-placeholder-count="7">
+<div style="border-bottom: 1px solid #1E242C">
+<button type="button" onClick="{{f.toggle}}" aria-expanded="{{f.open}}" style="width: 100%; min-height: 60px; padding: 14px 0; background: none; border: 0; color: #F2F4F7; display: flex; align-items: center; justify-content: space-between; gap: 16px; text-align: left; font-weight: 600; font-size: 16px; line-height: 1.35">{{f.q}}<span style="{{f.chev}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></button>
+<sc-if value="{{f.open}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; padding: 0 28px 18px 0; font-size: 15px; line-height: 1.6; color: #C9D1DB">{{f.a}}</p></sc-if>
+</div>
+</sc-for>
+</div>
+</section>
+
+<section id="contact" style="position: relative">
+<img src="assets/b38bb371989a645c4aec3d27b2251677.jpg" alt="De zaak van Barber Farry aan de Bredalaan" style="width: 100%; height: 300px; object-fit: cover; object-position: center 30%; display: block">
+<div style="position: absolute; inset: 0; background: linear-gradient(180deg, #0B0D10 0%, rgba(11,13,16,0) 30%, rgba(11,13,16,.2) 55%, #0B0D10 100%)"></div>
+</section>
+<section style="padding: 0 20px 32px">
+<h2 style="margin: 0 0 4px; font-family: 'Space Grotesk'; font-size: 30px">Bredalaan 115</h2>
+<div style="font-size: 15px; color: #C9D1DB">5652 JC Eindhoven</div>
+<div style="display: flex; gap: 10px; margin-top: 16px">
+<a class="btn" href="https://maps.google.com/?q=Bredalaan+115+Eindhoven" style="flex: 1; height: 48px; border-radius: 12px; border: 1px solid #2A333F; display: flex; align-items: center; justify-content: center; gap: 8px; font-weight: 600; font-size: 14px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FF4D57" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Route</a>
+<a class="btn" href="tel:+31642268820" style="flex: 1; height: 48px; border-radius: 12px; border: 1px solid #2A333F; display: flex; align-items: center; justify-content: center; gap: 8px; font-weight: 600; font-size: 14px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FF4D57" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>Bellen</a>
+</div>
+<div style="margin-top: 24px; font-size: 14px; line-height: 1.9; color: #9AA4B2">
+<div style="display: flex; justify-content: space-between"><span>Maandag</span><span>Gesloten</span></div>
+<div style="display: flex; justify-content: space-between"><span>Dinsdag</span><span style="color: #F2F4F7">09:00 – 18:00</span></div>
+<div style="display: flex; justify-content: space-between"><span>Woensdag</span><span style="color: #F2F4F7">09:00 – 17:00</span></div>
+<div style="display: flex; justify-content: space-between"><span>Do &amp; vr</span><span style="color: #F2F4F7">09:00 – 20:00</span></div>
+<div style="display: flex; justify-content: space-between"><span>Zaterdag</span><span style="color: #F2F4F7">10:00 – 18:00</span></div>
+<div style="display: flex; justify-content: space-between"><span>Zondag</span><span>Gesloten</span></div>
+</div>
+</section>
+<footer style="padding: 24px 20px 32px; border-top: 1px solid #1E242C; display: flex; align-items: center; justify-content: space-between">
+<span style="font-size: 12px; color: #9AA4B2">© Barber Farry · Eindhoven</span>
+<div style="display: flex; gap: 8px">
+<a class="btn" href="https://www.instagram.com/barberfarry/" aria-label="Instagram" style="width: 44px; height: 44px; border-radius: 12px; border: 1px solid #222A34; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg></a>
+<a class="btn" href="https://www.facebook.com/p/Barber-Farry-100064697121927/" aria-label="Facebook" style="width: 44px; height: 44px; border-radius: 12px; border: 1px solid #222A34; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h-2a4 4 0 0 0-4 4v3H7v4h2v7h4v-7h3l1-4h-4V7a1 1 0 0 1 1-1h2z"/></svg></a>
+</div>
+</footer>
+<sc-if value="{{showSticky}}" hint-placeholder-val="{{ false }}">
+<div style="position: sticky; bottom: 0; padding: 12px 16px 20px; background: linear-gradient(180deg, rgba(11,13,16,0), #0B0D10 40%); z-index: 5; animation: up .3s ease both">
+<a class="btn" href="#boeken" onClick="{{openBook}}" style="background: #E30B18; color: #FFFFFF; font-weight: 600; font-size: 16px; height: 56px; border-radius: 14px; display: flex; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 8px 28px rgba(227,11,24,.35)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Boek je afspraak</a>
+</div>
+</sc-if>
+</div>
+</template>
+<template id="tpl-d">
+
+<div style="width: 100%; min-width: 1200px; background: #0B0D10; color: #F2F4F7; font-family: Inter, sans-serif; position: relative; overflow-x: clip">
+<sc-if value="{{showBar}}" hint-placeholder-val="{{ true }}"><div class="sp-bar" role="note"><img src="assets/6fc4c2ab4c30ce09ef1a9abd673ec78d.svg" alt="Sempra Solutions" width="139" height="20"><span style="width:1px;height:18px;background:rgba(255,255,255,.2)"></span><span>Dit is een <b>demo-ontwerp</b> van Sempra Solutions voor Barber Farry</span><button type="button" class="sp-x" onClick="{{closeBar}}" aria-label="Demo-balk sluiten"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div></sc-if>
+<sc-if value="{{showDemo}}" hint-placeholder-val="{{ false }}"><div class="demo-ov" onClick="{{closeDemo}}"><div class="demo-card" role="dialog" aria-modal="true" aria-labelledby="demoT" onClick="{{stop}}"><img src="assets/6fc4c2ab4c30ce09ef1a9abd673ec78d.svg" alt="Sempra Solutions" width="153" height="22"><h3 id="demoT">Dit is een demo</h3><p>Nog niet alle knoppen en pagina&#39;s werken. Vind je de demo gaaf? Dan maken we de hele website werkend, met alle pagina&#39;s.</p><button type="button" onClick="{{closeDemo}}">Verder kijken</button></div></div></sc-if>
+<header class="nav" style="height: 88px; padding: 0 var(--g); display: flex; align-items: center; gap: 32px; position: {{hdrPos}}; top: {{hdrTop}}; left: 0; right: 0; box-sizing: border-box; z-index: {{hdrZ}}; background: {{hdrBg}}">
+<a href="#" onClick="{{goHome}}" aria-label="Barber Farry, naar de homepage" style="display: flex; align-items: center; gap: 12px; margin-right: auto"><img src="assets/18d0c55c50c35dfd10ad0ba3a322d2f7.png" alt="" style="height: 52px; width: auto; display: block"><span style="font-family: 'Space Grotesk'; font-weight: 700; letter-spacing: 4px; font-size: 18px">BARBER FARRY</span></a>
+<a href="#boeken" onClick="{{demo}}" style="font-size: 15px; font-weight: 500">Behandelingen</a>
+<a href="#farry" onClick="{{demo}}" style="font-size: 15px; font-weight: 500">Over ons</a>
+<a href="#werk" onClick="{{demo}}" style="font-size: 15px; font-weight: 500">Ons werk</a>
+<a href="#reviews" onClick="{{demo}}" style="font-size: 15px; font-weight: 500">Reviews</a>
+<a href="#team" onClick="{{demo}}" style="font-size: 15px; font-weight: 500">Team</a>
+<a href="#academy" onClick="{{demo}}" style="font-size: 15px; font-weight: 500">Academy</a>
+<a class="btn" href="#boeken" onClick="{{openBook}}" style="background: #E30B18; color: #FFFFFF; font-weight: 600; font-size: 15px; height: 48px; padding: 0 20px; border-radius: 12px; display: flex; align-items: center; gap: 8px; margin-left: 8px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Boek je afspraak</a>
+</header>
+
+<section ref="{{setHero}}" style="position: relative; height: 780px; overflow: hidden; background: #0B0D10">
+<video src="assets/cd7496e8675d9246d27c069ffb5f8f70.mp4" poster="assets/8baa63e85638608ef997233eb155e11c.jpg" autoplay="" muted="" loop="" playsinline="" style="position: absolute; top: 0; left: 0; width: 100%; height: calc(100% - 2px); object-fit: cover; object-position: center 40%"></video>
+<div style="position: absolute; inset: -2px; background: linear-gradient(90deg, rgba(11,13,16,.92) 0%, rgba(11,13,16,.6) 45%, rgba(11,13,16,.15) 100%), linear-gradient(180deg, rgba(11,13,16,.5) 0%, rgba(11,13,16,0) 25%, rgba(11,13,16,0) 70%, #0B0D10 100%)"></div>
+<div class="rv" style="position: absolute; left: var(--g); bottom: 120px; width: 640px; display: flex; flex-direction: column; gap: 22px">
+<div style="display: flex; align-items: center; gap: 10px; font-size: 16px"><span style="font-family: 'Space Grotesk'; font-weight: 700; font-size: 22px">4,8</span><span style="color: #FF4D57; letter-spacing: 2px">★★★★★</span><span style="color: #C9D1DB">1.841 reviews</span></div>
+<h1 style="margin: 0; font-family: 'Space Grotesk'; font-size: 96px; line-height: .98; letter-spacing: -3px">Strak geknipt.<br>Elke keer.</h1>
+<p style="margin: 0; font-size: 20px; line-height: 1.55; color: #C9D1DB; max-width: 520px">Barbershop aan de Bredalaan in Eindhoven. Knippen, contouren en baard, sinds 2014.</p>
+<a class="btn" href="#boeken" onClick="{{openBook}}" style="margin-top: 10px; align-self: flex-start; background: #E30B18; color: #FFFFFF; font-weight: 600; font-size: 18px; height: 62px; padding: 0 32px; border-radius: 14px; display: flex; align-items: center; gap: 10px; box-shadow: 0 0 40px rgba(227,11,24,.35)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Boek je afspraak</a>
+</div>
+</section>
+
+<div ref="{{setWrap}}" style="{{bookWrap}}">
+<sc-if value="{{bookPage}}" hint-placeholder-val="{{ false }}"><div aria-hidden="true" style="height: 88px"></div></sc-if>
+<section id="boeken" ref="{{setBook}}" style="{{bookSec}}"><sc-if value="{{showHex}}" hint-placeholder-val="{{ true }}"><svg class="hexc" aria-hidden="true" width="362" height="165" viewBox="-2 -2 362 165" style="left: -70px; bottom: 0px; z-index: -1"><defs><filter id="hg7" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><filter id="hs7" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="b"/></feMerge></filter><radialGradient id="sg7"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".45" stop-color="#FFFFFF" stop-opacity=".6"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient><mask id="sm7" maskUnits="userSpaceOnUse" x="-60" y="-60" width="482" height="285"><circle class="spot" cx="-9999" cy="-9999" r="170" fill="url(#sg7)"/></mask></defs><g fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linejoin="round" opacity=".5" filter="url(#hg7)"><polygon points="119.5,92.0 119.5,138.0 79.7,161.0 39.8,138.0 39.8,92.0 79.7,69.0" stroke-opacity="0.23"/><polygon points="278.9,92.0 278.9,138.0 239.0,161.0 199.2,138.0 199.2,92.0 239.0,69.0" stroke-opacity="1.00"/><polygon points="358.5,92.0 358.5,138.0 318.7,161.0 278.9,138.0 278.9,92.0 318.7,69.0" stroke-opacity="0.62"/><polygon points="199.2,92.0 199.2,138.0 159.3,161.0 119.5,138.0 119.5,92.0 159.3,69.0" stroke-opacity="0.62"/><polygon points="159.3,23.0 159.3,69.0 119.5,92.0 79.7,69.0 79.7,23.0 119.5,0.0" stroke-opacity="0.33"/></g><g fill="none" stroke="#FFFFFF" stroke-width="1.4" stroke-linejoin="round"><polygon points="119.5,92.0 119.5,138.0 79.7,161.0 39.8,138.0 39.8,92.0 79.7,69.0" stroke-opacity="0.18"/><polygon points="278.9,92.0 278.9,138.0 239.0,161.0 199.2,138.0 199.2,92.0 239.0,69.0" stroke-opacity="0.41"/><polygon points="79.7,23.0 79.7,69.0 39.8,92.0 -0.0,69.0 0.0,23.0 39.8,0.0" stroke-opacity="0.11"/><polygon points="358.5,92.0 358.5,138.0 318.7,161.0 278.9,138.0 278.9,92.0 318.7,69.0" stroke-opacity="0.29"/><polygon points="199.2,92.0 199.2,138.0 159.3,161.0 119.5,138.0 119.5,92.0 159.3,69.0" stroke-opacity="0.29"/><polygon points="159.3,23.0 159.3,69.0 119.5,92.0 79.7,69.0 79.7,23.0 119.5,0.0" stroke-opacity="0.21"/></g><g mask="url(#sm7)"><g fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linejoin="round" filter="url(#hs7)"><polygon points="119.5,92.0 119.5,138.0 79.7,161.0 39.8,138.0 39.8,92.0 79.7,69.0"/><polygon points="278.9,92.0 278.9,138.0 239.0,161.0 199.2,138.0 199.2,92.0 239.0,69.0"/><polygon points="79.7,23.0 79.7,69.0 39.8,92.0 -0.0,69.0 0.0,23.0 39.8,0.0"/><polygon points="358.5,92.0 358.5,138.0 318.7,161.0 278.9,138.0 278.9,92.0 318.7,69.0"/><polygon points="199.2,92.0 199.2,138.0 159.3,161.0 119.5,138.0 119.5,92.0 159.3,69.0"/><polygon points="159.3,23.0 159.3,69.0 119.5,92.0 79.7,69.0 79.7,23.0 119.5,0.0"/></g></g></svg><svg class="hexc" aria-hidden="true" width="521" height="234" viewBox="-2 -2 521 234" style="right: -40px; bottom: -190px; z-index: -1"><defs><filter id="hg8" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><filter id="hs8" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="b"/></feMerge></filter><radialGradient id="sg8"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".45" stop-color="#FFFFFF" stop-opacity=".6"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient><mask id="sm8" maskUnits="userSpaceOnUse" x="-60" y="-60" width="641" height="354"><circle class="spot" cx="-9999" cy="-9999" r="170" fill="url(#sg8)"/></mask></defs><g fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linejoin="round" opacity=".5" filter="url(#hg8)"><polygon points="398.4,23.0 398.4,69.0 358.5,92.0 318.7,69.0 318.7,23.0 358.5,0.0" stroke-opacity="0.62"/><polygon points="278.9,92.0 278.9,138.0 239.0,161.0 199.2,138.0 199.2,92.0 239.0,69.0" stroke-opacity="0.23"/><polygon points="358.5,92.0 358.5,138.0 318.7,161.0 278.9,138.0 278.9,92.0 318.7,69.0" stroke-opacity="0.62"/><polygon points="199.2,92.0 199.2,138.0 159.3,161.0 119.5,138.0 119.5,92.0 159.3,69.0" stroke-opacity="0.33"/><polygon points="517.9,92.0 517.9,138.0 478.0,161.0 438.2,138.0 438.2,92.0 478.0,69.0" stroke-opacity="0.62"/><polygon points="398.4,161.0 398.4,207.0 358.5,230.0 318.7,207.0 318.7,161.0 358.5,138.0" stroke-opacity="0.62"/><polygon points="79.7,161.0 79.7,207.0 39.8,230.0 -0.0,207.0 0.0,161.0 39.8,138.0" stroke-opacity="1.00"/><polygon points="478.0,23.0 478.0,69.0 438.2,92.0 398.4,69.0 398.4,23.0 438.2,0.0" stroke-opacity="0.62"/><polygon points="438.2,92.0 438.2,138.0 398.4,161.0 358.5,138.0 358.5,92.0 398.4,69.0" stroke-opacity="1.00"/><polygon points="478.0,161.0 478.0,207.0 438.2,230.0 398.4,207.0 398.4,161.0 438.2,138.0" stroke-opacity="0.62"/></g><g fill="none" stroke="#FFFFFF" stroke-width="1.4" stroke-linejoin="round"><polygon points="398.4,23.0 398.4,69.0 358.5,92.0 318.7,69.0 318.7,23.0 358.5,0.0" stroke-opacity="0.29"/><polygon points="278.9,92.0 278.9,138.0 239.0,161.0 199.2,138.0 199.2,92.0 239.0,69.0" stroke-opacity="0.18"/><polygon points="358.5,92.0 358.5,138.0 318.7,161.0 278.9,138.0 278.9,92.0 318.7,69.0" stroke-opacity="0.29"/><polygon points="199.2,92.0 199.2,138.0 159.3,161.0 119.5,138.0 119.5,92.0 159.3,69.0" stroke-opacity="0.21"/><polygon points="517.9,92.0 517.9,138.0 478.0,161.0 438.2,138.0 438.2,92.0 478.0,69.0" stroke-opacity="0.29"/><polygon points="398.4,161.0 398.4,207.0 358.5,230.0 318.7,207.0 318.7,161.0 358.5,138.0" stroke-opacity="0.29"/><polygon points="79.7,161.0 79.7,207.0 39.8,230.0 -0.0,207.0 0.0,161.0 39.8,138.0" stroke-opacity="0.41"/><polygon points="478.0,23.0 478.0,69.0 438.2,92.0 398.4,69.0 398.4,23.0 438.2,0.0" stroke-opacity="0.29"/><polygon points="438.2,92.0 438.2,138.0 398.4,161.0 358.5,138.0 358.5,92.0 398.4,69.0" stroke-opacity="0.41"/><polygon points="478.0,161.0 478.0,207.0 438.2,230.0 398.4,207.0 398.4,161.0 438.2,138.0" stroke-opacity="0.29"/></g><g mask="url(#sm8)"><g fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linejoin="round" filter="url(#hs8)"><polygon points="398.4,23.0 398.4,69.0 358.5,92.0 318.7,69.0 318.7,23.0 358.5,0.0"/><polygon points="278.9,92.0 278.9,138.0 239.0,161.0 199.2,138.0 199.2,92.0 239.0,69.0"/><polygon points="358.5,92.0 358.5,138.0 318.7,161.0 278.9,138.0 278.9,92.0 318.7,69.0"/><polygon points="199.2,92.0 199.2,138.0 159.3,161.0 119.5,138.0 119.5,92.0 159.3,69.0"/><polygon points="517.9,92.0 517.9,138.0 478.0,161.0 438.2,138.0 438.2,92.0 478.0,69.0"/><polygon points="398.4,161.0 398.4,207.0 358.5,230.0 318.7,207.0 318.7,161.0 358.5,138.0"/><polygon points="79.7,161.0 79.7,207.0 39.8,230.0 -0.0,207.0 0.0,161.0 39.8,138.0"/><polygon points="478.0,23.0 478.0,69.0 438.2,92.0 398.4,69.0 398.4,23.0 438.2,0.0"/><polygon points="438.2,92.0 438.2,138.0 398.4,161.0 358.5,138.0 358.5,92.0 398.4,69.0"/><polygon points="478.0,161.0 478.0,207.0 438.2,230.0 398.4,207.0 398.4,161.0 438.2,138.0"/></g></g></svg></sc-if>
+
+<sc-if value="{{bookPage}}" hint-placeholder-val="{{ false }}"><div style="width: 860px; display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 4px"><div><div style="font-size: 14px; letter-spacing: 3px; color: #FF4D57; font-weight: 600">AFSPRAAK MAKEN</div><h1 style="margin: 10px 0 0; font-family: 'Space Grotesk'; font-size: 44px; letter-spacing: -1px">{{title}}</h1></div><sc-if value="{{showBack}}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{back}}" style="background: none; border: 0; color: #5B6270; font-size: 15px; display: flex; align-items: center; gap: 6px; min-height: 44px; padding: 0"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Vorige stap</button></sc-if></div></sc-if>
+<sc-if value="{{showIntro}}" hint-placeholder-val="{{ true }}">
+<div style="position: sticky; top: 120px">
+<div style="font-size: 14px; letter-spacing: 3px; color: #FF4D57; font-weight: 600">AFSPRAAK MAKEN</div>
+<h2 style="margin: 12px 0 20px; font-family: 'Space Grotesk'; font-size: 56px; line-height: 1.02; letter-spacing: -1.5px">{{title}}</h2>
+<p style="margin: 0 0 32px; font-size: 18px; line-height: 1.6; color: #C9D1DB; max-width: 460px">Kies je behandeling, je barber en een tijd die jou past. Binnen een minuut staat je afspraak vast.</p>
+<div style="display: flex; flex-direction: column; gap: 14px; font-size: 16px">
+<div style="display: flex; align-items: center; gap: 12px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FF4D57" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Kies zelf je barber</div>
+<div style="display: flex; align-items: center; gap: 12px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FF4D57" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Betaal in de salon of vooraf online</div>
+<div style="display: flex; align-items: center; gap: 12px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FF4D57" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Direct in je agenda</div>
+</div>
+<sc-if value="{{showBack}}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{back}}" style="margin-top: 28px; background: none; border: 0; color: #C9D1DB; font-size: 15px; display: flex; align-items: center; gap: 6px; min-height: 44px; padding: 0"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Vorige stap</button></sc-if>
+</div>
+</sc-if>
+<div style="background: #FFFFFF; color: #16181D; overflow: hidden; width: {{wW}}; {{cardSt}}">
+<sc-if value="{{showProgress}}" hint-placeholder-val="{{ true }}">
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; padding: 16px 18px 0">
+<sc-for list="{{progress}}" as="p" hint-placeholder-count="4"><div><div style="{{p.bar}}"></div><div style="{{p.lab}}">{{p.label}}</div></div></sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{step1}}" hint-placeholder-val="{{ true }}">
+<div style="padding: 6px 18px 8px">
+<sc-for list="{{services}}" as="s" hint-placeholder-count="5">
+<div style="display: flex; align-items: center; gap: 14px; padding: 16px 0; border-bottom: 1px solid #ECEEF1">
+<span style="width: 46px; height: 46px; border-radius: 14px; background: #FDECEE; color: #E30B18; display: flex; align-items: center; justify-content: center; flex-shrink: 0">
+<sc-if value="{{s.icKnip}}" hint-placeholder-val="{{ true }}"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4L8.1 15.9M14.5 14.5L20 20M8.1 8.1L12 12"/></svg></sc-if>
+<sc-if value="{{s.icCombi}}" hint-placeholder-val="{{ false }}"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 11.5V9a6.5 6.5 0 0 1 13 0v2.5"/><path d="M5.5 9.5c2.5.3 4.6-.6 6.5-2.6 1.6 2 3.8 2.9 6.5 2.6" fill="currentColor" fill-opacity=".25"/><path d="M5.5 11.5c0 5.2 2.9 9 6.5 9s6.5-3.8 6.5-9"/><path d="M7.5 14.5c1.2 1.6 2.8 2.4 4.5 2.4s3.3-.8 4.5-2.4"/><path d="M10 15.5c.8-.5 1.4-.5 2 0 .6-.5 1.2-.5 2 0"/></svg></sc-if>
+<sc-if value="{{s.icContour}}" hint-placeholder-val="{{ false }}"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 21v-3.2C6.3 16.5 5 14.2 5 11.3 5 7 8.2 4 12.4 4c3.9 0 6.6 2.6 6.6 6.2 0 .9.4 1.5 1.2 2.5.3.4.1.9-.4 1l-1 .2V16c0 1-.7 1.6-1.6 1.6H15.6V21"/><path d="M5.4 9.3C6.2 6 9 4 12.4 4c3 0 5.3 1.4 6.2 3.8l-5.3.1-1 2.6H9l-1.4 2.2" fill="currentColor" fill-opacity=".3"/><path d="M13.3 7.9l-1 2.6H9" stroke-width="2"/></svg></sc-if>
+<sc-if value="{{s.icTrim}}" hint-placeholder-val="{{ false }}"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 6v4c0 5.5 3.1 10 7 10s7-4.5 7-10V6" /><path d="M5 9.5c1.4 1.3 3 1.8 4.5 1.3M19 9.5c-1.4 1.3-3 1.8-4.5 1.3"/><path d="M9 14c1-.8 2.2-.8 3 0 .8-.8 2-.8 3 0"/><path d="M9.5 17.2h5"/><path d="M8 3.5v2M10.7 3v2.5M13.3 3v2.5M16 3.5v2" stroke-width="1.4"/></svg></sc-if>
+<sc-if value="{{s.icShave}}" hint-placeholder-val="{{ false }}"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8v2.5c0 5 2.7 9 6.2 9.4"/><path d="M4 10c1.3 1.1 2.8 1.5 4.2 1.1"/><path d="M7.5 14c.9-.6 1.8-.6 2.5 0"/><path d="M10.2 19.9c1.2.1 2.4-.3 3.5-1.1" stroke-dasharray="1.5 2"/><path d="M14 3.5l6.5 6.5-1.8 1.8-6.5-6.5z" fill="currentColor" fill-opacity=".25"/><path d="M15.2 9.3l-3.6 3.6"/></svg></sc-if>
+</span>
+<span style="flex-grow: 1; min-width: 0"><span style="display: block; font-weight: 600; font-size: 16px">{{s.name}}</span><span style="font-size: 13px; color: #5B6270">{{s.dur}} min</span></span>
+<span style="text-align: right"><sc-if value="{{s.hasOld}}" hint-placeholder-val="{{ false }}"><s style="display: block; font-size: 12px; color: #7A818E">{{s.old}}</s></sc-if><span style="font-weight: 700; font-size: 17px">{{s.priceText}}</span></span>
+<button type="button" class="kies" onClick="{{s.pick}}" aria-label="Kies {{s.name}}" style="border: 1.5px solid #E30B18; background: #FFFFFF; color: #E30B18; font-weight: 600; font-size: 14px; height: 40px; min-width: 64px; border-radius: 10px; transition: background .2s, color .2s">Kies</button>
+</div>
+</sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{step2}}" hint-placeholder-val="{{ false }}">
+<div style="padding: 8px 18px 18px; display: flex; flex-direction: column; gap: 10px">
+<sc-for list="{{barbers}}" as="b" hint-placeholder-count="5">
+<button type="button" onClick="{{b.pick}}" style="{{b.row}}">
+<sc-if value="{{b.hasImg}}" hint-placeholder-val="{{ true }}"><img src="{{b.img}}" alt="" style="width: 52px; height: 52px; border-radius: 999px; object-fit: cover; display: block; flex-shrink: 0"></sc-if>
+<sc-if value="{{b.noImg}}" hint-placeholder-val="{{ false }}"><span style="width: 52px; height: 52px; border-radius: 999px; background: #F1F2F4; color: #16181D; font-weight: 700; font-size: 18px; display: flex; align-items: center; justify-content: center; flex-shrink: 0">{{b.ini}}</span></sc-if>
+<span style="flex-grow: 1; text-align: left"><span style="display: block; font-weight: 600; font-size: 16px">{{b.name}}</span><span style="font-size: 13px; color: #5B6270">{{b.sub}}</span></span>
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#E30B18" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+</button>
+</sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{step3}}" hint-placeholder-val="{{ false }}">
+<div style="padding: 14px 0 8px">
+<div style="padding: 0 10px 8px 18px; display: flex; align-items: center; justify-content: space-between">
+<span style="font-weight: 700; font-size: 16px">{{monthLabel}}</span>
+<span style="display: flex; gap: 4px">
+<button type="button" onClick="{{prevMonth}}" disabled="{{noPrev}}" aria-label="Vorige maand" style="{{prevStyle}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+<button type="button" onClick="{{nextMonth}}" disabled="{{noNextM}}" aria-label="Volgende maand" style="{{nextMStyle}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+</span>
+</div>
+<div class="scroller" style="display: flex; gap: 8px; overflow-x: auto; padding: 0 18px 4px; scrollbar-width: none">
+<sc-for list="{{days}}" as="d" hint-placeholder-count="7"><button type="button" onClick="{{d.pick}}" style="{{d.style}}"><span style="display: block; font-size: 12px; text-transform: uppercase; letter-spacing: 1px">{{d.wd}}</span><span style="display: block; font-size: 20px; font-weight: 700; margin-top: 2px; text-decoration: {{d.deco}}">{{d.num}}</span><sc-if value="{{d.hasTag}}" hint-placeholder-val="{{ false }}"><span style="display: block; font-size: 10px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; margin-top: 1px">{{d.tag}}</span></sc-if></button></sc-for>
+</div>
+<div style="padding: 16px 18px 6px; font-size: 13px; font-weight: 600; color: #B00812">{{freeLabel}}</div>
+<div style="margin: 0 18px; position: relative; overflow: hidden">
+<div class="scroller" style="max-height: 300px; overflow-y: auto; display: flex; flex-direction: column; scrollbar-width: none">
+<sc-for list="{{times}}" as="t" hint-placeholder-count="8"><button type="button" onClick="{{t.pick}}" style="{{t.row}}"><span style="font-weight: 600; font-size: 16px">{{t.t}}</span><span style="{{t.kies}}">{{t.cta}}</span></button></sc-for>
+</div>
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 0; height: 28px; background: linear-gradient(180deg, rgba(255,255,255,0), #FFFFFF); pointer-events: none"></div>
+</div>
+<div style="padding: 8px 18px 0; font-size: 12px; color: #8A909C; display: flex; align-items: center; gap: 6px"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>Scroll voor meer tijden</div>
+</div>
+</sc-if>
+
+<sc-if value="{{step4}}" hint-placeholder-val="{{ false }}">
+<div style="padding: 22px; display: grid; gap: 28px; align-items: start; grid-template-columns: {{s4cols}}">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<div style="font-weight: 700; font-size: 16px">Je gegevens</div>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; color: #3A404B">Naam<input type="text" autocomplete="name" value="{{name}}" onChange="{{onName}}" placeholder="Je voor- en achternaam" style="height: 48px; border: 1.5px solid #D9DCE1; border-radius: 12px; padding: 0 14px; font-size: 16px; color: #16181D; font-family: Inter"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; color: #3A404B">Telefoonnummer<input type="tel" autocomplete="tel" value="{{phone}}" onChange="{{onPhone}}" placeholder="06 12345678" style="height: 48px; border: 1.5px solid #D9DCE1; border-radius: 12px; padding: 0 14px; font-size: 16px; color: #16181D; font-family: Inter"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; color: #3A404B">E-mail<input type="email" autocomplete="email" value="{{email}}" onChange="{{onEmail}}" placeholder="Voor je bevestiging" style="height: 48px; border: 1.5px solid #D9DCE1; border-radius: 12px; padding: 0 14px; font-size: 16px; color: #16181D; font-family: Inter"></label>
+</div>
+<div style="display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; align-items: center; gap: 8px; margin-top: 0; color: #1E7B34; font-size: 14px; font-weight: 600"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>Alle betalingen zijn veilig verwerkt</div>
+<button type="button" onClick="{{paySalon.pick}}" style="{{paySalon.row}}"><span style="{{paySalon.radio}}"></span><span style="flex-grow: 1; text-align: left; display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 16px">Betaal in de salon<span style="font-size: 11px; font-weight: 700; color: #FFFFFF; background: #1E8E3E; padding: 3px 8px; border-radius: 999px">Aanbevolen</span></span></button>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<sc-for list="{{payOnline}}" as="py" hint-placeholder-count="4"><button type="button" onClick="{{py.pick}}" style="{{py.row}}"><span style="{{py.radio}}"></span><span style="flex-grow: 1; text-align: left"><span style="display: block; font-weight: 600; font-size: 16px">{{py.label}}</span><span style="font-size: 13px; color: #6B7280">Betaal vooruit</span></span><sc-if value="{{py.isG}}" hint-placeholder-val="{{ false }}"><svg width="54" height="28" viewBox="0 0 54 28" aria-hidden="true"><rect x=".75" y=".75" width="52.5" height="26.5" rx="13.25" fill="#FFFFFF" stroke="#3C4043" stroke-width="1.5"/><g transform="translate(9 7.5) scale(.27)"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.5l6.7-6.7C35.6 2.4 30.2 0 24 0 14.6 0 6.6 5.4 2.6 13.2l7.8 6.1C12.3 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.6c0-1.6-.1-3.1-.4-4.6H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.8c4.3-4 6.9-9.9 6.9-17.1z"/><path fill="#FBBC05" d="M10.4 28.7c-.5-1.4-.8-3-.8-4.7s.3-3.2.8-4.7l-7.8-6.1C.9 16.6 0 20.2 0 24s.9 7.4 2.6 10.8l7.8-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.8c-2.1 1.4-4.8 2.3-8.5 2.3-6.3 0-11.7-4.1-13.6-9.8l-7.8 6.1C6.6 42.6 14.6 48 24 48z"/></g><text x="24" y="18.6" font-family="Arial, sans-serif" font-size="11.5" fill="#3C4043">Pay</text></svg></sc-if><sc-if value="{{py.isI}}" hint-placeholder-val="{{ false }}"><svg width="56" height="22" viewBox="0 0 56 22" aria-hidden="true"><rect width="56" height="22" rx="2" fill="#FFF36B"/><rect x="3" y="3.5" width="17" height="15" rx="3" fill="#FFFFFF" stroke="#CC0066" stroke-width="1"/><rect x="5.6" y="9" width="1.6" height="6" fill="#000"/><circle cx="6.4" cy="7" r="1" fill="#000"/><path d="M9 7.5h3.2a3.5 3.5 0 0 1 0 7H9z" fill="#CC0066"/><text x="13.5" y="13.2" font-family="Arial, sans-serif" font-size="3.6" font-weight="700" fill="#FFFFFF">DEAL</text><rect x="23" y="5" width=".8" height="12" fill="#000"/><text x="26" y="14.3" font-family="Arial Black, Arial, sans-serif" font-size="7.5" font-weight="900" fill="#1D1D1B" letter-spacing="-.2">wero</text></svg></sc-if><sc-if value="{{py.isC}}" hint-placeholder-val="{{ false }}"><span style="display: flex; gap: 4px"><svg width="34" height="22" viewBox="0 0 34 22" aria-hidden="true"><rect x=".5" y=".5" width="33" height="21" rx="2.5" fill="#FFFFFF" stroke="#D9DCE1"/><text x="17" y="14.8" font-family="Arial Black, Arial, sans-serif" font-size="9" font-style="italic" font-weight="900" fill="#1A1F71" text-anchor="middle">VISA</text></svg><svg width="34" height="22" viewBox="0 0 34 22" aria-hidden="true"><rect x=".5" y=".5" width="33" height="21" rx="2.5" fill="#FFFFFF" stroke="#D9DCE1"/><circle cx="14" cy="10" r="5.5" fill="#EB001B"/><circle cx="20" cy="10" r="5.5" fill="#F79E1B"/><path d="M17 5.4a5.5 5.5 0 0 1 0 9.2 5.5 5.5 0 0 1 0-9.2z" fill="#FF5F00"/><text x="17" y="19.4" font-family="Arial, sans-serif" font-size="2.6" fill="#231F20" text-anchor="middle">mastercard</text></svg><svg width="34" height="22" viewBox="0 0 34 22" aria-hidden="true"><rect x=".5" y=".5" width="33" height="21" rx="2.5" fill="#FFFFFF" stroke="#D9DCE1"/><text x="17" y="10.3" font-family="Arial Black, Arial, sans-serif" font-size="4.6" font-weight="900" fill="#2E77BC" text-anchor="middle">AMERICAN</text><text x="17" y="15.6" font-family="Arial Black, Arial, sans-serif" font-size="4.6" font-weight="900" fill="#2E77BC" text-anchor="middle">EXPRESS</text></svg></span></sc-if><sc-if value="{{py.isP}}" hint-placeholder-val="{{ false }}"><svg width="40" height="24" viewBox="0 0 40 24" aria-hidden="true"><rect x=".5" y=".5" width="39" height="23" rx="2.5" fill="#FFFFFF" stroke="#D9DCE1"/><text x="20" y="15.5" font-family="Verdana, Arial, sans-serif" font-size="8.5" font-style="italic" font-weight="700" text-anchor="middle"><tspan fill="#003087">Pay</tspan><tspan fill="#009CDE">Pal</tspan></text></svg></sc-if></button></sc-for>
+</div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{step5}}" hint-placeholder-val="{{ false }}">
+<div style="padding: 32px 22px 24px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 12px">
+<span style="width: 64px; height: 64px; border-radius: 999px; background: #E30B18; color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></span>
+<div style="font-family: 'Space Grotesk'; font-weight: 700; font-size: 24px">Tot snel, {{firstName}}!</div>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #5B6270">Je afspraak staat vast. De bevestiging komt in je mail.</p>
+<div style="align-self: stretch; background: #F6F7F9; border-radius: 14px; padding: 14px 16px; text-align: left; font-size: 14px; line-height: 1.7"><div style="font-weight: 700">{{svName}}</div><div>{{whenLong}}</div><div>bij {{bbName}} · {{svPrice}}</div><div style="color: #5B6270">{{payLine}}</div><div style="color: #5B6270">Bredalaan 115, Eindhoven</div></div>
+<div style="align-self: stretch; font-weight: 700; font-size: 14px; text-align: left; margin-top: 6px">Zet hem in je agenda</div>
+<div style="align-self: stretch; display: flex; flex-direction: column; gap: 8px">
+<a href="{{gcalHref}}" target="_blank" rel="noopener" style="height: 52px; border-radius: 12px; border: 1.5px solid #D9DCE1; display: flex; align-items: center; gap: 12px; padding: 0 14px; font-weight: 600; font-size: 15px; color: #16181D"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect x="1" y="1" width="24" height="24" rx="5" fill="#FFFFFF" stroke="#DADCE0"/><path d="M1 6a5 5 0 0 1 5-5h14a5 5 0 0 1 5 5v2H1z" fill="#4285F4"/><rect x="1" y="21" width="6" height="4" fill="#34A853"/><rect x="19" y="8" width="6" height="13" fill="#FBBC04"/><path d="M19 21h6v-1a5 5 0 0 1-5 5h-1z" fill="#EA4335"/><text x="12" y="19.5" font-family="Arial, sans-serif" font-size="10" font-weight="700" fill="#4285F4" text-anchor="middle">31</text></svg><span style="flex-grow: 1">Google Agenda</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#E30B18" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a href="{{icsHref}}" download="afspraak-barber-farry.ics" style="height: 52px; border-radius: 12px; border: 1.5px solid #D9DCE1; display: flex; align-items: center; gap: 12px; padding: 0 14px; font-weight: 600; font-size: 15px; color: #16181D"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect x="1" y="1" width="24" height="24" rx="6" fill="#FFFFFF" stroke="#DADCE0"/><text x="13" y="9" font-family="-apple-system, Helvetica, Arial, sans-serif" font-size="5.5" font-weight="700" fill="#FF3B30" text-anchor="middle">{{wdShort}}</text><text x="13" y="20.5" font-family="-apple-system, Helvetica, Arial, sans-serif" font-size="11" font-weight="500" fill="#1C1C1E" text-anchor="middle">{{dayNum}}</text></svg><span style="flex-grow: 1">Apple Agenda (iPhone)</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#E30B18" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a href="{{outlookHref}}" target="_blank" rel="noopener" style="height: 52px; border-radius: 12px; border: 1.5px solid #D9DCE1; display: flex; align-items: center; gap: 12px; padding: 0 14px; font-weight: 600; font-size: 15px; color: #16181D"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect x="9" y="4" width="16" height="18" rx="2" fill="#28A8EA"/><path d="M9 12l8 5 8-5v8a2 2 0 0 1-2 2H11a2 2 0 0 1-2-2z" fill="#0078D4"/><rect x="1" y="6" width="14" height="14" rx="2" fill="#0F6CBD"/><text x="8" y="16.8" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="700" fill="#FFFFFF" text-anchor="middle">O</text></svg><span style="flex-grow: 1">Outlook</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#E30B18" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+</div>
+<button type="button" onClick="{{reset}}" style="margin-top: 4px; background: none; border: 0; color: #E30B18; font-weight: 600; font-size: 14px; min-height: 44px">Nog een afspraak maken</button>
+<sc-if value="{{bookPage}}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{closeBook}}" style="align-self: stretch; height: 52px; border-radius: 12px; border: 0; background: #16181D; color: #FFFFFF; font-weight: 600; font-size: 15px">Terug naar de site</button></sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{showSummary}}" hint-placeholder-val="{{ false }}">
+<div style="border-top: 1px solid #ECEEF1; padding: 14px 18px 18px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; justify-content: space-between; gap: 12px; font-size: 14px"><span style="min-width: 0"><span style="display: block; font-weight: 600">{{svName}}</span><span style="color: #5B6270">{{summaryLine}}</span></span><span style="font-weight: 700; font-size: 16px">{{svPrice}}</span></div>
+<sc-if value="{{showNext}}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{next}}" disabled="{{nextDisabled}}" style="{{nextStyle}}">{{nextLabel}}</button></sc-if>
+</div>
+</sc-if>
+</div>
+</section>
+<sc-if value="{{bookPage}}" hint-placeholder-val="{{ false }}">
+<footer style="border-top: 1px solid #1E242C; background: #080A0D">
+<div style="padding: 64px var(--g) 48px; display: grid; grid-template-columns: 1.4fr 1fr 1.2fr 1.2fr; gap: 48px">
+<div style="display: flex; flex-direction: column; gap: 18px">
+<span style="display: flex; align-items: center; gap: 12px"><img src="assets/18d0c55c50c35dfd10ad0ba3a322d2f7.png" alt="" style="height: 48px; width: auto; display: block"><span style="font-family: 'Space Grotesk'; font-weight: 700; letter-spacing: 4px; font-size: 17px">BARBER FARRY</span></span>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #9AA4B2; max-width: 300px">Barbershop aan de Bredalaan in Eindhoven. Strak geknipt, elke keer. Sinds 2014.</p>
+<div style="display: flex; align-items: center; gap: 8px; font-size: 14px"><span style="color: #FF4D57; letter-spacing: 2px">★★★★★</span><span style="color: #C9D1DB">4,8 · 1.841 reviews</span></div>
+<div style="display: flex; gap: 10px">
+<a class="btn" href="https://www.instagram.com/barberfarry/" aria-label="Instagram" style="width: 44px; height: 44px; border-radius: 12px; border: 1px solid #222A34; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg></a>
+<a class="btn" href="https://www.facebook.com/p/Barber-Farry-100064697121927/" aria-label="Facebook" style="width: 44px; height: 44px; border-radius: 12px; border: 1px solid #222A34; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h-2a4 4 0 0 0-4 4v3H7v4h2v7h4v-7h3l1-4h-4V7a1 1 0 0 1 1-1h2z"/></svg></a>
+</div>
+</div>
+<nav style="display: flex; flex-direction: column; gap: 4px; font-size: 15px"><div style="font-size: 13px; letter-spacing: 2px; color: #FF4D57; font-weight: 600; margin-bottom: 10px">MENU</div><a href="#boeken" onClick="{{demo}}" style="color: #C9D1DB; min-height: 32px; display: flex; align-items: center">Behandelingen</a><a href="#farry" onClick="{{demo}}" style="color: #C9D1DB; min-height: 32px; display: flex; align-items: center">Over ons</a><a href="#werk" onClick="{{demo}}" style="color: #C9D1DB; min-height: 32px; display: flex; align-items: center">Ons werk</a><a href="#reviews" onClick="{{demo}}" style="color: #C9D1DB; min-height: 32px; display: flex; align-items: center">Reviews</a><a href="#team" onClick="{{demo}}" style="color: #C9D1DB; min-height: 32px; display: flex; align-items: center">Team</a><a href="#academy" onClick="{{demo}}" style="color: #C9D1DB; min-height: 32px; display: flex; align-items: center">Academy</a></nav>
+<div style="font-size: 15px; line-height: 2; color: #9AA4B2"><div style="font-size: 13px; letter-spacing: 2px; color: #FF4D57; font-weight: 600; margin-bottom: 10px; line-height: 1.4">OPENINGSTIJDEN</div>
+<div style="display: flex; justify-content: space-between"><span>Maandag</span><span>Gesloten</span></div>
+<div style="display: flex; justify-content: space-between"><span>Dinsdag</span><span style="color: #F2F4F7">09:00 – 18:00</span></div>
+<div style="display: flex; justify-content: space-between"><span>Woensdag</span><span style="color: #F2F4F7">09:00 – 17:00</span></div>
+<div style="display: flex; justify-content: space-between"><span>Do &amp; vr</span><span style="color: #F2F4F7">09:00 – 20:00</span></div>
+<div style="display: flex; justify-content: space-between"><span>Zaterdag</span><span style="color: #F2F4F7">10:00 – 18:00</span></div>
+<div style="display: flex; justify-content: space-between"><span>Zondag</span><span>Gesloten</span></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 14px; font-size: 15px"><div style="font-size: 13px; letter-spacing: 2px; color: #FF4D57; font-weight: 600; margin-bottom: -2px">CONTACT</div>
+<a href="https://maps.google.com/?q=Bredalaan+115+Eindhoven" style="display: flex; gap: 10px; color: #C9D1DB; line-height: 1.5"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FF4D57" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; margin-top: 2px"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Bredalaan 115<br>5652 JC Eindhoven</span></a>
+<a href="tel:+31642268820" style="display: flex; gap: 10px; align-items: center; color: #C9D1DB"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FF4D57" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>06 42 26 88 20</a>
+<a href="mailto:info@barberfarry.nl" style="display: flex; gap: 10px; align-items: center; color: #C9D1DB"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FF4D57" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>info@barberfarry.nl</a>
+<a class="btn" href="#boeken" onClick="{{openBook}}" style="margin-top: 6px; align-self: flex-start; background: #E30B18; color: #FFFFFF; font-weight: 600; height: 48px; padding: 0 20px; border-radius: 12px; display: flex; align-items: center; gap: 8px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Boek je afspraak</a>
+</div>
+</div>
+<div style="padding: 20px var(--g); border-top: 1px solid #1E242C; display: flex; justify-content: space-between; font-size: 13px; color: #6B7480"><span>© 2026 Barber Farry · Eindhoven</span><span><a href="#privacy" onClick="{{demo}}">Privacy</a> · <a href="#voorwaarden" onClick="{{demo}}">Algemene voorwaarden</a></span></div>
+</footer>
+</sc-if>
+</div>
+
+<section id="farry" style="display: grid; grid-template-columns: minmax(0, 640px) 1fr; align-items: center; position: relative"><svg class="hexc" data-in="1" aria-hidden="true" width="307" height="329" viewBox="-2 -2 307 329" style="left: -40px; top: 80px; z-index: 2"><defs><filter id="hg9" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><filter id="hs9" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="b"/></feMerge></filter><radialGradient id="sg9"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".45" stop-color="#FFFFFF" stop-opacity=".6"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient><mask id="sm9" maskUnits="userSpaceOnUse" x="-60" y="-60" width="427" height="449"><circle class="spot" cx="-9999" cy="-9999" r="170" fill="url(#sg9)"/></mask></defs><g fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linejoin="round" opacity=".5" filter="url(#hg9)"><polygon points="129.9,100.0 129.9,150.0 86.6,175.0 43.3,150.0 43.3,100.0 86.6,75.0" stroke-opacity="0.33"/><polygon points="173.2,175.0 173.2,225.0 129.9,250.0 86.6,225.0 86.6,175.0 129.9,150.0" stroke-opacity="0.62"/><polygon points="129.9,250.0 129.9,300.0 86.6,325.0 43.3,300.0 43.3,250.0 86.6,225.0" stroke-opacity="1.00"/><polygon points="86.6,175.0 86.6,225.0 43.3,250.0 -0.0,225.0 0.0,175.0 43.3,150.0" stroke-opacity="0.62"/></g><g fill="none" stroke="#FFFFFF" stroke-width="1.4" stroke-linejoin="round"><polygon points="129.9,100.0 129.9,150.0 86.6,175.0 43.3,150.0 43.3,100.0 86.6,75.0" stroke-opacity="0.21"/><polygon points="173.2,175.0 173.2,225.0 129.9,250.0 86.6,225.0 86.6,175.0 129.9,150.0" stroke-opacity="0.29"/><polygon points="86.6,25.0 86.6,75.0 43.3,100.0 -0.0,75.0 0.0,25.0 43.3,0.0" stroke-opacity="0.11"/><polygon points="129.9,250.0 129.9,300.0 86.6,325.0 43.3,300.0 43.3,250.0 86.6,225.0" stroke-opacity="0.41"/><polygon points="86.6,175.0 86.6,225.0 43.3,250.0 -0.0,225.0 0.0,175.0 43.3,150.0" stroke-opacity="0.29"/></g><g mask="url(#sm9)"><g fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linejoin="round" filter="url(#hs9)"><polygon points="129.9,100.0 129.9,150.0 86.6,175.0 43.3,150.0 43.3,100.0 86.6,75.0"/><polygon points="173.2,175.0 173.2,225.0 129.9,250.0 86.6,225.0 86.6,175.0 129.9,150.0"/><polygon points="86.6,25.0 86.6,75.0 43.3,100.0 -0.0,75.0 0.0,25.0 43.3,0.0"/><polygon points="129.9,250.0 129.9,300.0 86.6,325.0 43.3,300.0 43.3,250.0 86.6,225.0"/><polygon points="86.6,175.0 86.6,225.0 43.3,250.0 -0.0,225.0 0.0,175.0 43.3,150.0"/></g></g></svg>
+<div style="position: relative; overflow: hidden; background: #0B0D10">
+<img src="assets/2df0e333fe674d45f93d6c38d623438a.jpg" alt="Farry aan het werk" style="width: 100%; height: auto; display: block">
+<div aria-hidden="true" style="position: absolute; top: 0; bottom: 0; right: 0; width: 8px; background: #0B0D10; z-index: 1"></div><div aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 0; height: 6px; background: #0B0D10; z-index: 1"></div>
+<div style="position: absolute; inset: -2px; background: linear-gradient(90deg, rgba(11,13,16,0) 50%, #0B0D10 94%), linear-gradient(180deg, #0B0D10 0%, rgba(11,13,16,0) 18%, rgba(11,13,16,0) 80%, #0B0D10 100%)"></div>
+</div>
+<div style="padding: 0 var(--g) 0 64px; position: relative">
+<div style="font-size: 14px; letter-spacing: 3px; color: #FF4D57; font-weight: 600">KNIPPEN BIJ FARRY</div>
+<h2 style="margin: 12px 0 20px; font-family: 'Space Grotesk'; font-size: 48px; line-height: 1.08; letter-spacing: -1px">Je komt voor een strakke coupe. Je blijft voor de sfeer.</h2>
+<p style="margin: 0 0 16px; font-size: 18px; line-height: 1.65; color: #C9D1DB">Bij Barber Farry stap je niet even in en uit. Je krijgt een hand, er staat muziek aan en voor je het weet zit je bij te kletsen over je week. Farry onthoudt wat je de vorige keer vertelde en vraagt hoe het ermee is.</p>
+<p style="margin: 0 0 28px; font-size: 18px; line-height: 1.65; color: #C9D1DB">Farry knipt al sinds hij jong was. Hij begon in de schuur achter het huis van zijn ouders en opende in 2014 zijn eigen zaak. Die vakkennis en die gezelligheid vind je bij het hele team terug.</p>
+<div style="display: flex; gap: 28px; font-size: 15px">
+<span style="display: flex; align-items: center; gap: 10px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FF4D57" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1.1-4.6A8 8 0 1 1 21 12z"/></svg>Tijd voor een praatje</span>
+<span style="display: flex; align-items: center; gap: 10px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FF4D57" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z"/></svg>Ze onthouden wie je bent</span>
+<span style="display: flex; align-items: center; gap: 10px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FF4D57" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Pas klaar als jij tevreden bent</span>
+</div>
+</div>
+</section>
+
+<section id="werk" style="padding: 112px var(--g)">
+<div style="display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 32px"><div><div style="font-size: 14px; letter-spacing: 3px; color: #FF4D57; font-weight: 600">VERS UIT DE STOEL</div><h2 style="margin: 12px 0 0; font-family: 'Space Grotesk'; font-size: 48px; letter-spacing: -1px">Het werk spreekt voor zich</h2></div>
+<div style="display: flex; gap: 10px"><button type="button" onClick="{{workPrev}}" aria-label="Vorige foto&#39;s" style="width: 52px; height: 52px; border-radius: 999px; border: 1px solid #2A333F; background: none; color: #F2F4F7; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><button type="button" onClick="{{workNext}}" aria-label="Volgende foto&#39;s" style="width: 52px; height: 52px; border-radius: 999px; border: 0; background: #E30B18; color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div></div>
+<div class="scroller" ref="{{setWork}}" style="display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none">
+<div style="flex: 0 0 280px; height: 360px; border-radius: 18px; overflow: hidden; scroll-snap-align: start"><img class="ph" src="assets/74e6c1bb21982ee85e75d583d50c706e.jpg" alt="Knipbeurt bij Barber Farry 1" style="width: 100%; height: 100%; object-fit: cover; display: block"></div>
+<div style="flex: 0 0 280px; height: 360px; border-radius: 18px; overflow: hidden; scroll-snap-align: start"><img class="ph" src="assets/bf599412542c168352bcddfa5cd58b64.jpg" alt="Knipbeurt bij Barber Farry 2" style="width: 100%; height: 100%; object-fit: cover; display: block"></div>
+<div style="flex: 0 0 280px; height: 360px; border-radius: 18px; overflow: hidden; scroll-snap-align: start"><img class="ph" src="assets/01a21b11dbf5d1b7cd3b260fde5afb26.jpg" alt="Knipbeurt bij Barber Farry 3" style="width: 100%; height: 100%; object-fit: cover; display: block"></div>
+<div style="flex: 0 0 280px; height: 360px; border-radius: 18px; overflow: hidden; scroll-snap-align: start"><img class="ph" src="assets/914336b106ceb52625cd2a455cbecb15.jpg" alt="Knipbeurt bij Barber Farry 4" style="width: 100%; height: 100%; object-fit: cover; display: block"></div>
+<div style="flex: 0 0 280px; height: 360px; border-radius: 18px; overflow: hidden; scroll-snap-align: start"><img class="ph" src="assets/85eb820ef93f26e298ab4f83663ecaa7.jpg" alt="Knipbeurt bij Barber Farry 5" style="width: 100%; height: 100%; object-fit: cover; display: block"></div>
+<div style="flex: 0 0 280px; height: 360px; border-radius: 18px; overflow: hidden; scroll-snap-align: start"><img class="ph" src="assets/d780e91fd4841ecd4be4faf908622bf0.jpg" alt="Knipbeurt bij Barber Farry 6" style="width: 100%; height: 100%; object-fit: cover; display: block"></div>
+<div style="flex: 0 0 280px; height: 360px; border-radius: 18px; overflow: hidden; scroll-snap-align: start"><img class="ph" src="assets/58d99f8f3c96acbb72e49091e91a1a1a.jpg" alt="Knipbeurt bij Barber Farry 7" style="width: 100%; height: 100%; object-fit: cover; display: block"></div>
+<div style="flex: 0 0 280px; height: 360px; border-radius: 18px; overflow: hidden; scroll-snap-align: start"><img class="ph" src="assets/1e623a9c41ac1e8e26476a29ea060502.jpg" alt="Knipbeurt bij Barber Farry 8" style="width: 100%; height: 100%; object-fit: cover; display: block"></div>
+<div style="flex: 0 0 280px; height: 360px; border-radius: 18px; overflow: hidden; scroll-snap-align: start"><img class="ph" src="assets/41c7fe11108a9fba2f873a9f2eaf4c0c.jpg" alt="Knipbeurt bij Barber Farry 9" style="width: 100%; height: 100%; object-fit: cover; display: block"></div>
+<div style="flex: 0 0 280px; height: 360px; border-radius: 18px; overflow: hidden; scroll-snap-align: start"><img class="ph" src="assets/96d2528d50b3617d590e74e01e63396a.jpg" alt="Knipbeurt bij Barber Farry 10" style="width: 100%; height: 100%; object-fit: cover; display: block"></div>
+<div style="flex: 0 0 280px; height: 360px; border-radius: 18px; overflow: hidden; scroll-snap-align: start"><img class="ph" src="assets/575b6ff9429ce55919eb2b5c67022b93.jpg" alt="Knipbeurt bij Barber Farry 11" style="width: 100%; height: 100%; object-fit: cover; display: block"></div>
+<div style="flex: 0 0 280px; height: 360px; border-radius: 18px; overflow: hidden; scroll-snap-align: start"><img class="ph" src="assets/2c25f0909632b23f216556c2e31878a9.jpg" alt="Knipbeurt bij Barber Farry 12" style="width: 100%; height: 100%; object-fit: cover; display: block"></div>
+<div style="flex: 0 0 280px; height: 360px; border-radius: 18px; overflow: hidden; scroll-snap-align: start"><img class="ph" src="assets/d0c6276bdb46294c0012ac3a068e91c2.jpg" alt="Knipbeurt bij Barber Farry 13" style="width: 100%; height: 100%; object-fit: cover; display: block"></div>
+</div>
+<div style="display: flex; justify-content: center; margin-top: 32px"><a class="btn" href="#werk" onClick="{{demo}}" style="height: 52px; padding: 0 28px; border-radius: 14px; border: 1px solid #2A333F; display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 15px">Bekijk al ons werk <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FF4D57" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+</section>
+
+<div aria-hidden="true" style="position: relative; height: 0"><svg class="hexc" aria-hidden="true" width="521" height="303" viewBox="-2 -2 521 303" style="right: -40px; top: -190px"><defs><filter id="hg0" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><filter id="hs0" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="b"/></feMerge></filter><radialGradient id="sg0"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".45" stop-color="#FFFFFF" stop-opacity=".6"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient><mask id="sm0" maskUnits="userSpaceOnUse" x="-60" y="-60" width="641" height="423"><circle class="spot" cx="-9999" cy="-9999" r="170" fill="url(#sg0)"/></mask></defs><g fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linejoin="round" opacity=".5" filter="url(#hg0)"><polygon points="398.4,23.0 398.4,69.0 358.5,92.0 318.7,69.0 318.7,23.0 358.5,0.0" stroke-opacity="0.23"/><polygon points="438.2,230.0 438.2,276.0 398.4,299.0 358.5,276.0 358.5,230.0 398.4,207.0" stroke-opacity="0.33"/><polygon points="398.4,161.0 398.4,207.0 358.5,230.0 318.7,207.0 318.7,161.0 358.5,138.0" stroke-opacity="0.62"/><polygon points="318.7,23.0 318.7,69.0 278.9,92.0 239.0,69.0 239.0,23.0 278.9,0.0" stroke-opacity="0.33"/><polygon points="278.9,230.0 278.9,276.0 239.0,299.0 199.2,276.0 199.2,230.0 239.0,207.0" stroke-opacity="0.62"/><polygon points="358.5,230.0 358.5,276.0 318.7,299.0 278.9,276.0 278.9,230.0 318.7,207.0" stroke-opacity="0.62"/><polygon points="239.0,161.0 239.0,207.0 199.2,230.0 159.3,207.0 159.3,161.0 199.2,138.0" stroke-opacity="0.62"/><polygon points="318.7,161.0 318.7,207.0 278.9,230.0 239.0,207.0 239.0,161.0 278.9,138.0" stroke-opacity="1.00"/><polygon points="438.2,92.0 438.2,138.0 398.4,161.0 358.5,138.0 358.5,92.0 398.4,69.0" stroke-opacity="0.33"/><polygon points="478.0,161.0 478.0,207.0 438.2,230.0 398.4,207.0 398.4,161.0 438.2,138.0" stroke-opacity="0.23"/></g><g fill="none" stroke="#FFFFFF" stroke-width="1.4" stroke-linejoin="round"><polygon points="398.4,23.0 398.4,69.0 358.5,92.0 318.7,69.0 318.7,23.0 358.5,0.0" stroke-opacity="0.18"/><polygon points="438.2,230.0 438.2,276.0 398.4,299.0 358.5,276.0 358.5,230.0 398.4,207.0" stroke-opacity="0.21"/><polygon points="517.9,92.0 517.9,138.0 478.0,161.0 438.2,138.0 438.2,92.0 478.0,69.0" stroke-opacity="0.11"/><polygon points="398.4,161.0 398.4,207.0 358.5,230.0 318.7,207.0 318.7,161.0 358.5,138.0" stroke-opacity="0.29"/><polygon points="318.7,23.0 318.7,69.0 278.9,92.0 239.0,69.0 239.0,23.0 278.9,0.0" stroke-opacity="0.21"/><polygon points="278.9,230.0 278.9,276.0 239.0,299.0 199.2,276.0 199.2,230.0 239.0,207.0" stroke-opacity="0.29"/><polygon points="79.7,161.0 79.7,207.0 39.8,230.0 -0.0,207.0 0.0,161.0 39.8,138.0" stroke-opacity="0.11"/><polygon points="358.5,230.0 358.5,276.0 318.7,299.0 278.9,276.0 278.9,230.0 318.7,207.0" stroke-opacity="0.29"/><polygon points="478.0,23.0 478.0,69.0 438.2,92.0 398.4,69.0 398.4,23.0 438.2,0.0" stroke-opacity="0.11"/><polygon points="239.0,161.0 239.0,207.0 199.2,230.0 159.3,207.0 159.3,161.0 199.2,138.0" stroke-opacity="0.29"/><polygon points="517.9,230.0 517.9,276.0 478.0,299.0 438.2,276.0 438.2,230.0 478.0,207.0" stroke-opacity="0.11"/><polygon points="318.7,161.0 318.7,207.0 278.9,230.0 239.0,207.0 239.0,161.0 278.9,138.0" stroke-opacity="0.41"/><polygon points="438.2,92.0 438.2,138.0 398.4,161.0 358.5,138.0 358.5,92.0 398.4,69.0" stroke-opacity="0.21"/><polygon points="478.0,161.0 478.0,207.0 438.2,230.0 398.4,207.0 398.4,161.0 438.2,138.0" stroke-opacity="0.18"/></g><g mask="url(#sm0)"><g fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linejoin="round" filter="url(#hs0)"><polygon points="398.4,23.0 398.4,69.0 358.5,92.0 318.7,69.0 318.7,23.0 358.5,0.0"/><polygon points="438.2,230.0 438.2,276.0 398.4,299.0 358.5,276.0 358.5,230.0 398.4,207.0"/><polygon points="517.9,92.0 517.9,138.0 478.0,161.0 438.2,138.0 438.2,92.0 478.0,69.0"/><polygon points="398.4,161.0 398.4,207.0 358.5,230.0 318.7,207.0 318.7,161.0 358.5,138.0"/><polygon points="318.7,23.0 318.7,69.0 278.9,92.0 239.0,69.0 239.0,23.0 278.9,0.0"/><polygon points="278.9,230.0 278.9,276.0 239.0,299.0 199.2,276.0 199.2,230.0 239.0,207.0"/><polygon points="79.7,161.0 79.7,207.0 39.8,230.0 -0.0,207.0 0.0,161.0 39.8,138.0"/><polygon points="358.5,230.0 358.5,276.0 318.7,299.0 278.9,276.0 278.9,230.0 318.7,207.0"/><polygon points="478.0,23.0 478.0,69.0 438.2,92.0 398.4,69.0 398.4,23.0 438.2,0.0"/><polygon points="239.0,161.0 239.0,207.0 199.2,230.0 159.3,207.0 159.3,161.0 199.2,138.0"/><polygon points="517.9,230.0 517.9,276.0 478.0,299.0 438.2,276.0 438.2,230.0 478.0,207.0"/><polygon points="318.7,161.0 318.7,207.0 278.9,230.0 239.0,207.0 239.0,161.0 278.9,138.0"/><polygon points="438.2,92.0 438.2,138.0 398.4,161.0 358.5,138.0 358.5,92.0 398.4,69.0"/><polygon points="478.0,161.0 478.0,207.0 438.2,230.0 398.4,207.0 398.4,161.0 438.2,138.0"/></g></g></svg></div>
+<section id="reviews" style="padding: 0 var(--g) 112px">
+<div style="display: flex; align-items: flex-end; gap: 24px; margin-bottom: 32px"><div><div style="font-size: 14px; letter-spacing: 3px; color: #FF4D57; font-weight: 600">REVIEWS</div><div style="display: flex; align-items: baseline; gap: 16px; margin-top: 10px"><span style="font-family: 'Space Grotesk'; font-weight: 700; font-size: 72px; line-height: 1">4,8</span><span><span style="display: block; color: #FF4D57; font-size: 22px; letter-spacing: 3px">★★★★★</span><span style="font-size: 15px; color: #9AA4B2">1.841 geverifieerde reviews</span></span></div></div></div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px">
+<figure style="margin: 0; background: #141920; border: 1px solid #222A34; border-radius: 18px; padding: 26px; box-shadow: 0 8px 22px rgba(0,0,0,.3)"><blockquote style="margin: 0 0 18px; font-family: 'Space Grotesk'; font-size: 24px; line-height: 1.3">“Al meer dan 10 jaar klant, dat zegt genoeg.”</blockquote><figcaption style="display: flex; align-items: center; gap: 12px; font-size: 14px; color: #9AA4B2"><span style="width: 38px; height: 38px; border-radius: 999px; background: #E30B18; color: #FFFFFF; font-weight: 700; display: flex; align-items: center; justify-content: center">S</span><span><span style="display: block; color: #F2F4F7; font-weight: 600">Samara</span>bij Danielle</span><span style="margin-left: auto; color: #FF4D57; letter-spacing: 1px">★★★★★</span></figcaption></figure>
+<figure style="margin: 0; background: #141920; border: 1px solid #222A34; border-radius: 18px; padding: 26px; box-shadow: 0 8px 22px rgba(0,0,0,.3)"><blockquote style="margin: 0 0 18px; font-size: 17px; line-height: 1.55">“Topservice bij Barber Farry! Er wordt echt de tijd voor je genomen en het resultaat is weer helemaal strak. Aanrader!”</blockquote><figcaption style="display: flex; align-items: center; gap: 12px; font-size: 14px; color: #9AA4B2"><span style="width: 38px; height: 38px; border-radius: 999px; background: #222A34; color: #FFFFFF; font-weight: 700; display: flex; align-items: center; justify-content: center">M</span><span><span style="display: block; color: #F2F4F7; font-weight: 600">Michel</span>bij Danielle</span><span style="margin-left: auto; color: #FF4D57; letter-spacing: 1px">★★★★★</span></figcaption></figure>
+<figure style="margin: 0; background: #141920; border: 1px solid #222A34; border-radius: 18px; padding: 26px; box-shadow: 0 8px 22px rgba(0,0,0,.3)"><blockquote style="margin: 0 0 18px; font-size: 17px; line-height: 1.55">“Fijne salon. Ruim van opzet. Farry ook gezellige kapper. Op afspraak werkt altijd perfect.”</blockquote><figcaption style="display: flex; align-items: center; gap: 12px; font-size: 14px; color: #9AA4B2"><span style="width: 38px; height: 38px; border-radius: 999px; background: #222A34; color: #FFFFFF; font-weight: 700; display: flex; align-items: center; justify-content: center">N</span><span><span style="display: block; color: #F2F4F7; font-weight: 600">Niels</span>bij Farry</span><span style="margin-left: auto; color: #FF4D57; letter-spacing: 1px">★★★★★</span></figcaption></figure>
+<sc-if value="{{moreRev}}" hint-placeholder-val="{{ false }}">
+<sc-for list="{{extraRevs}}" as="r" hint-placeholder-count="4"><figure class="rv" style="margin: 0; background: #141920; border: 1px solid #222A34; border-radius: 18px; padding: 26px; box-shadow: 0 8px 22px rgba(0,0,0,.3)"><blockquote style="margin: 0 0 18px; font-size: 17px; line-height: 1.55">“{{r.text}}”</blockquote><figcaption style="display: flex; align-items: center; gap: 12px; font-size: 14px; color: #9AA4B2"><span style="width: 38px; height: 38px; border-radius: 999px; background: #222A34; color: #F2F4F7; font-weight: 700; display: flex; align-items: center; justify-content: center">{{r.ini}}</span><span><span style="display: block; color: #F2F4F7; font-weight: 600">{{r.name}}</span>bij {{r.by}}</span><span style="margin-left: auto; color: #FF4D57; letter-spacing: 1px">★★★★★</span></figcaption></figure></sc-for>
+</sc-if>
+</div>
+<div style="display: flex; justify-content: center; gap: 16px; margin-top: 32px">
+<sc-if value="{{showMoreBtn}}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{showMoreRev}}" style="height: 52px; padding: 0 28px; border-radius: 14px; border: 1px solid #2A333F; background: none; color: #F2F4F7; font-weight: 600; font-size: 15px; display: flex; align-items: center; gap: 8px">Bekijk meer reviews <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></sc-if>
+<a class="btn" href="https://www.treatwell.nl/salon/barber-farry/" target="_blank" rel="noopener" style="height: 52px; padding: 0 12px; display: flex; align-items: center; gap: 8px; color: #FF4D57; font-weight: 600; font-size: 15px">Bekijk alle 1.841 reviews <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
+</div>
+</section>
+
+<section id="team" style="display: grid; grid-template-columns: 1fr 1.1fr; align-items: center; min-height: 640px">
+<div style="padding: 0 24px 0 var(--g); margin-right: -80px; position: relative; z-index: 1">
+<div style="font-size: 14px; letter-spacing: 3px; color: #FF4D57; font-weight: 600">HET TEAM</div>
+<h2 style="margin: 12px 0 20px; font-family: 'Space Grotesk'; font-size: 56px; line-height: 1.02; letter-spacing: -1.5px">Meet the barbers</h2>
+<p style="margin: 0 0 14px; font-size: 18px; line-height: 1.65; color: #C9D1DB; max-width: 520px">Farry heeft een team om zich heen verzameld waar je blind op kunt vertrouwen. Gedreven barbers, mannen én vrouwen, die het vak in hun vingers hebben en voor elk type haar de juiste stijl vinden. Bij veel van hen zitten klanten al jaren vast in de stoel.</p>
+<p style="margin: 0 0 36px; font-size: 18px; line-height: 1.65; color: #C9D1DB; max-width: 520px">Iedereen heeft z&#39;n eigen specialiteit, van skin fades en strakke contouren tot een verzorgde baard. Wie je ook kiest: je loopt fris de deur uit.</p>
+<div style="display: grid; grid-template-columns: repeat(4, 110px); gap: 28px 20px">
+<div style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px"><img src="assets/14996b4a899a6504173bb0f8306dd5a5.jpg" alt="" style="width: 88px; height: 88px; border-radius: 999px; object-fit: cover; display: block"><span style="font-weight: 600; font-size: 17px">Farry</span><span style="font-size: 13px; color: #9AA4B2; margin-top: -4px"><span style="color: #FF4D57">★</span> 4,9 · 712</span></div>
+<div style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px"><img src="assets/74bbba7e2ad7543b00a1cb3c81c2d16e.jpg" alt="" style="width: 88px; height: 88px; border-radius: 999px; object-fit: cover; display: block"><span style="font-weight: 600; font-size: 17px">Danielle</span><span style="font-size: 13px; color: #9AA4B2; margin-top: -4px"><span style="color: #FF4D57">★</span> 4,9 · 392</span></div>
+<div style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px"><img src="assets/aa078b318372b31fb06acda570a8c31f.jpg" alt="" style="width: 88px; height: 88px; border-radius: 999px; object-fit: cover; display: block"><span style="font-weight: 600; font-size: 17px">Isa</span><span style="font-size: 13px; color: #9AA4B2; margin-top: -4px"><span style="color: #FF4D57">★</span> 4,7 · 16</span></div>
+<div style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px"><img src="assets/54884a24461021fe1b750238d1cf54c9.jpg" alt="" style="width: 88px; height: 88px; border-radius: 999px; object-fit: cover; display: block"><span style="font-weight: 600; font-size: 17px">Nikhil</span><span style="font-size: 13px; color: #9AA4B2; margin-top: -4px"><span style="color: #FF4D57">★</span> 4,9 · 16</span></div>
+<div style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px"><img src="assets/665c73ae18259b01b33e3e1cf618fe76.jpg" alt="" style="width: 88px; height: 88px; border-radius: 999px; object-fit: cover; display: block"><span style="font-weight: 600; font-size: 17px">Sara</span><span style="font-size: 13px; color: #9AA4B2; margin-top: -4px"><span style="color: #FF4D57">★</span> 4,8 · 24</span></div>
+<div style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px"><img src="assets/decdbe3bf16e3770df1147c415caa238.jpg" alt="" style="width: 88px; height: 88px; border-radius: 999px; object-fit: cover; display: block"><span style="font-weight: 600; font-size: 17px">Yassin</span><span style="font-size: 13px; color: #9AA4B2; margin-top: -4px"><span style="color: #FF4D57">★</span> 4,8 · 31</span></div>
+<div style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px"><img src="assets/fe8b3a2078f1699b1aefc0f807bb2951.jpg" alt="" style="width: 88px; height: 88px; border-radius: 999px; object-fit: cover; display: block"><span style="font-weight: 600; font-size: 17px">Rayan</span><span style="font-size: 13px; color: #9AA4B2; margin-top: -4px"><span style="color: #FF4D57">★</span> 4,9 · 27</span></div>
+</div>
+</div>
+<div style="position: relative; height: 680px; overflow: hidden; background: #0B0D10">
+<img src="assets/c0d1335b46b7880bf39907e9da9f3ffe.jpg" alt="Het team van Barber Farry" style="width: 100%; height: 100%; object-fit: cover; object-position: center 30%; display: block; filter: brightness(.8) contrast(1.05)">
+<div aria-hidden="true" style="position: absolute; top: 0; bottom: 0; left: 0; width: 8px; background: #0B0D10; z-index: 1"></div>
+<div style="position: absolute; inset: -2px; background: linear-gradient(270deg, rgba(11,13,16,0) 45%, #0B0D10 94%), linear-gradient(180deg, #0B0D10 0%, rgba(11,13,16,0) 18%, rgba(11,13,16,0) 80%, #0B0D10 100%)"></div>
+</div>
+</section>
+
+<section id="faq" style="padding: 112px var(--g); display: grid; grid-template-columns: 420px 1fr; gap: 96px; position: relative; isolation: isolate">
+<div><div style="font-size: 14px; letter-spacing: 3px; color: #FF4D57; font-weight: 600">VEELGESTELDE VRAGEN</div><h2 style="margin: 12px 0 16px; font-family: 'Space Grotesk'; font-size: 48px; letter-spacing: -1px">Goed om te weten</h2><p style="margin: 0; font-size: 17px; line-height: 1.6; color: #9AA4B2">Staat je vraag er niet tussen? Bel of app ons op <a href="tel:+31642268820" style="color: #F2F4F7; font-weight: 600">06 42 26 88 20</a>.</p></div>
+<div style="border-top: 1px solid #1E242C">
+<sc-for list="{{faqs}}" as="f" hint-placeholder-count="7">
+<div style="border-bottom: 1px solid #1E242C">
+<button type="button" onClick="{{f.toggle}}" aria-expanded="{{f.open}}" style="width: 100%; min-height: 68px; padding: 18px 0; background: none; border: 0; color: #F2F4F7; display: flex; align-items: center; justify-content: space-between; gap: 24px; text-align: left; font-weight: 600; font-size: 18px">{{f.q}}<span style="{{f.chev}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></button>
+<sc-if value="{{f.open}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; padding: 0 56px 22px 0; font-size: 16px; line-height: 1.65; color: #C9D1DB">{{f.a}}</p></sc-if>
+</div>
+</sc-for>
+</div>
+</section>
+
+<div aria-hidden="true" style="position: relative; height: 0"><svg class="hexc" aria-hidden="true" width="378" height="316" viewBox="-2 -2 378 316" style="left: -40px; top: -360px"><defs><filter id="hg1" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><filter id="hs1" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="b"/></feMerge></filter><radialGradient id="sg1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".45" stop-color="#FFFFFF" stop-opacity=".6"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient><mask id="sm1" maskUnits="userSpaceOnUse" x="-60" y="-60" width="498" height="436"><circle class="spot" cx="-9999" cy="-9999" r="170" fill="url(#sg1)"/></mask></defs><g fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linejoin="round" opacity=".5" filter="url(#hg1)"><polygon points="124.7,96.0 124.7,144.0 83.1,168.0 41.6,144.0 41.6,96.0 83.1,72.0" stroke-opacity="0.62"/><polygon points="166.3,168.0 166.3,216.0 124.7,240.0 83.1,216.0 83.1,168.0 124.7,144.0" stroke-opacity="0.23"/><polygon points="83.1,24.0 83.1,72.0 41.6,96.0 0.0,72.0 0.0,24.0 41.6,0.0" stroke-opacity="1.00"/><polygon points="207.8,96.0 207.8,144.0 166.3,168.0 124.7,144.0 124.7,96.0 166.3,72.0" stroke-opacity="0.33"/><polygon points="83.1,168.0 83.1,216.0 41.6,240.0 0.0,216.0 0.0,168.0 41.6,144.0" stroke-opacity="0.33"/></g><g fill="none" stroke="#FFFFFF" stroke-width="1.4" stroke-linejoin="round"><polygon points="124.7,96.0 124.7,144.0 83.1,168.0 41.6,144.0 41.6,96.0 83.1,72.0" stroke-opacity="0.29"/><polygon points="166.3,168.0 166.3,216.0 124.7,240.0 83.1,216.0 83.1,168.0 124.7,144.0" stroke-opacity="0.18"/><polygon points="83.1,24.0 83.1,72.0 41.6,96.0 0.0,72.0 0.0,24.0 41.6,0.0" stroke-opacity="0.41"/><polygon points="207.8,96.0 207.8,144.0 166.3,168.0 124.7,144.0 124.7,96.0 166.3,72.0" stroke-opacity="0.21"/><polygon points="124.7,240.0 124.7,288.0 83.1,312.0 41.6,288.0 41.6,240.0 83.1,216.0" stroke-opacity="0.11"/><polygon points="83.1,168.0 83.1,216.0 41.6,240.0 0.0,216.0 0.0,168.0 41.6,144.0" stroke-opacity="0.21"/><polygon points="207.8,240.0 207.8,288.0 166.3,312.0 124.7,288.0 124.7,240.0 166.3,216.0" stroke-opacity="0.11"/></g><g mask="url(#sm1)"><g fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linejoin="round" filter="url(#hs1)"><polygon points="124.7,96.0 124.7,144.0 83.1,168.0 41.6,144.0 41.6,96.0 83.1,72.0"/><polygon points="166.3,168.0 166.3,216.0 124.7,240.0 83.1,216.0 83.1,168.0 124.7,144.0"/><polygon points="83.1,24.0 83.1,72.0 41.6,96.0 0.0,72.0 0.0,24.0 41.6,0.0"/><polygon points="207.8,96.0 207.8,144.0 166.3,168.0 124.7,144.0 124.7,96.0 166.3,72.0"/><polygon points="124.7,240.0 124.7,288.0 83.1,312.0 41.6,288.0 41.6,240.0 83.1,216.0"/><polygon points="83.1,168.0 83.1,216.0 41.6,240.0 0.0,216.0 0.0,168.0 41.6,144.0"/><polygon points="207.8,240.0 207.8,288.0 166.3,312.0 124.7,288.0 124.7,240.0 166.3,216.0"/></g></g></svg></div>
+<section id="contact" style="padding: 0 var(--g) 96px; display: grid; grid-template-columns: 1.3fr 1fr; gap: 64px; align-items: center">
+<div style="position: relative; border-radius: 24px; overflow: hidden; height: 460px"><img src="assets/b38bb371989a645c4aec3d27b2251677.jpg" alt="De zaak van Barber Farry aan de Bredalaan" style="width: 100%; height: 100%; object-fit: cover; object-position: center 35%; display: block"><div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11,13,16,0) 60%, rgba(11,13,16,.6) 100%)"></div></div>
+<div>
+<h2 style="margin: 0 0 6px; font-family: 'Space Grotesk'; font-size: 44px">Bredalaan 115</h2>
+<div style="font-size: 17px; color: #C9D1DB">5652 JC Eindhoven</div>
+<div style="display: flex; gap: 12px; margin-top: 24px">
+<a class="btn" href="https://maps.google.com/?q=Bredalaan+115+Eindhoven" style="height: 50px; padding: 0 22px; border-radius: 12px; border: 1px solid #2A333F; display: flex; align-items: center; gap: 8px; font-weight: 600"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FF4D57" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Route</a>
+<a class="btn" href="tel:+31642268820" style="height: 50px; padding: 0 22px; border-radius: 12px; border: 1px solid #2A333F; display: flex; align-items: center; gap: 8px; font-weight: 600"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FF4D57" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>06 42 26 88 20</a>
+</div>
+<div style="margin-top: 32px; font-size: 15px; line-height: 2; color: #9AA4B2; max-width: 360px">
+<div style="display: flex; justify-content: space-between"><span>Maandag</span><span>Gesloten</span></div>
+<div style="display: flex; justify-content: space-between"><span>Dinsdag</span><span style="color: #F2F4F7">09:00 – 18:00</span></div>
+<div style="display: flex; justify-content: space-between"><span>Woensdag</span><span style="color: #F2F4F7">09:00 – 17:00</span></div>
+<div style="display: flex; justify-content: space-between"><span>Donderdag &amp; vrijdag</span><span style="color: #F2F4F7">09:00 – 20:00</span></div>
+<div style="display: flex; justify-content: space-between"><span>Zaterdag</span><span style="color: #F2F4F7">10:00 – 18:00</span></div>
+<div style="display: flex; justify-content: space-between"><span>Zondag</span><span>Gesloten</span></div>
+</div>
+</div>
+</section>
+<footer style="border-top: 1px solid #1E242C; background: #080A0D">
+<div style="padding: 64px var(--g) 48px; display: grid; grid-template-columns: 1.4fr 1fr 1.2fr 1.2fr; gap: 48px">
+<div style="display: flex; flex-direction: column; gap: 18px">
+<span style="display: flex; align-items: center; gap: 12px"><img src="assets/18d0c55c50c35dfd10ad0ba3a322d2f7.png" alt="" style="height: 48px; width: auto; display: block"><span style="font-family: 'Space Grotesk'; font-weight: 700; letter-spacing: 4px; font-size: 17px">BARBER FARRY</span></span>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #9AA4B2; max-width: 300px">Barbershop aan de Bredalaan in Eindhoven. Strak geknipt, elke keer. Sinds 2014.</p>
+<div style="display: flex; align-items: center; gap: 8px; font-size: 14px"><span style="color: #FF4D57; letter-spacing: 2px">★★★★★</span><span style="color: #C9D1DB">4,8 · 1.841 reviews</span></div>
+<div style="display: flex; gap: 10px">
+<a class="btn" href="https://www.instagram.com/barberfarry/" aria-label="Instagram" style="width: 44px; height: 44px; border-radius: 12px; border: 1px solid #222A34; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg></a>
+<a class="btn" href="https://www.facebook.com/p/Barber-Farry-100064697121927/" aria-label="Facebook" style="width: 44px; height: 44px; border-radius: 12px; border: 1px solid #222A34; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h-2a4 4 0 0 0-4 4v3H7v4h2v7h4v-7h3l1-4h-4V7a1 1 0 0 1 1-1h2z"/></svg></a>
+</div>
+</div>
+<nav style="display: flex; flex-direction: column; gap: 4px; font-size: 15px"><div style="font-size: 13px; letter-spacing: 2px; color: #FF4D57; font-weight: 600; margin-bottom: 10px">MENU</div><a href="#boeken" onClick="{{demo}}" style="color: #C9D1DB; min-height: 32px; display: flex; align-items: center">Behandelingen</a><a href="#farry" onClick="{{demo}}" style="color: #C9D1DB; min-height: 32px; display: flex; align-items: center">Over ons</a><a href="#werk" onClick="{{demo}}" style="color: #C9D1DB; min-height: 32px; display: flex; align-items: center">Ons werk</a><a href="#reviews" onClick="{{demo}}" style="color: #C9D1DB; min-height: 32px; display: flex; align-items: center">Reviews</a><a href="#team" onClick="{{demo}}" style="color: #C9D1DB; min-height: 32px; display: flex; align-items: center">Team</a><a href="#academy" onClick="{{demo}}" style="color: #C9D1DB; min-height: 32px; display: flex; align-items: center">Academy</a></nav>
+<div style="font-size: 15px; line-height: 2; color: #9AA4B2"><div style="font-size: 13px; letter-spacing: 2px; color: #FF4D57; font-weight: 600; margin-bottom: 10px; line-height: 1.4">OPENINGSTIJDEN</div>
+<div style="display: flex; justify-content: space-between"><span>Maandag</span><span>Gesloten</span></div>
+<div style="display: flex; justify-content: space-between"><span>Dinsdag</span><span style="color: #F2F4F7">09:00 – 18:00</span></div>
+<div style="display: flex; justify-content: space-between"><span>Woensdag</span><span style="color: #F2F4F7">09:00 – 17:00</span></div>
+<div style="display: flex; justify-content: space-between"><span>Do &amp; vr</span><span style="color: #F2F4F7">09:00 – 20:00</span></div>
+<div style="display: flex; justify-content: space-between"><span>Zaterdag</span><span style="color: #F2F4F7">10:00 – 18:00</span></div>
+<div style="display: flex; justify-content: space-between"><span>Zondag</span><span>Gesloten</span></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 14px; font-size: 15px"><div style="font-size: 13px; letter-spacing: 2px; color: #FF4D57; font-weight: 600; margin-bottom: -2px">CONTACT</div>
+<a href="https://maps.google.com/?q=Bredalaan+115+Eindhoven" style="display: flex; gap: 10px; color: #C9D1DB; line-height: 1.5"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FF4D57" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; margin-top: 2px"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Bredalaan 115<br>5652 JC Eindhoven</span></a>
+<a href="tel:+31642268820" style="display: flex; gap: 10px; align-items: center; color: #C9D1DB"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FF4D57" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>06 42 26 88 20</a>
+<a href="mailto:info@barberfarry.nl" style="display: flex; gap: 10px; align-items: center; color: #C9D1DB"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FF4D57" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>info@barberfarry.nl</a>
+<a class="btn" href="#boeken" onClick="{{openBook}}" style="margin-top: 6px; align-self: flex-start; background: #E30B18; color: #FFFFFF; font-weight: 600; height: 48px; padding: 0 20px; border-radius: 12px; display: flex; align-items: center; gap: 8px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Boek je afspraak</a>
+</div>
+</div>
+<div style="padding: 20px var(--g); border-top: 1px solid #1E242C; display: flex; justify-content: space-between; font-size: 13px; color: #6B7480"><span>© 2026 Barber Farry · Eindhoven</span><span><a href="#privacy" onClick="{{demo}}">Privacy</a> · <a href="#voorwaarden" onClick="{{demo}}">Algemene voorwaarden</a></span></div>
+</footer>
+<sc-if value="{{showSticky}}" hint-placeholder-val="{{ false }}">
+<a class="btn" href="#boeken" onClick="{{openBook}}" style="position: fixed; right: 32px; bottom: 32px; z-index: 5; background: #E30B18; color: #FFFFFF; font-weight: 600; font-size: 16px; height: 56px; padding: 0 24px; border-radius: 999px; display: flex; align-items: center; gap: 10px; box-shadow: 0 10px 30px rgba(227,11,24,.4); animation: up .3s ease both"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Boek je afspraak</a>
+</sc-if>
+</div>
+</template>
+<script>
+var CSS = { m: "\nbody{margin:0}\nhtml,body{scroll-behavior:auto!important}\na{color:inherit;text-decoration:none}\nbutton{font:inherit;cursor:pointer}\n.lift{transition:transform .2s ease,box-shadow .2s ease}\n.lift:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(0,0,0,.18)}\n.btn{transition:transform .2s,filter .2s}.btn:hover{transform:translateY(-2px);filter:brightness(1.1)}\n.kies:hover{background:#E30B18;color:#FFFFFF}\ninput:focus{outline:2px solid #E30B18;outline-offset:1px}\n.scroller::-webkit-scrollbar{display:none}\n.hb span{display:block;width:24px;height:2px;border-radius:2px;background:#FFFFFF;transition:transform .3s ease,opacity .2s ease}\n.hb.open .b1{transform:translateY(7px) rotate(45deg)}.hb.open .b2{opacity:0}.hb.open .b3{transform:translateY(-7px) rotate(-45deg)}\n@media (prefers-reduced-motion: reduce){.hb span{transition:none}}\n@keyframes up{from{opacity:0;transform:translateY(16px)}}\n.rv{animation:up .6s ease both}\n@media (prefers-reduced-motion: reduce){.rv{animation:none}.lift,.btn{transition:none}}\n\n.sp-bar{position:relative;z-index:4;height:80px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:10px;padding:0 16px;background:radial-gradient(600px 120px at 100% 0%,rgba(11,101,116,.55),transparent 70%),radial-gradient(500px 120px at 0% 100%,rgba(176,86,111,.35),transparent 70%),#02070B;color:#E3EAEE;font:500 13px/1.3 'Plus Jakarta Sans',system-ui,sans-serif;border-bottom:1px solid rgba(107,191,201,.22);white-space:nowrap}\n.sp-bar img{height:20px;width:auto;display:block}\n.sp-x{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:32px;height:32px;display:flex;align-items:center;justify-content:center;border:0;border-radius:8px;background:none;color:#9FB0BA;transition:background .2s,color .2s}.sp-x:hover{background:rgba(255,255,255,.1);color:#fff}\n.sp-bar b{color:#8FD3DC;font-weight:700}\n.sp-bar{flex-direction:column;gap:6px;padding:0 44px;white-space:normal;text-align:center;font-size:13.5px;line-height:1.35}\n.sp-bar img{height:20px}\n.demo-ov{position:fixed;inset:0;z-index:300;background:rgba(2,7,11,.72);display:flex;align-items:center;justify-content:center;padding:20px;box-sizing:border-box}\n.demo-card{width:100%;max-width:380px;box-sizing:border-box;padding:28px 24px 24px;border-radius:20px;text-align:center;background:radial-gradient(400px 160px at 100% 0%,rgba(11,101,116,.5),transparent 70%),radial-gradient(300px 140px at 0% 100%,rgba(176,86,111,.3),transparent 70%),#02070B;border:1px solid rgba(107,191,201,.3);box-shadow:0 24px 60px rgba(0,0,0,.6);font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:#E3EAEE}\n.demo-card img{height:22px;width:auto;margin:0 auto 18px;display:block}\n.demo-card h3{margin:0 0 10px;font-size:22px;font-weight:700;color:#fff}\n.demo-card p{margin:0 0 22px;font-size:15px;line-height:1.55;color:#C7D3DA}\n.demo-card button{width:100%;height:50px;border:0;border-radius:12px;background:#2A9AAB;color:#fff;font:700 15px 'Plus Jakarta Sans',system-ui,sans-serif;transition:filter .2s,transform .2s}\n.demo-card button:hover{filter:brightness(1.1);transform:translateY(-1px)}\n.demo-toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,16px);z-index:200;display:flex;align-items:center;gap:10px;max-width:calc(100% - 32px);box-sizing:border-box;padding:12px 18px;border-radius:14px;background:#02070B;border:1px solid rgba(107,191,201,.3);color:#E3EAEE;font:500 14px/1.35 'Plus Jakarta Sans',system-ui,sans-serif;box-shadow:0 14px 34px rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}\n.demo-toast.on{opacity:1;transform:translate(-50%,0)}\n.demo-toast svg{flex:none;color:#8FD3DC}\n.hexc{position:absolute;pointer-events:none;overflow:visible}\n.hexc.lit{opacity:1}\n.hexc.near{opacity:1}\n@media (prefers-reduced-motion: reduce){.hexc{transition:none}}\n", d: "\nbody{margin:0}\nhtml,body{scroll-behavior:auto!important}\n:root{--g:max(80px,calc((100vw - 1240px) / 2))}\na{color:inherit;text-decoration:none}\nbutton{font:inherit;cursor:pointer}\n.lift{transition:transform .25s ease,box-shadow .25s ease}\n.lift:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(0,0,0,.45)}\n.btn{transition:transform .2s,filter .2s}.btn:hover{transform:translateY(-2px);filter:brightness(1.1)}\n.kies:hover{background:#E30B18;color:#FFFFFF}\n.nav a:hover{color:#FF4D57}\n.ph{transition:transform .4s ease}.ph:hover{transform:scale(1.03)}\ninput:focus{outline:2px solid #E30B18;outline-offset:1px}\n.scroller::-webkit-scrollbar{display:none}\n@keyframes up{from{opacity:0;transform:translateY(16px)}}\n.rv{animation:up .6s ease both}\n@media (prefers-reduced-motion: reduce){.rv{animation:none}.lift,.btn,.ph{transition:none}}\n\n.sp-bar{position:relative;z-index:4;height:52px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:10px;padding:0 16px;background:radial-gradient(600px 120px at 100% 0%,rgba(11,101,116,.55),transparent 70%),radial-gradient(500px 120px at 0% 100%,rgba(176,86,111,.35),transparent 70%),#02070B;color:#E3EAEE;font:500 13px/1.3 'Plus Jakarta Sans',system-ui,sans-serif;border-bottom:1px solid rgba(107,191,201,.22);white-space:nowrap}\n.sp-bar img{height:20px;width:auto;display:block}\n.sp-x{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:32px;height:32px;display:flex;align-items:center;justify-content:center;border:0;border-radius:8px;background:none;color:#9FB0BA;transition:background .2s,color .2s}.sp-x:hover{background:rgba(255,255,255,.1);color:#fff}\n.sp-bar b{color:#8FD3DC;font-weight:700}\n.sp-bar{gap:14px;font-size:15px}\n.sp-bar img{height:24px}\n.demo-ov{position:fixed;inset:0;z-index:300;background:rgba(2,7,11,.72);display:flex;align-items:center;justify-content:center;padding:20px;box-sizing:border-box}\n.demo-card{width:100%;max-width:380px;box-sizing:border-box;padding:28px 24px 24px;border-radius:20px;text-align:center;background:radial-gradient(400px 160px at 100% 0%,rgba(11,101,116,.5),transparent 70%),radial-gradient(300px 140px at 0% 100%,rgba(176,86,111,.3),transparent 70%),#02070B;border:1px solid rgba(107,191,201,.3);box-shadow:0 24px 60px rgba(0,0,0,.6);font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:#E3EAEE}\n.demo-card img{height:22px;width:auto;margin:0 auto 18px;display:block}\n.demo-card h3{margin:0 0 10px;font-size:22px;font-weight:700;color:#fff}\n.demo-card p{margin:0 0 22px;font-size:15px;line-height:1.55;color:#C7D3DA}\n.demo-card button{width:100%;height:50px;border:0;border-radius:12px;background:#2A9AAB;color:#fff;font:700 15px 'Plus Jakarta Sans',system-ui,sans-serif;transition:filter .2s,transform .2s}\n.demo-card button:hover{filter:brightness(1.1);transform:translateY(-1px)}\n.demo-toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,16px);z-index:200;display:flex;align-items:center;gap:10px;max-width:calc(100% - 32px);box-sizing:border-box;padding:12px 18px;border-radius:14px;background:#02070B;border:1px solid rgba(107,191,201,.3);color:#E3EAEE;font:500 14px/1.35 'Plus Jakarta Sans',system-ui,sans-serif;box-shadow:0 14px 34px rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}\n.demo-toast.on{opacity:1;transform:translate(-50%,0)}\n.demo-toast svg{flex:none;color:#8FD3DC}\n.hexc{position:absolute;pointer-events:none;overflow:visible;opacity:.3;transition:opacity 1.2s ease,filter .6s ease}\n.hexc.lit{opacity:1}\n.hexc.near{opacity:1}\n@media (prefers-reduced-motion: reduce){.hexc{transition:none}}\n" };
+var CLS = {
+  m: (function () {
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { step: 1, sv: null, bb: null, day: null, time: null, name: '', phone: '', email: '', menu: false, pay: 'salon', heroVis: true, mo: 0, moreRev: false, bookPage: false, faq: 0, demoMsg: false, barOff: false };
+  }
+  componentDidMount() {
+    this.hscroll = () => { const vh = Math.max(1, (window.innerHeight || 1) - 96); document.querySelectorAll('svg.hexc').forEach((el) => { const g = el.querySelector('.glw'); if (!g) return; const b = el.getBoundingClientRect(); const d = Math.abs(b.top + b.height / 2 - vh / 2) / (vh / 2); const t = d <= 0.5 ? 1 : Math.max(0, 1 - (d - 0.5) / 0.35); g.style.opacity = String(0.5 * t); }); };
+    window.addEventListener('scroll', this.hscroll, { passive: true }); this.hscroll();
+    if (typeof IntersectionObserver === 'undefined') { this.setState({ heroVis: false }); return; }
+    this.io = new IntersectionObserver((es) => { const v = es[0].isIntersecting; if (v !== this.state.heroVis) this.setState({ heroVis: v }); }, { threshold: 0.15 });
+    if (this.hero) this.io.observe(this.hero);
+  }
+  componentDidUpdate(pp, ps) {
+    if (ps.step !== this.state.step) {
+      const smooth = !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+      if (this.state.bookPage && this.wrapEl) this.wrapEl.scrollTo({ top: 0, behavior: smooth ? 'smooth' : 'auto' });
+      else if (this.bookEl && this.bookEl.getBoundingClientRect().top < 0) this.bookEl.scrollIntoView({ block: 'start', behavior: smooth ? 'smooth' : 'auto' });
+    }
+    if (ps.menu !== this.state.menu || ps.bookPage !== this.state.bookPage) {
+      const v = (this.state.menu || this.state.bookPage) ? 'hidden' : '';
+      document.documentElement.style.overflow = v; document.body.style.overflow = v;
+    }
+  }
+  componentWillUnmount() { if (this.hscroll) window.removeEventListener('scroll', this.hscroll); if (this.io) this.io.disconnect(); document.documentElement.style.overflow = ''; document.body.style.overflow = ''; }
+  demo = (e) => {
+    if (e && e.preventDefault) e.preventDefault();
+    this.setState({ demoMsg: true, menu: false });
+  };
+  renderVals() {
+    const S = this.state, set = (o) => this.setState(o);
+    const SV = [
+      { id: 'knip', name: 'Knippen', dur: 30, price: 25 },
+      { id: 'combi', name: 'Knippen + baard trimmen', dur: 40, price: 35, old: 40 },
+      { id: 'contour', name: 'Contouren', dur: 10, price: 15 },
+      { id: 'trim', name: 'Baard trimmen', dur: 10, price: 15 },
+      { id: 'shave', name: 'Baard scheren', dur: 15, price: 18 }
+    ];
+    const BB = [
+      { id: 'any', name: 'Geen voorkeur', sub: 'Eerste vrije barber', img: '', ini: '★' },
+      { id: 'farry', name: 'Farry', sub: '★ 4,9 · 712 reviews', img: 'assets/14996b4a899a6504173bb0f8306dd5a5.jpg' },
+      { id: 'danielle', name: 'Danielle', sub: '★ 4,9 · 392 reviews', img: 'assets/74bbba7e2ad7543b00a1cb3c81c2d16e.jpg' },
+      { id: 'isa', name: 'Isa', sub: '★ 4,7 · 16 reviews', img: 'assets/aa078b318372b31fb06acda570a8c31f.jpg' },
+      { id: 'nikhil', name: 'Nikhil', sub: '★ 4,9 · 16 reviews', img: 'assets/54884a24461021fe1b750238d1cf54c9.jpg' },
+      { id: 'sara', name: 'Sara', sub: '★ 4,8 · 24 reviews', img: 'assets/665c73ae18259b01b33e3e1cf618fe76.jpg' },
+      { id: 'yassin', name: 'Yassin', sub: '★ 4,8 · 31 reviews', img: 'assets/decdbe3bf16e3770df1147c415caa238.jpg' },
+      { id: 'rayan', name: 'Rayan', sub: '★ 4,9 · 27 reviews', img: 'assets/fe8b3a2078f1699b1aefc0f807bb2951.jpg' }
+    ];
+    const HRS = { 2: [9, 18], 3: [9, 17], 4: [9, 20], 5: [9, 20], 6: [10, 18] };
+    const WD = ['zo', 'ma', 'di', 'wo', 'do', 'vr', 'za'];
+    const WDL = ['zondag', 'maandag', 'dinsdag', 'woensdag', 'donderdag', 'vrijdag', 'zaterdag'];
+    const MON = ['januari', 'februari', 'maart', 'april', 'mei', 'juni', 'juli', 'augustus', 'september', 'oktober', 'november', 'december'];
+    const sv = SV.find((x) => x.id === S.sv);
+    const bb = BB.find((x) => x.id === S.bb);
+    const dates = [];
+    const d0 = new Date(); d0.setHours(0, 0, 0, 0);
+    const mStart = new Date(d0.getFullYear(), d0.getMonth() + S.mo, 1);
+    const mEnd = new Date(d0.getFullYear(), d0.getMonth() + S.mo + 1, 0);
+    for (let d = new Date(mStart); d <= mEnd; d.setDate(d.getDate() + 1)) {
+      if (d > d0 && HRS[d.getDay()]) dates.push(new Date(d));
+    }
+    const navBtn = (off) => 'width: 44px; height: 44px; border-radius: 999px; border: 1.5px solid ' + (off ? '#ECEEF1' : '#D9DCE1') + '; background: #FFFFFF; color: ' + (off ? '#C3C7CF' : '#16181D') + '; display: flex; align-items: center; justify-content: center';
+    const seed = BB.findIndex((x) => x.id === S.bb) + 1;
+    const hsh = (str) => { let h = 2166136261; for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; };
+    const avail = dates.map((d, i) => {
+      const ahead = Math.round((d - d0) / 86400000);
+      const h = hsh(d.toDateString() + seed);
+      const full = i === 0 || (ahead <= 10 ? h % 3 === 0 : h % 8 === 0);
+      const n = full ? 0 : Math.min(6, 2 + Math.floor(ahead / 5) + (h % 2));
+      return { full, n, h };
+    });
+    const firstFree = Math.max(0, avail.findIndex((a) => !a.full));
+    const dayIdx = S.day === null ? firstFree : S.day;
+    const day = dates[dayIdx];
+    const times = [];
+    if (day && sv && avail[dayIdx] && !avail[dayIdx].full) {
+      const [o, c] = HRS[day.getDay()];
+      const all = [];
+      for (let m = o * 60; m + sv.dur <= c * 60; m += 30) all.push(m);
+      const want = avail[dayIdx].n;
+      const picked = all.map((m) => ({ m, r: hsh(day.toDateString() + m + seed) })).sort((x, y) => x.r - y.r).slice(0, want).map((x) => x.m).sort((x, y) => x - y);
+      picked.forEach((m) => {
+        const t = String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
+        const sel = S.time === t;
+        times.push({
+          t, pick: () => set({ time: t }), cta: sel ? 'Gekozen' : 'Kies',
+          row: 'display: flex; align-items: center; justify-content: space-between; min-height: 56px; padding: 0 4px; border: 0; border-bottom: 1px solid #ECEEF1; color: #16181D; background: ' + (sel ? '#FDECEE' : '#FFFFFF'),
+          kies: 'font-weight: 600; font-size: 14px; height: 36px; padding: 0 16px; border-radius: 10px; display: flex; align-items: center; border: 1.5px solid #E30B18; background: ' + (sel ? '#E30B18' : '#FFFFFF') + '; color: ' + (sel ? '#FFFFFF' : '#E30B18')
+        });
+      });
+    }
+    const labels = ['Behandeling', 'Barber', 'Tijd', 'Afronden'];
+    const progress = labels.map((label, i) => ({
+      label,
+      bar: 'height: 4px; border-radius: 4px; background: ' + (i < S.step ? '#E30B18' : '#E5E7EB'),
+      lab: 'font-size: 11px; margin-top: 6px; font-weight: 600; color: ' + (i + 1 === S.step ? '#16181D' : '#8A909C')
+    }));
+    const titles = ['Behandelingen', 'Kies je barber', 'Kies een tijd', 'Afronden', 'Geboekt!'];
+    const whenShort = day ? WD[day.getDay()] + ' ' + day.getDate() + ' ' + MON[day.getMonth()].slice(0, 3) + (S.time ? ' · ' + S.time : '') : '';
+    const whenLong = day ? WDL[day.getDay()] + ' ' + day.getDate() + ' ' + MON[day.getMonth()] + ' om ' + (S.time || '') : '';
+    let nextDisabled = false, nextLabel = 'Verder', next = () => {};
+    if (S.step === 3) { nextDisabled = !S.time; next = () => set({ step: 4 }); }
+    if (S.step === 4) { nextDisabled = !(S.name.trim() && S.phone.trim()); nextLabel = S.pay === 'salon' ? 'Afspraak bevestigen' : 'Betalen en bevestigen'; next = () => set({ step: 5 }); }
+    const PAY = [
+      { id: 'salon', label: 'Betaal in de salon' },
+      { id: 'gpay', label: 'Google Pay' },
+      { id: 'ideal', label: 'Betaal met iDeal' },
+      { id: 'card', label: 'Met kaart betalen' },
+      { id: 'paypal', label: 'Betaal met PayPal' }
+    ];
+    const payObj = PAY.find((x) => x.id === S.pay) || PAY[0];
+    const payRow = (x) => ({
+      pick: () => set({ pay: x.id }),
+      row: 'display: flex; align-items: center; gap: 14px; width: 100%; min-height: 72px; padding: 12px 16px; border-radius: 10px; background: #FFFFFF; color: #16181D; border: ' + (S.pay === x.id ? '2px solid #16181D' : '1.5px solid #CDD1D8'),
+      radio: 'width: 22px; height: 22px; border-radius: 999px; flex-shrink: 0; box-sizing: border-box; border: 2px solid ' + (S.pay === x.id ? '#16181D' : '#8A909C') + '; box-shadow: inset 0 0 0 ' + (S.pay === x.id ? '4px #FFFFFF, inset 0 0 0 11px #16181D' : '0 #FFFFFF')
+    });
+    const pad = (n) => String(n).padStart(2, '0');
+    let gcalHref = '#', icsHref = '#', outlookHref = '#';
+    if (day && S.time && sv) {
+      const [hh, mm] = S.time.split(':').map(Number);
+      const st = new Date(day); st.setHours(hh, mm, 0, 0);
+      const en = new Date(st.getTime() + sv.dur * 60000);
+      const f = (d) => d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()) + 'T' + pad(d.getHours()) + pad(d.getMinutes()) + '00';
+      const ttl = sv.name + ' bij Barber Farry';
+      const loc = 'Bredalaan 115, 5652 JC Eindhoven';
+      gcalHref = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(ttl) + '&dates=' + f(st) + '/' + f(en) + '&ctz=Europe/Amsterdam&location=' + encodeURIComponent(loc);
+      const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Barber Farry//NL', 'BEGIN:VEVENT', 'UID:' + f(st) + '@barberfarry.nl', 'DTSTAMP:' + f(new Date()), 'DTSTART;TZID=Europe/Amsterdam:' + f(st), 'DTEND;TZID=Europe/Amsterdam:' + f(en), 'SUMMARY:' + ttl, 'LOCATION:' + loc.replace(/,/g, '\\,'), 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+      icsHref = 'data:text/calendar;charset=utf-8,' + encodeURIComponent(ics);
+      const iso = (d) => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + 'T' + pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':00';
+      outlookHref = 'https://outlook.live.com/calendar/0/deeplink/compose?subject=' + encodeURIComponent(ttl) + '&startdt=' + iso(st) + '&enddt=' + iso(en) + '&location=' + encodeURIComponent(loc);
+    }
+    const parts = [sv ? sv.dur + ' min' : '', bb ? 'bij ' + bb.name : '', whenShort].filter(Boolean);
+    return {
+      menuOpen: S.menu,
+      cardSt: S.bookPage ? 'border-radius: 0; box-shadow: none; margin: 0 -16px' : 'border-radius: 22px; box-shadow: 0 20px 48px rgba(0,0,0,.45)',
+      showHex: !S.bookPage, bookSec: 'position: relative; isolation: isolate; ' + (S.bookPage ? 'padding: 28px 16px 48px; scroll-margin-top: 8px; background: #FFFFFF; color: #16181D' : 'padding: 40px 16px 48px; scroll-margin-top: 8px'),
+      backCol: S.bookPage ? '#5B6270' : '#C9D1DB',
+      faqs: [
+        ['Kan ik zonder afspraak binnenlopen bij de barbershop?', 'Met een afspraak weet je zeker dat er bij onze barbershop in Eindhoven een stoel voor je klaarstaat. Binnenlopen kan als er plek is, maar we zitten vaak vol. Boek daarom liever even online een afspraak bij de kapper, dat duurt een minuut.'],
+        ['Wat kost knippen bij Barber Farry?', 'Een herenknipbeurt kost €25 (30 min). Knippen + baard trimmen €35, contouren €15, baard trimmen €15 en baard scheren €18. Zo weet je vooraf precies wat je bij de kapper betaalt.'],
+        ['Kan ik zelf kiezen door wie ik geknipt word?', 'Ja. Bij het online boeken kies je je eigen barber: Farry, Danielle, Isa of Nikhil. Geen voorkeur? Dan krijg je de eerste vrije plek bij een van onze barbers.'],
+        ['Zijn jullie ook een kinderkapper?', 'Ja, Barber Farry is ook kapper voor kinderen. Jongens en tieners zijn welkom voor een kinderknipbeurt, van een strakke fade tot een frisse coupe. Zo kunnen vader en zoon gewoon samen naar de kapper in Eindhoven.'],
+        ['Hoe kan ik betalen?', 'Gewoon in de barbershop na je knipbeurt, of vooraf online met iDEAL, Google Pay, je kaart of PayPal.'],
+        ['Kan ik mijn afspraak verzetten of annuleren?', 'Ja, bel of app ons op 06 42 26 88 20, dan verzetten of annuleren we je afspraak. Laat het wel even op tijd weten, dan kan iemand anders je plek krijgen.'],
+        ['Waar zit Barber Farry in Eindhoven?', 'Onze barbershop zit aan de Bredalaan 115, 5652 JC Eindhoven. Je bent welkom van dinsdag tot en met zaterdag voor knippen, fades, contouren en baardverzorging.']
+      ].map(([q, a], i) => ({
+        q, a, open: S.faq === i,
+        toggle: () => set({ faq: S.faq === i ? -1 : i }),
+        chev: 'flex-shrink: 0; width: 32px; height: 32px; border-radius: 999px; display: flex; align-items: center; justify-content: center; color: #FF4D57; transition: transform .25s ease; transform: rotate(' + (S.faq === i ? 180 : 0) + 'deg)'
+      })),
+      setBook: (el) => { this.bookEl = el; }, setWrap: (el) => { this.wrapEl = el; },
+      bookPage: S.bookPage,
+      bookWrap: S.bookPage ? 'position: fixed; inset: 0; width: 100%; max-width: 100%; height: 100dvh; z-index: 70; overflow-y: auto; overscroll-behavior: contain; background: #FFFFFF' : 'position: relative',
+      openBook: (e) => { if (e && e.preventDefault) e.preventDefault(); set({ bookPage: true, menu: false }); },
+      closeBook: () => set({ bookPage: false }),
+      hbCls: S.menu ? 'open' : '', hbLabel: S.menu ? 'Menu sluiten' : 'Menu openen', hdrZ: (S.menu || S.bookPage) ? 80 : 3, hdrPos: (S.menu || S.bookPage) ? 'fixed' : 'absolute', hdrTop: (S.menu || S.bookPage || S.barOff) ? '0' : '80px', showBar: !S.barOff, closeBar: () => this.setState({ barOff: true }), showDemo: S.demoMsg, closeDemo: () => this.setState({ demoMsg: false }), stop: (e) => e.stopPropagation(), demo: this.demo, hdrBg: (S.bookPage && !S.menu) ? '#0B0D10' : 'transparent',
+      moreRev: S.moreRev, showMoreBtn: !S.moreRev,
+      showMoreRev: () => set({ moreRev: true }),
+      extraRevs: [
+        { name: 'Pieter', ini: 'P', by: 'Farry', text: 'Heel goed geknipt en ook snel. Ook een vriendelijke man!' },
+        { name: 'Rishant', ini: 'R', by: 'Isa', text: 'Super tevreden met mijn bezoek! Goede service, fijne sfeer en een mooi eindresultaat. Er wordt goed geluisterd naar wat je wilt.' },
+        { name: 'Tinus', ini: 'T', by: 'Danielle', text: 'Altijd een goede sfeer en knipbeurt in een ontspannen omgeving.' },
+        { name: 'Giovanni', ini: 'G', by: 'Farry', text: 'Regelt een plekje op korte termijn. Professioneel, vlot, tevreden.' }
+      ],
+      showSticky: !S.heroVis,
+      setHero: (el) => { if (el && el !== this.hero) { this.hero = el; if (this.io) { this.io.disconnect(); this.io.observe(el); } } },
+      toggleMenu: () => set({ menu: !S.menu }),
+      closeMenu: () => set({ menu: false, bookPage: false }),
+      goHome: (e) => { if (e && e.preventDefault) e.preventDefault(); set({ menu: false, bookPage: false }); window.scrollTo(0, 0); },
+      title: titles[S.step - 1],
+      step1: S.step === 1, step2: S.step === 2, step3: S.step === 3, step4: S.step === 4, step5: S.step === 5,
+      showBack: S.step > 1 && S.step < 5,
+      showProgress: S.step > 1 && S.step < 5,
+      showSummary: S.step > 1 && S.step < 5,
+      showNext: S.step === 3 || S.step === 4,
+      back: () => set({ step: S.step - 1 }),
+      reset: () => set({ step: 1, sv: null, bb: null, day: null, time: null, mo: 0 }),
+      progress,
+      services: SV.map((x) => ({
+        name: x.name, dur: x.dur, priceText: '€' + x.price, hasOld: !!x.old, old: x.old ? '€' + x.old : '',
+        icKnip: x.id === 'knip', icCombi: x.id === 'combi', icContour: x.id === 'contour', icTrim: x.id === 'trim', icShave: x.id === 'shave',
+        pick: () => set({ sv: x.id, step: 2, time: null })
+      })),
+      barbers: BB.map((x) => ({
+        name: x.name, sub: x.sub, img: x.img, ini: x.ini, hasImg: !!x.img, noImg: !x.img,
+        pick: () => set({ bb: x.id, step: 3, time: null, day: null }),
+        row: 'display: flex; align-items: center; gap: 14px; width: 100%; padding: 12px 14px; border-radius: 16px; background: #FFFFFF; color: #16181D; border: 1.5px solid ' + (S.bb === x.id ? '#E30B18' : '#ECEEF1') + '; min-height: 76px'
+      })),
+      monthLabel: MON[mStart.getMonth()].charAt(0).toUpperCase() + MON[mStart.getMonth()].slice(1) + ' ' + mStart.getFullYear(),
+      noPrev: S.mo === 0, noNextM: S.mo >= 2,
+      prevStyle: navBtn(S.mo === 0), nextMStyle: navBtn(S.mo >= 2),
+      prevMonth: () => set({ mo: Math.max(0, S.mo - 1), day: null, time: null }),
+      nextMonth: () => set({ mo: Math.min(2, S.mo + 1), day: null, time: null }),
+      days: dates.map((d, i) => {
+        const full = avail[i].full, on = dayIdx === i;
+        return {
+          wd: WD[d.getDay()], num: d.getDate(), tag: full ? 'Vol' : '', hasTag: full, deco: full ? 'line-through' : 'none',
+          pick: () => set({ day: i, time: null }),
+          style: 'flex-shrink: 0; width: 58px; height: 74px; border-radius: 14px; border: 1.5px solid ' + (on ? (full ? '#8A909C' : '#E30B18') : '#E5E7EB') + '; background: ' + (on ? (full ? '#F3F4F6' : '#E30B18') : (full ? '#F6F7F9' : '#FFFFFF')) + '; color: ' + (on && !full ? '#FFFFFF' : (full ? '#9CA2AD' : '#16181D'))
+        };
+      }),
+      times,
+      freeLabel: (avail[dayIdx] && avail[dayIdx].full) ? 'Deze dag is volgeboekt. Kies een andere dag.' : (times.length === 1 ? 'Nog 1 plek vrij' : 'Nog ' + times.length + ' plekken vrij'),
+      dayFull: !!(avail[dayIdx] && avail[dayIdx].full),
+      paySalon: payRow(PAY[0]),
+      payOnline: PAY.slice(1).map((x) => Object.assign(payRow(x), { label: x.label, isG: x.id === 'gpay', isI: x.id === 'ideal', isC: x.id === 'card', isP: x.id === 'paypal' })),
+      payLine: S.pay === 'salon' ? 'Je betaalt in de salon' : 'Betaald met ' + ({ gpay: 'Google Pay', ideal: 'iDEAL', card: 'je kaart', paypal: 'PayPal' })[S.pay],
+      gcalHref, icsHref, outlookHref,
+      wdShort: day ? WD[day.getDay()].toUpperCase() : '', dayNum: day ? day.getDate() : '',
+      name: S.name, phone: S.phone, email: S.email,
+      onName: (e) => set({ name: e.target.value }),
+      onPhone: (e) => set({ phone: e.target.value }),
+      onEmail: (e) => set({ email: e.target.value }),
+      firstName: (S.name.trim().split(' ')[0]) || 'tot dan',
+      svName: sv ? sv.name : '', svPrice: sv ? '€' + sv.price : '',
+      bbName: bb ? (bb.id === 'any' ? 'de eerste vrije barber' : bb.name) : '',
+      summaryLine: parts.join(' · '),
+      whenLong,
+      next, nextDisabled, nextLabel,
+      nextStyle: 'height: 52px; border-radius: 12px; border: 0; font-weight: 700; font-size: 16px; background: ' + (nextDisabled ? '#E5E7EB' : '#E30B18') + '; color: ' + (nextDisabled ? '#8A909C' : '#FFFFFF')
+    };
+  }
+}
+
+  return Component; })(),
+  d: (function () {
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { step: 1, sv: null, bb: null, day: null, time: null, name: '', phone: '', email: '', menu: false, pay: 'salon', heroVis: true, mo: 0, moreRev: false, bookPage: false, faq: 0, demoMsg: false, barOff: false };
+  }
+  componentDidMount() {
+    this.spot = (e) => { document.querySelectorAll('svg.hexc').forEach((el) => { const c = el.querySelector('.spot'); const b = el.getBoundingClientRect(); if (!c || !b.width) return; const pad = 140; el.classList.toggle('near', e.clientX > b.left - pad && e.clientX < b.right + pad && e.clientY > b.top - pad && e.clientY < b.bottom + pad); const vb = el.viewBox.baseVal; const k = vb.width / b.width; c.setAttribute('cx', vb.x + (e.clientX - b.left) * k); c.setAttribute('cy', vb.y + (e.clientY - b.top) * k); }); };
+    window.addEventListener('mousemove', this.spot, { passive: true });
+    if (typeof IntersectionObserver !== 'undefined') { this.hio = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle('lit', e.isIntersecting)), { rootMargin: '-20% 0px -20% 0px' }); document.querySelectorAll('svg.hexc').forEach((el) => this.hio.observe(el)); }
+    if (typeof IntersectionObserver === 'undefined') { this.setState({ heroVis: false }); return; }
+    this.io = new IntersectionObserver((es) => { const v = es[0].isIntersecting; if (v !== this.state.heroVis) this.setState({ heroVis: v }); }, { threshold: 0.15 });
+    if (this.hero) this.io.observe(this.hero);
+  }
+  componentDidUpdate(pp, ps) {
+    if (ps.step !== this.state.step) {
+      const smooth = !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+      if (this.state.bookPage && this.wrapEl) this.wrapEl.scrollTo({ top: 0, behavior: smooth ? 'smooth' : 'auto' });
+      else if (this.bookEl && this.bookEl.getBoundingClientRect().top < 0) this.bookEl.scrollIntoView({ block: 'start', behavior: smooth ? 'smooth' : 'auto' });
+    }
+    if (ps.menu !== this.state.menu || ps.bookPage !== this.state.bookPage) {
+      const v = (this.state.menu || this.state.bookPage) ? 'hidden' : '';
+      document.documentElement.style.overflow = v; document.body.style.overflow = v;
+    }
+  }
+  componentWillUnmount() { if (this.spot) window.removeEventListener('mousemove', this.spot); if (this.hio) this.hio.disconnect(); if (this.io) this.io.disconnect(); document.documentElement.style.overflow = ''; document.body.style.overflow = ''; }
+  demo = (e) => {
+    if (e && e.preventDefault) e.preventDefault();
+    this.setState({ demoMsg: true, menu: false });
+  };
+  renderVals() {
+    const S = this.state, set = (o) => this.setState(o);
+    const SV = [
+      { id: 'knip', name: 'Knippen', dur: 30, price: 25 },
+      { id: 'combi', name: 'Knippen + baard trimmen', dur: 40, price: 35, old: 40 },
+      { id: 'contour', name: 'Contouren', dur: 10, price: 15 },
+      { id: 'trim', name: 'Baard trimmen', dur: 10, price: 15 },
+      { id: 'shave', name: 'Baard scheren', dur: 15, price: 18 }
+    ];
+    const BB = [
+      { id: 'any', name: 'Geen voorkeur', sub: 'Eerste vrije barber', img: '', ini: '★' },
+      { id: 'farry', name: 'Farry', sub: '★ 4,9 · 712 reviews', img: 'assets/14996b4a899a6504173bb0f8306dd5a5.jpg' },
+      { id: 'danielle', name: 'Danielle', sub: '★ 4,9 · 392 reviews', img: 'assets/74bbba7e2ad7543b00a1cb3c81c2d16e.jpg' },
+      { id: 'isa', name: 'Isa', sub: '★ 4,7 · 16 reviews', img: 'assets/aa078b318372b31fb06acda570a8c31f.jpg' },
+      { id: 'nikhil', name: 'Nikhil', sub: '★ 4,9 · 16 reviews', img: 'assets/54884a24461021fe1b750238d1cf54c9.jpg' },
+      { id: 'sara', name: 'Sara', sub: '★ 4,8 · 24 reviews', img: 'assets/665c73ae18259b01b33e3e1cf618fe76.jpg' },
+      { id: 'yassin', name: 'Yassin', sub: '★ 4,8 · 31 reviews', img: 'assets/decdbe3bf16e3770df1147c415caa238.jpg' },
+      { id: 'rayan', name: 'Rayan', sub: '★ 4,9 · 27 reviews', img: 'assets/fe8b3a2078f1699b1aefc0f807bb2951.jpg' }
+    ];
+    const HRS = { 2: [9, 18], 3: [9, 17], 4: [9, 20], 5: [9, 20], 6: [10, 18] };
+    const WD = ['zo', 'ma', 'di', 'wo', 'do', 'vr', 'za'];
+    const WDL = ['zondag', 'maandag', 'dinsdag', 'woensdag', 'donderdag', 'vrijdag', 'zaterdag'];
+    const MON = ['januari', 'februari', 'maart', 'april', 'mei', 'juni', 'juli', 'augustus', 'september', 'oktober', 'november', 'december'];
+    const sv = SV.find((x) => x.id === S.sv);
+    const bb = BB.find((x) => x.id === S.bb);
+    const dates = [];
+    const d0 = new Date(); d0.setHours(0, 0, 0, 0);
+    const mStart = new Date(d0.getFullYear(), d0.getMonth() + S.mo, 1);
+    const mEnd = new Date(d0.getFullYear(), d0.getMonth() + S.mo + 1, 0);
+    for (let d = new Date(mStart); d <= mEnd; d.setDate(d.getDate() + 1)) {
+      if (d > d0 && HRS[d.getDay()]) dates.push(new Date(d));
+    }
+    const navBtn = (off) => 'width: 44px; height: 44px; border-radius: 999px; border: 1.5px solid ' + (off ? '#ECEEF1' : '#D9DCE1') + '; background: #FFFFFF; color: ' + (off ? '#C3C7CF' : '#16181D') + '; display: flex; align-items: center; justify-content: center';
+    const seed = BB.findIndex((x) => x.id === S.bb) + 1;
+    const hsh = (str) => { let h = 2166136261; for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; };
+    const avail = dates.map((d, i) => {
+      const ahead = Math.round((d - d0) / 86400000);
+      const h = hsh(d.toDateString() + seed);
+      const full = i === 0 || (ahead <= 10 ? h % 3 === 0 : h % 8 === 0);
+      const n = full ? 0 : Math.min(6, 2 + Math.floor(ahead / 5) + (h % 2));
+      return { full, n, h };
+    });
+    const firstFree = Math.max(0, avail.findIndex((a) => !a.full));
+    const dayIdx = S.day === null ? firstFree : S.day;
+    const day = dates[dayIdx];
+    const times = [];
+    if (day && sv && avail[dayIdx] && !avail[dayIdx].full) {
+      const [o, c] = HRS[day.getDay()];
+      const all = [];
+      for (let m = o * 60; m + sv.dur <= c * 60; m += 30) all.push(m);
+      const want = avail[dayIdx].n;
+      const picked = all.map((m) => ({ m, r: hsh(day.toDateString() + m + seed) })).sort((x, y) => x.r - y.r).slice(0, want).map((x) => x.m).sort((x, y) => x - y);
+      picked.forEach((m) => {
+        const t = String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
+        const sel = S.time === t;
+        times.push({
+          t, pick: () => set({ time: t }), cta: sel ? 'Gekozen' : 'Kies',
+          row: 'display: flex; align-items: center; justify-content: space-between; min-height: 56px; padding: 0 4px; border: 0; border-bottom: 1px solid #ECEEF1; color: #16181D; background: ' + (sel ? '#FDECEE' : '#FFFFFF'),
+          kies: 'font-weight: 600; font-size: 14px; height: 36px; padding: 0 16px; border-radius: 10px; display: flex; align-items: center; border: 1.5px solid #E30B18; background: ' + (sel ? '#E30B18' : '#FFFFFF') + '; color: ' + (sel ? '#FFFFFF' : '#E30B18')
+        });
+      });
+    }
+    const labels = ['Behandeling', 'Barber', 'Tijd', 'Afronden'];
+    const progress = labels.map((label, i) => ({
+      label,
+      bar: 'height: 4px; border-radius: 4px; background: ' + (i < S.step ? '#E30B18' : '#E5E7EB'),
+      lab: 'font-size: 11px; margin-top: 6px; font-weight: 600; color: ' + (i + 1 === S.step ? '#16181D' : '#8A909C')
+    }));
+    const titles = ['Behandelingen', 'Kies je barber', 'Kies een tijd', 'Afronden', 'Geboekt!'];
+    const whenShort = day ? WD[day.getDay()] + ' ' + day.getDate() + ' ' + MON[day.getMonth()].slice(0, 3) + (S.time ? ' · ' + S.time : '') : '';
+    const whenLong = day ? WDL[day.getDay()] + ' ' + day.getDate() + ' ' + MON[day.getMonth()] + ' om ' + (S.time || '') : '';
+    let nextDisabled = false, nextLabel = 'Verder', next = () => {};
+    if (S.step === 3) { nextDisabled = !S.time; next = () => set({ step: 4 }); }
+    if (S.step === 4) { nextDisabled = !(S.name.trim() && S.phone.trim()); nextLabel = S.pay === 'salon' ? 'Afspraak bevestigen' : 'Betalen en bevestigen'; next = () => set({ step: 5 }); }
+    const PAY = [
+      { id: 'salon', label: 'Betaal in de salon' },
+      { id: 'gpay', label: 'Google Pay' },
+      { id: 'ideal', label: 'Betaal met iDeal' },
+      { id: 'card', label: 'Met kaart betalen' },
+      { id: 'paypal', label: 'Betaal met PayPal' }
+    ];
+    const payObj = PAY.find((x) => x.id === S.pay) || PAY[0];
+    const payRow = (x) => ({
+      pick: () => set({ pay: x.id }),
+      row: 'display: flex; align-items: center; gap: 14px; width: 100%; min-height: 72px; padding: 12px 16px; border-radius: 10px; background: #FFFFFF; color: #16181D; border: ' + (S.pay === x.id ? '2px solid #16181D' : '1.5px solid #CDD1D8'),
+      radio: 'width: 22px; height: 22px; border-radius: 999px; flex-shrink: 0; box-sizing: border-box; border: 2px solid ' + (S.pay === x.id ? '#16181D' : '#8A909C') + '; box-shadow: inset 0 0 0 ' + (S.pay === x.id ? '4px #FFFFFF, inset 0 0 0 11px #16181D' : '0 #FFFFFF')
+    });
+    const pad = (n) => String(n).padStart(2, '0');
+    let gcalHref = '#', icsHref = '#', outlookHref = '#';
+    if (day && S.time && sv) {
+      const [hh, mm] = S.time.split(':').map(Number);
+      const st = new Date(day); st.setHours(hh, mm, 0, 0);
+      const en = new Date(st.getTime() + sv.dur * 60000);
+      const f = (d) => d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()) + 'T' + pad(d.getHours()) + pad(d.getMinutes()) + '00';
+      const ttl = sv.name + ' bij Barber Farry';
+      const loc = 'Bredalaan 115, 5652 JC Eindhoven';
+      gcalHref = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(ttl) + '&dates=' + f(st) + '/' + f(en) + '&ctz=Europe/Amsterdam&location=' + encodeURIComponent(loc);
+      const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Barber Farry//NL', 'BEGIN:VEVENT', 'UID:' + f(st) + '@barberfarry.nl', 'DTSTAMP:' + f(new Date()), 'DTSTART;TZID=Europe/Amsterdam:' + f(st), 'DTEND;TZID=Europe/Amsterdam:' + f(en), 'SUMMARY:' + ttl, 'LOCATION:' + loc.replace(/,/g, '\\,'), 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+      icsHref = 'data:text/calendar;charset=utf-8,' + encodeURIComponent(ics);
+      const iso = (d) => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + 'T' + pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':00';
+      outlookHref = 'https://outlook.live.com/calendar/0/deeplink/compose?subject=' + encodeURIComponent(ttl) + '&startdt=' + iso(st) + '&enddt=' + iso(en) + '&location=' + encodeURIComponent(loc);
+    }
+    const parts = [sv ? sv.dur + ' min' : '', bb ? 'bij ' + bb.name : '', whenShort].filter(Boolean);
+    return {
+      menuOpen: S.menu,
+      setWork: (el) => { this.workEl = el; },
+      workPrev: () => { if (this.workEl) this.workEl.scrollBy({ left: -888, behavior: 'smooth' }); },
+      workNext: () => { if (this.workEl) this.workEl.scrollBy({ left: 888, behavior: 'smooth' }); },
+      showIntro: !S.bookPage, cardSt: S.bookPage ? 'border-radius: 0; box-shadow: none' : 'border-radius: 24px; box-shadow: 0 20px 48px rgba(0,0,0,.45)', wW: S.bookPage ? '860px' : '600px', s4cols: S.bookPage ? 'repeat(2, minmax(0, 1fr))' : 'minmax(0, 1fr)',
+      showHex: !S.bookPage, bookSec: 'position: relative; isolation: isolate; ' + (S.bookPage ? 'background: #FFFFFF; color: #16181D; padding: 48px var(--g) 72px; display: flex; flex-direction: column; align-items: center; gap: 24px; scroll-margin-top: 96px' : 'padding: 96px var(--g) 112px; display: grid; grid-template-columns: 1fr 600px; gap: 96px; align-items: start; scroll-margin-top: 96px'),
+      faqs: [
+        ['Kan ik zonder afspraak binnenlopen bij de barbershop?', 'Met een afspraak weet je zeker dat er bij onze barbershop in Eindhoven een stoel voor je klaarstaat. Binnenlopen kan als er plek is, maar we zitten vaak vol. Boek daarom liever even online een afspraak bij de kapper, dat duurt een minuut.'],
+        ['Wat kost knippen bij Barber Farry?', 'Een herenknipbeurt kost €25 (30 min). Knippen + baard trimmen €35, contouren €15, baard trimmen €15 en baard scheren €18. Zo weet je vooraf precies wat je bij de kapper betaalt.'],
+        ['Kan ik zelf kiezen door wie ik geknipt word?', 'Ja. Bij het online boeken kies je je eigen barber: Farry, Danielle, Isa of Nikhil. Geen voorkeur? Dan krijg je de eerste vrije plek bij een van onze barbers.'],
+        ['Zijn jullie ook een kinderkapper?', 'Ja, Barber Farry is ook kapper voor kinderen. Jongens en tieners zijn welkom voor een kinderknipbeurt, van een strakke fade tot een frisse coupe. Zo kunnen vader en zoon gewoon samen naar de kapper in Eindhoven.'],
+        ['Hoe kan ik betalen?', 'Gewoon in de barbershop na je knipbeurt, of vooraf online met iDEAL, Google Pay, je kaart of PayPal.'],
+        ['Kan ik mijn afspraak verzetten of annuleren?', 'Ja, bel of app ons op 06 42 26 88 20, dan verzetten of annuleren we je afspraak. Laat het wel even op tijd weten, dan kan iemand anders je plek krijgen.'],
+        ['Waar zit Barber Farry in Eindhoven?', 'Onze barbershop zit aan de Bredalaan 115, 5652 JC Eindhoven. Je bent welkom van dinsdag tot en met zaterdag voor knippen, fades, contouren en baardverzorging.']
+      ].map(([q, a], i) => ({
+        q, a, open: S.faq === i,
+        toggle: () => set({ faq: S.faq === i ? -1 : i }),
+        chev: 'flex-shrink: 0; width: 32px; height: 32px; border-radius: 999px; display: flex; align-items: center; justify-content: center; color: #FF4D57; transition: transform .25s ease; transform: rotate(' + (S.faq === i ? 180 : 0) + 'deg)'
+      })),
+      setBook: (el) => { this.bookEl = el; }, setWrap: (el) => { this.wrapEl = el; },
+      bookPage: S.bookPage,
+      bookWrap: S.bookPage ? 'position: fixed; inset: 0; width: 100%; height: 100dvh; z-index: 70; overflow-y: auto; overscroll-behavior: contain; background: #FFFFFF' : 'position: relative',
+      openBook: (e) => { if (e && e.preventDefault) e.preventDefault(); set({ bookPage: true, menu: false }); },
+      closeBook: () => set({ bookPage: false }),
+      hbCls: S.menu ? 'open' : '', hbLabel: S.menu ? 'Menu sluiten' : 'Menu openen', hdrZ: (S.menu || S.bookPage) ? 80 : 3, hdrPos: (S.menu || S.bookPage) ? 'fixed' : 'absolute', hdrTop: (S.menu || S.bookPage || S.barOff) ? '0' : '52px', showBar: !S.barOff, closeBar: () => this.setState({ barOff: true }), showDemo: S.demoMsg, closeDemo: () => this.setState({ demoMsg: false }), stop: (e) => e.stopPropagation(), demo: this.demo, hdrBg: (S.bookPage && !S.menu) ? '#0B0D10' : 'transparent', wrapBg: S.bookPage ? '#FFFFFF' : 'transparent',
+      moreRev: S.moreRev, showMoreBtn: !S.moreRev,
+      showMoreRev: () => set({ moreRev: true }),
+      extraRevs: [
+        { name: 'Pieter', ini: 'P', by: 'Farry', text: 'Heel goed geknipt en ook snel. Ook een vriendelijke man!' },
+        { name: 'Rishant', ini: 'R', by: 'Isa', text: 'Super tevreden met mijn bezoek! Goede service, fijne sfeer en een mooi eindresultaat. Er wordt goed geluisterd naar wat je wilt.' },
+        { name: 'Tinus', ini: 'T', by: 'Danielle', text: 'Altijd een goede sfeer en knipbeurt in een ontspannen omgeving.' },
+        { name: 'Giovanni', ini: 'G', by: 'Farry', text: 'Regelt een plekje op korte termijn. Professioneel, vlot, tevreden.' }
+      ],
+      showSticky: !S.heroVis,
+      setHero: (el) => { if (el && el !== this.hero) { this.hero = el; if (this.io) { this.io.disconnect(); this.io.observe(el); } } },
+      toggleMenu: () => set({ menu: !S.menu }),
+      closeMenu: () => set({ menu: false, bookPage: false }),
+      goHome: (e) => { if (e && e.preventDefault) e.preventDefault(); set({ menu: false, bookPage: false }); window.scrollTo(0, 0); },
+      title: titles[S.step - 1],
+      step1: S.step === 1, step2: S.step === 2, step3: S.step === 3, step4: S.step === 4, step5: S.step === 5,
+      showBack: S.step > 1 && S.step < 5,
+      showProgress: S.step > 1 && S.step < 5,
+      showSummary: S.step > 1 && S.step < 5,
+      showNext: S.step === 3 || S.step === 4,
+      back: () => set({ step: S.step - 1 }),
+      reset: () => set({ step: 1, sv: null, bb: null, day: null, time: null, mo: 0 }),
+      progress,
+      services: SV.map((x) => ({
+        name: x.name, dur: x.dur, priceText: '€' + x.price, hasOld: !!x.old, old: x.old ? '€' + x.old : '',
+        icKnip: x.id === 'knip', icCombi: x.id === 'combi', icContour: x.id === 'contour', icTrim: x.id === 'trim', icShave: x.id === 'shave',
+        pick: () => set({ sv: x.id, step: 2, time: null })
+      })),
+      barbers: BB.map((x) => ({
+        name: x.name, sub: x.sub, img: x.img, ini: x.ini, hasImg: !!x.img, noImg: !x.img,
+        pick: () => set({ bb: x.id, step: 3, time: null, day: null }),
+        row: 'display: flex; align-items: center; gap: 14px; width: 100%; padding: 12px 14px; border-radius: 16px; background: #FFFFFF; color: #16181D; border: 1.5px solid ' + (S.bb === x.id ? '#E30B18' : '#ECEEF1') + '; min-height: 76px'
+      })),
+      monthLabel: MON[mStart.getMonth()].charAt(0).toUpperCase() + MON[mStart.getMonth()].slice(1) + ' ' + mStart.getFullYear(),
+      noPrev: S.mo === 0, noNextM: S.mo >= 2,
+      prevStyle: navBtn(S.mo === 0), nextMStyle: navBtn(S.mo >= 2),
+      prevMonth: () => set({ mo: Math.max(0, S.mo - 1), day: null, time: null }),
+      nextMonth: () => set({ mo: Math.min(2, S.mo + 1), day: null, time: null }),
+      days: dates.map((d, i) => {
+        const full = avail[i].full, on = dayIdx === i;
+        return {
+          wd: WD[d.getDay()], num: d.getDate(), tag: full ? 'Vol' : '', hasTag: full, deco: full ? 'line-through' : 'none',
+          pick: () => set({ day: i, time: null }),
+          style: 'flex-shrink: 0; width: 58px; height: 74px; border-radius: 14px; border: 1.5px solid ' + (on ? (full ? '#8A909C' : '#E30B18') : '#E5E7EB') + '; background: ' + (on ? (full ? '#F3F4F6' : '#E30B18') : (full ? '#F6F7F9' : '#FFFFFF')) + '; color: ' + (on && !full ? '#FFFFFF' : (full ? '#9CA2AD' : '#16181D'))
+        };
+      }),
+      times,
+      freeLabel: (avail[dayIdx] && avail[dayIdx].full) ? 'Deze dag is volgeboekt. Kies een andere dag.' : (times.length === 1 ? 'Nog 1 plek vrij' : 'Nog ' + times.length + ' plekken vrij'),
+      dayFull: !!(avail[dayIdx] && avail[dayIdx].full),
+      paySalon: payRow(PAY[0]),
+      payOnline: PAY.slice(1).map((x) => Object.assign(payRow(x), { label: x.label, isG: x.id === 'gpay', isI: x.id === 'ideal', isC: x.id === 'card', isP: x.id === 'paypal' })),
+      payLine: S.pay === 'salon' ? 'Je betaalt in de salon' : 'Betaald met ' + ({ gpay: 'Google Pay', ideal: 'iDEAL', card: 'je kaart', paypal: 'PayPal' })[S.pay],
+      gcalHref, icsHref, outlookHref,
+      wdShort: day ? WD[day.getDay()].toUpperCase() : '', dayNum: day ? day.getDate() : '',
+      name: S.name, phone: S.phone, email: S.email,
+      onName: (e) => set({ name: e.target.value }),
+      onPhone: (e) => set({ phone: e.target.value }),
+      onEmail: (e) => set({ email: e.target.value }),
+      firstName: (S.name.trim().split(' ')[0]) || 'tot dan',
+      svName: sv ? sv.name : '', svPrice: sv ? '€' + sv.price : '',
+      bbName: bb ? (bb.id === 'any' ? 'de eerste vrije barber' : bb.name) : '',
+      summaryLine: parts.join(' · '),
+      whenLong,
+      next, nextDisabled, nextLabel,
+      nextStyle: 'height: 52px; border-radius: 12px; border: 0; font-weight: 700; font-size: 16px; background: ' + (nextDisabled ? '#E5E7EB' : '#E30B18') + '; color: ' + (nextDisabled ? '#8A909C' : '#FFFFFF')
+    };
+  }
+}
+
+  return Component; })()
+};
+CLS.m.__tpl = dcCompile(document.getElementById('tpl-m').innerHTML);
+CLS.d.__tpl = dcCompile(document.getElementById('tpl-d').innerHTML);
+var root = ReactDOM.createRoot(document.getElementById('app')), cur = null;
+function pick() {
+  var v = window.innerWidth < 900 ? 'm' : 'd';
+  if (v === cur) return;
+  cur = v;
+  document.getElementById('variant-css').textContent = CSS[v];
+  root.render(React.createElement(CLS[v], { key: v }));
+  // React does not set the muted attribute, which autoplay on phones needs
+  setTimeout(function () { document.querySelectorAll('video').forEach(function (el) { el.muted = true; var p = el.play && el.play(); if (p && p.catch) p.catch(function () {}); }); }, 50);
+}
+pick();
+window.addEventListener('resize', pick);
+</script>
+</body>
+</html>
